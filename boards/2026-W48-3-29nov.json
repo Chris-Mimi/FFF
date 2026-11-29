@@ -1,0 +1,26 @@
+{
+ "note": "2026 Week 48.3 = 29.11 10:00 holds + strength circuit. Each column = station rounds + load/scaling: R-L/KB (Load 1), HS/Tyre (HS = Scaling 2), L-Sit/SR (Scaling 1), Plank/DBx2 (Load 2). rounds_result = sum of the 4 station counts. 'Rx' load = KB 16/24, DB 15/22.5. No track marks on board -> track left empty. Justine + Niko struck through = Did not score. Angie = Angela Schulz; Franzi W = listed trial 'Franzi (Angela's friend)'; Manu H = Manuel Hengge.",
+ "sessions": [
+  {
+   "date": "2026-11-29", "time": "10:00", "sectionId": "section-1769003347902",
+   "rows": [
+    { "member": "Amelie Kirch", "rounds_result": 18, "reps_result": 0, "weight_result": 16, "weight_result_2": 12.5, "scaling_level": "Sc2", "scaling_level_2": "Rx" },
+    { "member": "Angela Schulz", "rounds_result": 16, "reps_result": 0, "weight_result": 10, "weight_result_2": 7.5, "scaling_level": "Sc2", "scaling_level_2": "Sc1" },
+    { "member": "Anna Kr", "rounds_result": 16, "reps_result": 0, "weight_result": 8, "weight_result_2": 7.5, "scaling_level": "Sc2", "scaling_level_2": "Sc1" },
+    { "member": "Anna Mavrommatis-Karaaslan", "rounds_result": 14, "reps_result": 0, "weight_result": 8, "weight_result_2": 7.5, "scaling_level": "Sc2", "scaling_level_2": "Sc1" },
+    { "whiteboard": "Franzi (Angela's friend)", "rounds_result": 18, "reps_result": 0, "weight_result": 16, "weight_result_2": 12.5, "scaling_level": "Sc2", "scaling_level_2": "Sc1" },
+    { "member": "Kathrin Mühlen", "rounds_result": 18, "reps_result": 0, "weight_result": 16, "weight_result_2": 15, "scaling_level": "Sc1", "scaling_level_2": "Rx" },
+    { "member": "Katja Neumann", "rounds_result": 13, "reps_result": 0, "weight_result": 5, "weight_result_2": 5, "scaling_level": "Sc2", "scaling_level_2": "Sc1" },
+    { "member": "Martina Fenster", "rounds_result": 15, "reps_result": 0, "weight_result": 12, "weight_result_2": 10, "scaling_level": "Sc3", "scaling_level_2": "Rx" },
+    { "member": "Justine Baumstark", "modified": true, "modified_note": "Did not score" },
+    { "member": "Nikolina Vlasalija", "modified": true, "modified_note": "Did not score" },
+    { "member": "Valerie Mesenburg", "rounds_result": 17, "reps_result": 0, "weight_result": 16, "weight_result_2": 12.5, "scaling_level": "Sc2", "scaling_level_2": "Sc1" },
+    { "member": "Carmine Carrozzo", "rounds_result": 12, "reps_result": 0, "weight_result": 24, "weight_result_2": 22.5, "scaling_level": "Sc2", "scaling_level_2": "Rx" },
+    { "member": "Chris Hiles", "rounds_result": 18, "reps_result": 0, "weight_result": 24, "weight_result_2": 22.5, "scaling_level": "Rx", "scaling_level_2": "Rx" },
+    { "member": "Ferdi Karaaslan", "rounds_result": 16, "reps_result": 0, "weight_result": 16, "weight_result_2": 17.5, "scaling_level": "Sc2", "scaling_level_2": "Sc1" },
+    { "member": "Manuel Hengge", "rounds_result": 15, "reps_result": 0, "weight_result": 10, "weight_result_2": 10, "scaling_level": "Sc2", "scaling_level_2": "Sc1" },
+    { "member": "Thomas Graf", "rounds_result": 14, "reps_result": 0, "weight_result": 24, "weight_result_2": 22.5, "scaling_level": "Sc1", "scaling_level_2": "Sc1" }
+   ]
+  }
+ ]
+}
