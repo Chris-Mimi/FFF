@@ -1,7 +1,7 @@
 # Active Context
 
-**Version:** 305
-**Updated:** 2026-11-28 (Session 437 — Opus 5.5, Mac. **28 historical Cindy scores entered from Chris's dictation; new `scripts/insert-benchmark-results.ts`.** S436 left no log — see Kickoff. Previous: S435 — Wellpass sync guard, Kids 10-Card price.)
+**Version:** 306
+**Updated:** 2026-11-30 (Session 438 — Opus 5.5, Mac. **Coach note pop-up on Members cards + automatic Parent chip.** Previous: S437 — 28 historical Cindy scores, `scripts/insert-benchmark-results.ts`.)
 
 ---
 
@@ -42,7 +42,9 @@ Synology Drive syncs files in the background and is **not git-aware**. When Chri
 
 _Updated at every session close. The "first 5 minutes of tomorrow" — read this immediately after the regular activeContext + latest project-history file._
 
-**S437 (2026-11-28, Mac) — historical Cindy scores (DB only + one new script, build clean).** First action: `git pull` + branch housekeeping. **Chris may keep dictating historical benchmark scores** → `npx tsx scripts/insert-benchmark-results.ts <batch.json>` (format in the script header + S437 history). His shorthand: scalings in movement order (Cindy: Pull-up, Push-up, Air Squat), none written = all Rx, bare number = full rounds — just enter, don't ask. AMRAP only; check the stored format before extending to For Time / Load benchmarks. **S436 has no project-history file and this file skipped it** (commits `5331f61`…`6df3caf`: Booking Rules info boxes, release-day message without Wellpass, unpaid 10-card flag, Ferdi→Anna Wellpass link) — offered to back-fill from git, Chris didn't pick it up; "schreib uns" alignment is done (`5331f61`).
+**S438 (2026-11-30, Mac) — Member notes + Parent chip (`60b4f08`, build clean, SQL run by Chris).** First action: `git pull` + branch housekeeping. Ask Chris once: notes + Parent chip working live? Anna-Katharina Herb's Guardian Only switched off? **Landmine:** the Members fetch selects `coach_member_notes.note` on every tab — if that column ever goes missing, park/block reasons blank too (error is logged). Notes write through `/api/members/status-reason` (`field: 'note'`). "Guardian +" button rejected — Guardian Only = doesn't train; training parents get the derived Parent chip.
+
+**S437 (2026-11-28, Mac) — historical Cindy scores (DB only + one new script, build clean).** **Chris may keep dictating historical benchmark scores** → `npx tsx scripts/insert-benchmark-results.ts <batch.json>` (format in the script header + S437 history). His shorthand: scalings in movement order (Cindy: Pull-up, Push-up, Air Squat), none written = all Rx, bare number = full rounds — just enter, don't ask. AMRAP only; check the stored format before extending to For Time / Load benchmarks. **S436 has no project-history file and this file skipped it** (commits `5331f61`…`6df3caf`: Booking Rules info boxes, release-day message without Wellpass, unpaid 10-card flag, Ferdi→Anna Wellpass link) — offered to back-fill from git, Chris didn't pick it up; "schreib uns" alignment is done (`5331f61`).
 
 **S435 (2026-11-20, Mac) — Wellpass sync + Kids 10-Card fixes.** **Ask Chris if he re-synced the Wellpass Excel** — if yes, run `npx tsx scripts/compare-wellpass-excel.ts "<Chris's xlsm>"` (path in the script header) → expect 0 differences (end of S435: still 2 — Anna Mavrommatis-Karaaslan W43, Anna Krautwald W45, both stale 1s that should be 0). Whiteboard through 47.3 (20.11). Still unanswered from S434 (asked once at S435 start, no reply — don't re-ask every session): Salma Berraho · Sunday release block · Foundations/Magdalena/Bianca · "schreib uns" · Planner popover eyeball.
 - **Wellpass sync (S435):** `/api/coach/wellpass/import` refuses the whole file if any week isn't Mon–Sun (Chris once exported Sun–Sat). Zero-fill now OVERWRITES (was `ignoreDuplicates`, which left stale counts when a re-synced week no longer listed a name). Counts are keyed by tab number (`Wk NN`); E1/F1 dates are only labels. Tab-number-vs-date check offered, not built.
@@ -186,6 +188,11 @@ Athlete Tools
 
 ## 📍 Current Status (Last 5 Sessions)
 
+**Session 438 (2026-11-28 → 30 — Opus 5.5, Mac) — MEMBER NOTES + PARENT CHIP (all pushed, build clean)**
+- Coach-only note per member (`coach_member_notes.note`), hover pop-up / click to edit on every Members tab (`60b4f08`).
+- Automatic "Parent" chip for training members with linked kids — replaces the requested "Guardian +" button.
+- Whiteboard week picker: no change (upload box date picker already covers it).
+
 **Session 437 (2026-11-26 → 28 — Opus 5.5, Mac) — HISTORICAL CINDY SCORES (DB + 1 script, build clean)**
 - Confirmed the S313–S355 lift import never covered benchmarks.
 - 28 Cindy `benchmark_results` rows: Chris (6), Mimi (4), Michael Städele (4), 16.09.25 class (14).
@@ -210,14 +217,7 @@ Athlete Tools
 - Add Member Manually: Adults/Kids tabs (`2366073`), parked + Guardian Only hidden (`31143ae`).
 - Movement Info finds names before `)` `.` `!` and in all-bracket lines (`28d5b54`).
 
-**Session 432 (2026-11-12 — Opus 5.5, Mac) — NAMES, CALENDAR, MEMBER FIXES (all pushed, build clean)**
-- RM-test workouts without "Testing" renamed (3), then all Testing names → lift in full (10 names, 37 workouts). New `audit-rm-testing-names.ts`.
-- Google Calendar titles patched for all S429+S432 renames (181) — new `sync-calendar-titles.ts`.
-- Lena Rothe (Unapprove → Reject deleted her) restored as blocked; Reject now refuses members with history.
-- Steven Zaft = parked (keeps app to 16.04.27); Carla Courtois out of Subscriptions tab = correct (monthly ended 10.11).
-- "Share a card…" includes paper-card holders; child first-name-only → parent's surname; 21 kids renamed.
-
-**Older sessions (57-431):** See `project-history/` folder.
+**Older sessions (57-432):** See `project-history/` folder.
 
 ---
 
@@ -248,6 +248,7 @@ Athlete Tools
 
 ## 📋 Next Immediate Steps
 
+0000. **Member notes + Parent chip (S438):** confirm live with Chris; Anna-Katharina Herb's Guardian Only → off (Chris does it).
 000. **Historical benchmark scores (S437):** Chris dictates → `scripts/insert-benchmark-results.ts`. Cindy so far (28 rows). S436 log back-fill offered, optional.
 00. **Wellpass re-sync (S435):** Chris syncs the corrected Excel once the `a5c4fdb` deploy is live → run `scripts/compare-wellpass-excel.ts` → expect 0 differences. Check whether either Anna got blocked by that sync.
 0. **Salma Berraho (S433):** Guardian Only with a confirmed booking 13.11 15:00 — ask Chris once what to do; don't act without him.
@@ -266,7 +267,7 @@ Athlete Tools
 11. **Next-intl i18n (DE/EN)** — for commercialization; ~1 day. Stop adding inline German until then. Memory: `project_commercialization_and_i18n.md`.
 12. **SPF/DKIM/DMARC + reset-flow test (S297)** — Resend → Domains should be all ✅, then test reset end to end.
 13. **Mac Chrome hang** — only if Chris raises it (capture script above).
-14. **Low-priority code backlog:** score-entry API ignores `members.status` (S289) · test-push endpoint doesn't clean 410s (S292) · `fetchWODs` error logging shows `{}` (S322) · anon-key diagnostic scripts (S323) · optional derived "Guardian" badge (S324) · re-tune booking countdown (amber 2h / red 30m) and Statistics chip dimming (10%/30%) if anyone complains.
+14. **Low-priority code backlog:** score-entry API ignores `members.status` (S289) · test-push endpoint doesn't clean 410s (S292) · `fetchWODs` error logging shows `{}` (S322) · anon-key diagnostic scripts (S323) · re-tune booking countdown (amber 2h / red 30m) and Statistics chip dimming (10%/30%) if anyone complains.
 
 ---
 
