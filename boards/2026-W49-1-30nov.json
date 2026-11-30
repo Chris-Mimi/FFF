@@ -1,0 +1,64 @@
+{
+ "note": "2026 Week 49.1. Left = 30.11 10:00 metcon (calories = SkiErg+Rower+Airbike; Load 1 = HPC barbell, Load 2 = DB; scaling from HPC tiers W 34/25/20, M 52/35/30, below Sc2 = Sc3). Middle = 30.11 Sumo DL 3RM + WB/Burpee/Sit-up AMRAP (WB Load 1 + Scaling 1): 17:15 Claudia..Wayne, 18:30 Anfisa..Volker. 'Rx' WB = 6/9kg. Irene SkiErg '31' (no crossbar). Chris not booked at 10:00 -> booked.",
+ "sessions": [
+  {
+   "date": "2026-11-30", "time": "10:00", "sectionId": "section-1795349979798-6",
+   "rows": [
+    { "member": "Gloria Stoffer", "calories_result": 77, "weight_result": 12.5, "weight_result_2": 7.5, "scaling_level": "Sc3" },
+    { "member": "Irene Koffler", "calories_result": 98, "weight_result": 25, "weight_result_2": 12.5, "scaling_level": "Sc1" },
+    { "member": "David Montgomery", "calories_result": 96, "weight_result": 25, "weight_result_2": 12.5, "scaling_level": "Sc3" },
+    { "member": "Michael Städele", "calories_result": 120, "weight_result": 52, "weight_result_2": 22.5, "scaling_level": "Rx" },
+    { "member": "Chris Hiles", "book": true, "calories_result": 138, "weight_result": 40, "weight_result_2": 20, "scaling_level": "Sc1" },
+    { "member": "Sven Hujo", "calories_result": 151, "weight_result": 40, "weight_result_2": 17.5, "scaling_level": "Sc1" }
+   ]
+  },
+  {
+   "date": "2026-11-30", "time": "17:15", "sectionId": "section-1796046965592",
+   "rows": [
+    { "member": "Claudia Herrmann", "weight_result": 80 },
+    { "member": "Sabrina Lucas", "weight_result": 37.5 },
+    { "member": "Valerie Mesenburg", "weight_result": 70 },
+    { "member": "Dimitar Peresyov", "weight_result": 150 },
+    { "member": "Wayne Lucas", "weight_result": 150 }
+   ]
+  },
+  {
+   "date": "2026-11-30", "time": "17:15", "sectionId": "section-1795956990628-6",
+   "rows": [
+    { "member": "Claudia Herrmann", "scaling_level": "Sc2", "rounds_result": 5, "reps_result": 0 },
+    { "member": "Sabrina Lucas", "weight_result": 4, "scaling_level": "Rx", "rounds_result": 3, "reps_result": 0 },
+    { "member": "Valerie Mesenburg", "weight_result": 6, "scaling_level": "Rx", "rounds_result": 4, "reps_result": 7 },
+    { "member": "Dimitar Peresyov", "weight_result": 9, "scaling_level": "Rx", "rounds_result": 4, "reps_result": 12 },
+    { "member": "Wayne Lucas", "weight_result": 9, "scaling_level": "Rx", "rounds_result": 4, "reps_result": 24 }
+   ]
+  },
+  {
+   "date": "2026-11-30", "time": "18:30", "sectionId": "section-1796046965592",
+   "rows": [
+    { "member": "Anfisa Bornemann", "weight_result": 45 },
+    { "member": "Anneke Spegele", "weight_result": 75 },
+    { "member": "Kathrin Mühlen", "weight_result": 65 },
+    { "member": "Christian Tanner", "weight_result": 90 },
+    { "member": "Daniel Braatz", "weight_result": 65 },
+    { "member": "Markus Fischer", "weight_result": 120 },
+    { "member": "Thomas Spegele", "weight_result": 100 },
+    { "member": "Tobias Götte", "weight_result": 100 },
+    { "member": "Volker Gabler", "weight_result": 95 }
+   ]
+  },
+  {
+   "date": "2026-11-30", "time": "18:30", "sectionId": "section-1795956990628-6",
+   "rows": [
+    { "member": "Anfisa Bornemann", "weight_result": 5, "scaling_level": "Rx", "rounds_result": 3, "reps_result": 24 },
+    { "member": "Anneke Spegele", "weight_result": 6, "scaling_level": "Rx", "rounds_result": 4, "reps_result": 24 },
+    { "member": "Kathrin Mühlen", "weight_result": 6, "scaling_level": "Rx", "rounds_result": 5, "reps_result": 19 },
+    { "member": "Christian Tanner", "weight_result": 9, "scaling_level": "Rx", "rounds_result": 4, "reps_result": 16 },
+    { "member": "Daniel Braatz", "weight_result": 9, "scaling_level": "Rx", "rounds_result": 4, "reps_result": 2 },
+    { "member": "Markus Fischer", "weight_result": 9, "scaling_level": "Rx", "rounds_result": 4, "reps_result": 2 },
+    { "member": "Thomas Spegele", "weight_result": 9, "scaling_level": "Rx", "rounds_result": 3, "reps_result": 32 },
+    { "member": "Tobias Götte", "weight_result": 9, "scaling_level": "Rx", "rounds_result": 3, "reps_result": 24 },
+    { "member": "Volker Gabler", "weight_result": 6, "scaling_level": "Rx", "rounds_result": 4, "reps_result": 44 }
+   ]
+  }
+ ]
+}
