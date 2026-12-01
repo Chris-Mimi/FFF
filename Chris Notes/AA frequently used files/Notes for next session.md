@@ -19,7 +19,7 @@ http://192.168.178.75:3000
 * Some members who are parked are still showing up in the Athletes list on Workouts page.
 * Bear Crawl chase around the ring (battle rope), WB Squat Carries
 * Kids 1.7, 27.7 31.7 needs exercises
-* You asked me aboutthe Bash command again! PC
+* And now you asked me to allow reading the .json file. & allow grep
 * I am missing some kids workouts from October, check the security cams and fill them in
 
 Athletes app: Give me the possibility to send Athletes who pay for the app a message.

@@ -1,7 +1,7 @@
 # Active Context
 
-**Version:** 306
-**Updated:** 2026-11-30 (Session 438 — Opus 5.5, Mac. **Coach note pop-up on Members cards + automatic Parent chip.** Previous: S437 — 28 historical Cindy scores, `scripts/insert-benchmark-results.ts`.)
+**Version:** 307
+**Updated:** 2026-11-30 (Session 439 — Opus 5.5, PC. **Explicit git allow rules for PC permission prompts.** Previous: S438 — coach note pop-up on Members cards + automatic Parent chip.)
 
 ---
 
@@ -41,6 +41,8 @@ Synology Drive syncs files in the background and is **not git-aware**. When Chri
 ## ⚡ Next Session Kickoff
 
 _Updated at every session close. The "first 5 minutes of tomorrow" — read this immediately after the regular activeContext + latest project-history file._
+
+**S439 (2026-11-30, PC) — permission prompts only.** **Next PC session: watch whether the session-start git commands (`fetch --prune`, `reset --hard`, `clean`) still prompt** despite the new `Bash(git …:*)` rules. If they do → built-in destructive-command check; change the PC routine instead (ask Chris). S438 questions below were offered at S439 start, not answered — don't re-ask every session.
 
 **S438 (2026-11-30, Mac) — Member notes + Parent chip (`60b4f08`, build clean, SQL run by Chris).** First action: `git pull` + branch housekeeping. Ask Chris once: notes + Parent chip working live? Anna-Katharina Herb's Guardian Only switched off? **Landmine:** the Members fetch selects `coach_member_notes.note` on every tab — if that column ever goes missing, park/block reasons blank too (error is logged). Notes write through `/api/members/status-reason` (`field: 'note'`). "Guardian +" button rejected — Guardian Only = doesn't train; training parents get the derived Parent chip.
 
@@ -188,6 +190,12 @@ Athlete Tools
 
 ## 📍 Current Status (Last 5 Sessions)
 
+**Session 439 (2026-11-30 — Opus 5.5, PC) — PC PERMISSION PROMPTS (settings + rules only, no app code)**
+- PC was at S423 locally → reset to origin/main (S438). No `ccr-*`/`claude/*` branches.
+- 4 Bash prompts at session start despite blanket `Bash` allow → explicit `Bash(git …:*)` rules in `.claude/settings.json` (`c2522a9`). Unverified until next PC session.
+- Rule added: never Read/Grep outside the project on the PC (each prompts).
+- Exercise library Description limit = 1,000 characters (`ExerciseFormModal.tsx:701`, no counter).
+
 **Session 438 (2026-11-28 → 30 — Opus 5.5, Mac) — MEMBER NOTES + PARENT CHIP (all pushed, build clean)**
 - Coach-only note per member (`coach_member_notes.note`), hover pop-up / click to edit on every Members tab (`60b4f08`).
 - Automatic "Parent" chip for training members with linked kids — replaces the requested "Guardian +" button.
@@ -210,14 +218,7 @@ Athlete Tools
 - Open #26.2 "Lunge & Snatch" → "Lunge & DB Alternating Snatch" (6 wods); Chris fixed 9.10 "Snatch game" → "Grab" himself.
 - Rename-to-"Barbell Snatch" considered and rejected (data: wrong hits are rare, single shorthand lines).
 
-**Session 433 (2026-11-13 → 18 — Opus 5.5, Mac) — WAITLIST, TEMPLATE, MANUAL BOOKING TABS, BRACKET MATCH (all pushed, build clean)**
-- Unlimited capacity promotes the whole waitlist (`88ba4a1`).
-- New 7-section default workout template (`a461aad`).
-- Branch housekeeping rule; 8 merged `ccr-*` deleted (`80f413b`).
-- Add Member Manually: Adults/Kids tabs (`2366073`), parked + Guardian Only hidden (`31143ae`).
-- Movement Info finds names before `)` `.` `!` and in all-bracket lines (`28d5b54`).
-
-**Older sessions (57-432):** See `project-history/` folder.
+**Older sessions (57-433):** See `project-history/` folder.
 
 ---
 
