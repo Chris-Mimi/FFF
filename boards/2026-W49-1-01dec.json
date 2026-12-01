@@ -1,0 +1,33 @@
+{
+ "note": "2026 Week 49.1 update, from 'Amelie' down = 01.12 18:00 Sumo DL 3RM + WB/Burpee/Sit-up AMRAP. 'Rx' WB = 6/9kg. '!(HB)' read as heels raised (cf. earlier '(HR)'), '!(depth)' = not to depth -> modified. Manu = Manuel Albrecht (booked). Christian M = Christian Müller, not booked -> booked. Tami = trial.",
+ "sessions": [
+  {
+   "date": "2026-12-01", "time": "18:00", "sectionId": "section-1796046965592",
+   "rows": [
+    { "member": "Amelie Kirch", "weight_result": 80 },
+    { "member": "Jolanda Greif", "weight_result": 52.5 },
+    { "member": "Martina Fenster", "weight_result": 72.5 },
+    { "whiteboard": "Tami", "weight_result": 42.5 },
+    { "member": "Christian Müller", "book": true, "weight_result": 130 },
+    { "member": "Bodo Lehmann", "weight_result": 80 },
+    { "member": "Manuel Albrecht", "weight_result": 75 },
+    { "member": "Stefan G", "weight_result": 95 },
+    { "member": "Thomas Graf", "weight_result": 120 }
+   ]
+  },
+  {
+   "date": "2026-12-01", "time": "18:00", "sectionId": "section-1795956990628-6",
+   "rows": [
+    { "member": "Amelie Kirch", "weight_result": 6, "scaling_level": "Rx", "rounds_result": 4, "reps_result": 24 },
+    { "member": "Jolanda Greif", "weight_result": 3, "scaling_level": "Rx", "rounds_result": 3, "reps_result": 0, "modified": true, "modified_note": "Heels raised" },
+    { "member": "Martina Fenster", "weight_result": 3, "scaling_level": "Rx", "rounds_result": 3, "reps_result": 15, "modified": true, "modified_note": "Depth" },
+    { "whiteboard": "Tami", "weight_result": 4, "scaling_level": "Rx", "rounds_result": 4, "reps_result": 18 },
+    { "member": "Christian Müller", "book": true, "weight_result": 9, "scaling_level": "Rx", "rounds_result": 4, "reps_result": 2, "modified": true, "modified_note": "Heels raised" },
+    { "member": "Bodo Lehmann", "weight_result": 7, "scaling_level": "Rx", "rounds_result": 3, "reps_result": 21 },
+    { "member": "Manuel Albrecht", "weight_result": 6, "scaling_level": "Rx", "rounds_result": 2, "reps_result": 15 },
+    { "member": "Stefan G", "weight_result": 9, "scaling_level": "Rx", "rounds_result": 3, "reps_result": 44 },
+    { "member": "Thomas Graf", "weight_result": 9, "scaling_level": "Rx", "rounds_result": 3, "reps_result": 0 }
+   ]
+  }
+ ]
+}
