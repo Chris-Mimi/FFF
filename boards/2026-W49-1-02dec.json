@@ -1,0 +1,25 @@
+{
+ "note": "2026 Week 49.1 update, from 'Aline' down = 02.12 09:30 Sumo DL 3RM + WB/Burpee/Sit-up AMRAP. 'Rx' WB = 6/9kg. Aline 'Sc Slamball Thruster 10kg' = modified, Sc1 @ 10kg. Chris not booked -> booked.",
+ "sessions": [
+  {
+   "date": "2026-12-02", "time": "09:30", "sectionId": "section-1796046965592",
+   "rows": [
+    { "member": "Aline von Rüden", "weight_result": 90 },
+    { "member": "Anna Kr", "weight_result": 75 },
+    { "member": "Irene Koffler", "weight_result": 80 },
+    { "member": "Michael Städele", "weight_result": 130 },
+    { "member": "Chris Hiles", "book": true, "weight_result": 130 }
+   ]
+  },
+  {
+   "date": "2026-12-02", "time": "09:30", "sectionId": "section-1795956990628-6",
+   "rows": [
+    { "member": "Aline von Rüden", "weight_result": 10, "scaling_level": "Sc1", "rounds_result": 2, "reps_result": 31, "modified": true, "modified_note": "Slamball Thruster 10kg instead of WB" },
+    { "member": "Anna Kr", "weight_result": 6, "scaling_level": "Rx", "rounds_result": 3, "reps_result": 0 },
+    { "member": "Irene Koffler", "weight_result": 6, "scaling_level": "Rx", "rounds_result": 3, "reps_result": 19 },
+    { "member": "Michael Städele", "weight_result": 9, "scaling_level": "Rx", "rounds_result": 4, "reps_result": 35 },
+    { "member": "Chris Hiles", "book": true, "weight_result": 9, "scaling_level": "Rx", "rounds_result": 4, "reps_result": 6 }
+   ]
+  }
+ ]
+}
