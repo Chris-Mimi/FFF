@@ -384,7 +384,8 @@ export function useBookingManagement({
       toast.success(
         j.promotedMemberId
           ? `${memberName}'s booking removed — first on the waitlist moved into the class`
-          : `${memberName}'s booking removed`
+          : `${memberName}'s booking removed`,
+        { description: `${memberName} has been notified by push — only if they have notifications switched on.` }
       );
     } catch (error) {
       console.error('Error removing booking:', error);
