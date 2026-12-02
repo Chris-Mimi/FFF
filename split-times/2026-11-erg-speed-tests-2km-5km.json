@@ -1,0 +1,9 @@
+{
+  "title": "Row 2km, Ski 2km or Airbike 5km Speed Test",
+  "category": "Ergs",
+  "tasks": [
+    { "source": "Concept 2 SkiErg: 2km", "movement": "C2 SkiErg", "amount": "2000 m" },
+    { "source": "Concept 2 Rower: 2km", "movement": "C2 Rower", "amount": "2000 m" },
+    { "source": "Airbike: 5km", "movement": "Airbike", "amount": "5000 m" }
+  ]
+}
