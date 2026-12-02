@@ -62,6 +62,8 @@ interface PacingTask {
   amount_male: string | null;
   category: string;
   note: string | null;
+  /** 'time' = how long a set amount took (lower is better); 'calories' = calories in a set time (higher is better, S440). */
+  score_type?: 'time' | 'calories' | null;
   created_at: string;
 }
 
@@ -70,7 +72,8 @@ interface PacingScore {
   task_id: string;
   member_id: string | null;
   legacy_name: string | null;
-  time_seconds: number;
+  time_seconds: number | null;
+  calories?: number | null;
   round_phase: Phase;
   round_place: Place;
   scaling: string | null;
@@ -108,6 +111,20 @@ const parseDeDate = (v: string): string | null => {
   return `${y}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
 };
 
+const isCals = (t: { score_type?: string | null } | null | undefined) => t?.score_type === 'calories';
+/** The score's number: calories for calorie tasks, seconds for time tasks. */
+const valOf = (s: { time_seconds: number | null; calories?: number | null }) => s.calories ?? s.time_seconds ?? 0;
+const fmtVal = (v: number, cals: boolean) => (cals ? `${Math.round(v)} cal` : fmtTime(v));
+const fmtScore = (s: { time_seconds: number | null; calories?: number | null }) =>
+  s.calories != null ? fmtVal(s.calories, true) : fmtTime(s.time_seconds ?? 0);
+/** Time as m:ss, or a whole number of calories. */
+const parseResult = (v: string, cals: boolean): number | null => {
+  if (!cals) return parseTime(v);
+  const m = v.trim().match(/^(\d{1,4})$/);
+  return m && Number(m[1]) > 0 ? Number(m[1]) : null;
+};
+const resultFields = (v: number, cals: boolean) => (cals ? { calories: v, time_seconds: null } : { time_seconds: v, calories: null });
+
 const showDate = (iso: string | null) => (iso ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(2, 4)}` : '–');
 
 const taskTitle = (t: PacingTask) => {
@@ -115,11 +132,12 @@ const taskTitle = (t: PacingTask) => {
   return t.amount ? `${t.movement} · ${t.amount}` : t.movement;
 };
 
+/** min = BEST score, max = WORST (for calories the best is the highest number). */
 interface Summary { min: number; med: number; max: number; fastWho: string; slowWho: string }
 
-function summarise(rows: { seconds: number; who: string }[]): Summary | null {
+function summarise(rows: { seconds: number; who: string }[], cals = false): Summary | null {
   if (!rows.length) return null;
-  const s = [...rows].sort((a, b) => a.seconds - b.seconds);
+  const s = [...rows].sort((a, b) => (cals ? b.seconds - a.seconds : a.seconds - b.seconds));
   const v = s.map(r => r.seconds);
   const n = v.length;
   const med = n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2;
@@ -355,7 +373,8 @@ export default function PacingTab() {
               const athletes = new Set(rows.map(nameOf)).size;
               const inHelper = helper.some(h => h.id === t.id);
               const split = !!(t.amount_female || t.amount_male);
-              const toRows = (list: PacingScore[]) => list.map(s => ({ seconds: s.time_seconds, who: nameOf(s) }));
+              const cals = isCals(t);
+              const toRows = (list: PacingScore[]) => list.map(s => ({ seconds: valOf(s), who: nameOf(s) }));
               return (
                 <article key={t.id} className='bg-white rounded-lg p-3 sm:p-4 grid gap-3'>
                   <div className='flex flex-wrap gap-2 items-start justify-between'>
@@ -373,12 +392,14 @@ export default function PacingTab() {
                     </div>
                     <div className='flex flex-wrap gap-1.5 items-center'>
                       <button onClick={() => setScoreModal({ taskId: t.id, editing: null })} className='px-2.5 py-1 text-xs sm:text-sm border border-gray-200 rounded-lg hover:bg-gray-50 font-medium'>+ Scores</button>
-                      <button
-                        onClick={() => toggleHelper(t.id)}
-                        className={`px-2.5 py-1 text-xs sm:text-sm rounded-lg font-medium border flex items-center gap-1 ${inHelper ? 'bg-[#178da6] border-[#178da6] text-white' : 'border-gray-200 hover:bg-gray-50'}`}
-                      >
-                        <Timer size={14} />{inHelper ? 'In helper' : 'Add to helper'}
-                      </button>
+                      {!cals && (
+                        <button
+                          onClick={() => toggleHelper(t.id)}
+                          className={`px-2.5 py-1 text-xs sm:text-sm rounded-lg font-medium border flex items-center gap-1 ${inHelper ? 'bg-[#178da6] border-[#178da6] text-white' : 'border-gray-200 hover:bg-gray-50'}`}
+                        >
+                          <Timer size={14} />{inHelper ? 'In helper' : 'Add to helper'}
+                        </button>
+                      )}
                       <button onClick={() => setTaskModal({ editing: t })} className='p-1.5 border border-gray-200 rounded-lg text-gray-500 hover:text-gray-900' aria-label='Edit task'><Edit2 size={15} /></button>
                       <button onClick={() => deleteTask(t)} className='p-1.5 border border-gray-200 rounded-lg text-gray-500 hover:text-red-600' aria-label='Delete task'><Trash2 size={15} /></button>
                     </div>
@@ -388,23 +409,23 @@ export default function PacingTab() {
                     <div className='grid gap-2'>
                       {(['F', 'M'] as const).map(g => {
                         const list = counted.list.filter(s => s.member_id && memberById.get(s.member_id)?.gender === g);
-                        const sum = summarise(toRows(list));
+                        const sum = summarise(toRows(list), cals);
                         if (!sum) return null;
                         return (
                           <div key={g} className='grid gap-1.5'>
                             <div className='text-xs font-semibold text-gray-500'>{g === 'F' ? `♀ ${t.amount_female ?? ''}` : `♂ ${t.amount_male ?? ''}`}</div>
-                            <StatTiles s={sum} />
+                            <StatTiles s={sum} cals={cals} />
                           </div>
                         );
                       })}
                     </div>
                   ) : (() => {
-                    const sum = summarise(toRows(counted.list));
+                    const sum = summarise(toRows(counted.list), cals);
                     if (!sum) return <div className='text-sm text-gray-500'>No scores yet.</div>;
                     return (
                       <>
-                        <StatTiles s={sum} />
-                        <RangeStrip rows={counted.list} sum={sum} nameOf={nameOf} />
+                        <StatTiles s={sum} cals={cals} />
+                        <RangeStrip rows={counted.list} sum={sum} nameOf={nameOf} cals={cals} />
                       </>
                     );
                   })()}
@@ -417,6 +438,7 @@ export default function PacingTab() {
                       {openTasks[t.id] && (
                         <ScoreTable
                           rows={rows}
+                          cals={cals}
                           scaledOnly={counted.scaledOnly}
                           nameOf={nameOf}
                           onEdit={s => setScoreModal({ taskId: t.id, editing: s })}
@@ -458,6 +480,7 @@ export default function PacingTab() {
       {scoreModal && (scoreModal.editing ? (
         <EditScoreModal
           score={scoreModal.editing}
+          cals={isCals(tasks.find(t => t.id === scoreModal.editing!.task_id))}
           members={members}
           nameOf={nameOf}
           onClose={() => setScoreModal(null)}
@@ -478,45 +501,46 @@ export default function PacingTab() {
 
 // ---------- pieces ----------
 
-function StatTiles({ s }: { s: Summary }) {
+function StatTiles({ s, cals = false }: { s: Summary; cals?: boolean }) {
   const tile = (k: string, v: number, who: string) => (
     <div className='bg-gray-50 rounded-lg px-2.5 py-2 min-w-0'>
       <div className='text-[10px] sm:text-[11px] uppercase tracking-wider text-gray-500 font-semibold'>{k}</div>
-      <div className='text-lg sm:text-xl font-semibold font-mono tabular-nums'>{fmtTime(v)}</div>
+      <div className='text-lg sm:text-xl font-semibold font-mono tabular-nums'>{fmtVal(v, cals)}</div>
       <div className='text-xs text-gray-500 truncate' title={who}>{who}</div>
     </div>
   );
   return (
     <div className='grid grid-cols-3 gap-2'>
-      {tile('Fastest', s.min, s.fastWho)}
+      {tile(cals ? 'Most' : 'Fastest', s.min, s.fastWho)}
       {tile('Median', s.med, 'middle of the group')}
-      {tile('Slowest', s.max, s.slowWho)}
+      {tile(cals ? 'Fewest' : 'Slowest', s.max, s.slowWho)}
     </div>
   );
 }
 
-function RangeStrip({ rows, sum, nameOf }: { rows: PacingScore[]; sum: Summary; nameOf: (s: PacingScore) => string }) {
-  const span = Math.max(1, sum.max - sum.min);
+function RangeStrip({ rows, sum, nameOf, cals = false }: { rows: PacingScore[]; sum: Summary; nameOf: (s: PacingScore) => string; cals?: boolean }) {
+  const span = Math.max(1, Math.abs(sum.max - sum.min));
   return (
     <div className='relative h-9 mx-2' aria-hidden='true'>
       <div className='absolute inset-x-0 top-[11px] h-1 rounded bg-gradient-to-r from-teal-100 via-amber-200 to-orange-200' />
       {rows.map(s => (
         <span
           key={s.id}
-          title={`${nameOf(s)} ${fmtTime(s.time_seconds)} · ${whenText(s)}`}
+          title={`${nameOf(s)} ${fmtScore(s)} · ${whenText(s)}`}
           className={`absolute top-1.5 w-3.5 h-3.5 -ml-[7px] rounded-full border-2 border-white shadow ${DOT[freshness(s.round_phase, s.round_place)]}`}
-          style={{ left: `${((s.time_seconds - sum.min) / span) * 100}%` }}
+          style={{ left: `${(Math.abs(valOf(s) - sum.min) / span) * 100}%` }}
         />
       ))}
-      <span className='absolute top-6 -left-2 text-[11px] text-gray-500 font-mono'>{fmtTime(sum.min)}</span>
-      <span className='absolute top-6 -right-2 text-[11px] text-gray-500 font-mono'>{fmtTime(sum.max)}</span>
+      <span className='absolute top-6 -left-2 text-[11px] text-gray-500 font-mono'>{fmtVal(sum.min, cals)}</span>
+      <span className='absolute top-6 -right-2 text-[11px] text-gray-500 font-mono'>{fmtVal(sum.max, cals)}</span>
     </div>
   );
 }
 
 /** Score list with tick boxes: set Date / Round / Place / Scale on many scores at once, or delete them. */
-function ScoreTable({ rows, scaledOnly, nameOf, onEdit, onOpenDate, onChanged }: {
+function ScoreTable({ rows, cals, scaledOnly, nameOf, onEdit, onOpenDate, onChanged }: {
   rows: PacingScore[];
+  cals: boolean;
   scaledOnly: boolean;
   nameOf: (s: PacingScore) => string;
   onEdit: (s: PacingScore) => void;
@@ -530,7 +554,7 @@ function ScoreTable({ rows, scaledOnly, nameOf, onEdit, onOpenDate, onChanged }:
   const [bScale, setBScale] = useState('');
   const [busy, setBusy] = useState(false);
 
-  const sorted = [...rows].sort((a, b) => Number(isScaled(a)) - Number(isScaled(b)) || a.time_seconds - b.time_seconds);
+  const sorted = [...rows].sort((a, b) => Number(isScaled(a)) - Number(isScaled(b)) || (cals ? valOf(b) - valOf(a) : valOf(a) - valOf(b)));
   const allOn = selected.size === rows.length && rows.length > 0;
   const toggle = (id: string) => setSelected(s => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
 
@@ -585,7 +609,7 @@ function ScoreTable({ rows, scaledOnly, nameOf, onEdit, onOpenDate, onChanged }:
                 <input type='checkbox' checked={allOn} onChange={() => setSelected(allOn ? new Set() : new Set(rows.map(r => r.id)))} aria-label='Select all' />
               </th>
               <th className='text-left px-3 py-2'>Athlete</th>
-              <th className='text-left px-3 py-2'>Time</th>
+              <th className='text-left px-3 py-2'>{cals ? 'Calories' : 'Time'}</th>
               <th className='text-left px-3 py-2'>When</th>
               <th className='text-left px-3 py-2'>Scale</th>
               <th className='text-left px-3 py-2'>Date</th>
@@ -603,7 +627,7 @@ function ScoreTable({ rows, scaledOnly, nameOf, onEdit, onOpenDate, onChanged }:
                   {!s.member_id && <span className='ml-1.5 text-[10px] text-gray-400' title='Imported from the old note — not a member'>(ex)</span>}
                   {s.note && <span className='block text-xs text-gray-500 whitespace-normal'>{s.note}</span>}
                 </td>
-                <td className='px-3 py-1.5 font-mono tabular-nums'>{fmtTime(s.time_seconds)}</td>
+                <td className='px-3 py-1.5 font-mono tabular-nums'>{fmtScore(s)}</td>
                 <td className='px-3 py-1.5'><span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full ${TAG[freshness(s.round_phase, s.round_place)]}`}>{whenText(s)}</span></td>
                 <td className='px-3 py-1.5'>{s.scaling || '–'}</td>
                 <td className='px-3 py-1.5 font-mono tabular-nums'>
@@ -616,7 +640,7 @@ function ScoreTable({ rows, scaledOnly, nameOf, onEdit, onOpenDate, onChanged }:
                 <td className='px-2 py-1.5'>
                   <div className='flex gap-1 justify-end'>
                     <button onClick={() => onEdit(s)} className='p-1 text-gray-500 hover:text-gray-900' aria-label='Edit score'><Edit2 size={14} /></button>
-                    <button onClick={() => remove([s.id], `${nameOf(s)}'s ${fmtTime(s.time_seconds)}`)} className='p-1 text-gray-500 hover:text-red-600' aria-label='Delete score'><Trash2 size={14} /></button>
+                    <button onClick={() => remove([s.id], `${nameOf(s)}'s ${fmtScore(s)}`)} className='p-1 text-gray-500 hover:text-red-600' aria-label='Delete score'><Trash2 size={14} /></button>
                   </div>
                 </td>
               </tr>
@@ -642,8 +666,8 @@ function HelperPanel({ tasks, scoresByTask, helper, setHelper, transition, setTr
   let fast = 0, med = 0, slow = 0, count = 0;
   const items = helper.map(h => {
     const t = tasks.find(x => x.id === h.id);
-    const sum = summarise(countedScores(scoresByTask.get(h.id) ?? []).list.map(s => ({ seconds: s.time_seconds, who: '' })));
-    if (t && sum) { fast += sum.min * h.n; med += sum.med * h.n; slow += sum.max * h.n; count += h.n; }
+    const sum = summarise(countedScores(scoresByTask.get(h.id) ?? []).list.map(s => ({ seconds: valOf(s), who: '' })));
+    if (t && sum && !isCals(t)) { fast += sum.min * h.n; med += sum.med * h.n; slow += sum.max * h.n; count += h.n; }
     return { h, t };
   }).filter(x => x.t);
   const tr = transition * count;
@@ -718,6 +742,7 @@ function TaskModal({ editing, library, onClose, onSaved }: {
   const [amountM, setAmountM] = useState(editing?.amount_male ?? '');
   const [category, setCategory] = useState(editing?.category ?? 'Runs');
   const [note, setNote] = useState(editing?.note ?? '');
+  const [scoreType, setScoreType] = useState<'time' | 'calories'>(isCals(editing) ? 'calories' : 'time');
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
 
@@ -734,6 +759,8 @@ function TaskModal({ editing, library, onClose, onSaved }: {
       amount_male: split ? amountM.trim() : null,
       category,
       note: note.trim() || null,
+      // The type can't change once a task exists — its scores are stored in that unit.
+      ...(editing ? {} : { score_type: scoreType }),
       updated_at: new Date().toISOString(),
     };
     const { error: err } = editing
@@ -758,6 +785,14 @@ function TaskModal({ editing, library, onClose, onSaved }: {
             <input list='pacing-library' value={movement} onChange={e => setMovement(e.target.value)} placeholder='e.g. Run 400m' className={inputCls} autoFocus />
             <datalist id='pacing-library'>{library.map(e => <option key={e.id} value={e.name} />)}</datalist>
           </label>
+          <label className='grid gap-1 text-sm font-medium'>
+            Score
+            <select value={scoreType} onChange={e => setScoreType(e.target.value as 'time' | 'calories')} disabled={!!editing} className={`${inputCls} disabled:bg-gray-100`}>
+              <option value='time'>Time for a set amount (e.g. 500 m) — fastest is best</option>
+              <option value='calories'>Calories in a set time (e.g. 3 min) — most is best</option>
+            </select>
+            {editing && <span className='text-xs font-normal text-gray-500'>Can&apos;t be changed once the task exists.</span>}
+          </label>
           <label className='flex items-center gap-2 text-sm'>
             <input type='checkbox' checked={split} onChange={e => setSplit(e.target.checked)} /> Different amount for ♀ and ♂
           </label>
@@ -769,7 +804,7 @@ function TaskModal({ editing, library, onClose, onSaved }: {
           ) : (
             <label className='grid gap-1 text-sm font-medium'>
               Amount <span className='text-xs font-normal text-gray-500'>leave empty when the name says it (Run 400m)</span>
-              <input value={amount} onChange={e => setAmount(e.target.value)} placeholder='30 reps, 500 m…' className={inputCls} />
+              <input value={amount} onChange={e => setAmount(e.target.value)} placeholder={scoreType === 'calories' ? '3 min' : '30 reps, 500 m…'} className={inputCls} />
             </label>
           )}
           <label className='grid gap-1 text-sm font-medium'>
@@ -838,6 +873,9 @@ function AddScoresModal({ tasks, taskId, members, onClose, onSaved }: {
   const [saving, setSaving] = useState(false);
 
   const pasteRows = useMemo(() => parsePaste(paste, members, date || null), [paste, members, date]);
+  const cals = isCals(tasks.find(t => t.id === task));
+  // Pasting reads min:sec times only — calorie tasks use the rows.
+  const effMode = cals ? 'rows' : mode;
 
   const setRow = (i: number, patch: Partial<EntryRow>) =>
     setRows(rs => {
@@ -848,20 +886,20 @@ function AddScoresModal({ tasks, taskId, members, onClose, onSaved }: {
 
   const filled = rows.filter(r => r.athlete.trim() || r.time.trim());
   const rowError = (r: EntryRow) =>
-    !resolveMember(r.athlete, members) ? 'member' : parseTime(r.time) === null ? 'time' : '';
+    !resolveMember(r.athlete, members) ? 'member' : parseResult(r.time, cals) === null ? 'time' : '';
 
   const save = async () => {
     setError('');
     if (!task) { setError('Pick a task.'); return; }
     const shared = { task_id: task, round_place: place || null };
     let insert: Record<string, unknown>[] = [];
-    if (mode === 'rows') {
-      if (!filled.length) { setError('Add at least one athlete and time.'); return; }
-      if (filled.some(r => rowError(r))) { setError('Fix the boxes marked in red: pick a member from the list, and write times as min:sec.'); return; }
+    if (effMode === 'rows') {
+      if (!filled.length) { setError(`Add at least one athlete and ${cals ? 'calorie score' : 'time'}.`); return; }
+      if (filled.some(r => rowError(r))) { setError(`Fix the boxes marked in red: pick a member from the list, and write ${cals ? 'calories as a whole number' : 'times as min:sec'}.`); return; }
       insert = filled.map(r => ({
         ...shared,
         member_id: resolveMember(r.athlete, members)!.id,
-        time_seconds: parseTime(r.time)!,
+        ...resultFields(parseResult(r.time, cals)!, cals),
         round_phase: phase || null,
         scaling: r.sc || scaling || null,
         score_date: date || null,
@@ -911,7 +949,7 @@ function AddScoresModal({ tasks, taskId, members, onClose, onSaved }: {
             </div>
           </div>
 
-          <div className='flex gap-1.5'>
+          <div className={`flex gap-1.5 ${cals ? 'hidden' : ''}`}>
             {(['rows', 'paste'] as const).map(m => (
               <button key={m} onClick={() => setMode(m)} className={`px-3 py-1 rounded-full text-sm border ${mode === m ? 'bg-[#178da6]/10 border-[#178da6] text-[#178da6] font-semibold' : 'border-gray-200'}`}>
                 {m === 'rows' ? 'Type names & times' : 'Paste a list'}
@@ -919,10 +957,10 @@ function AddScoresModal({ tasks, taskId, members, onClose, onSaved }: {
             ))}
           </div>
 
-          {mode === 'rows' ? (
+          {effMode === 'rows' ? (
             <div className='grid gap-1.5'>
               <div className='grid grid-cols-[minmax(0,1fr)_80px_88px] gap-1.5 text-xs font-semibold text-gray-500'>
-                <span>Athlete</span><span>Time</span><span>Scale</span>
+                <span>Athlete</span><span>{cals ? 'Calories' : 'Time'}</span><span>Scale</span>
               </div>
               {rows.map((r, i) => {
                 const err = (r.athlete.trim() || r.time.trim()) ? rowError(r) : '';
@@ -930,7 +968,7 @@ function AddScoresModal({ tasks, taskId, members, onClose, onSaved }: {
                   <div key={i} className='grid grid-cols-[minmax(0,1fr)_80px_88px] gap-1.5'>
                     <input list='pacing-members' value={r.athlete} onChange={e => setRow(i, { athlete: e.target.value })} placeholder='Name…'
                       className={`${inputCls} ${err === 'member' ? 'border-red-400' : ''}`} autoFocus={i === 0} />
-                    <input value={r.time} onChange={e => setRow(i, { time: e.target.value })} placeholder='2:18' inputMode='numeric'
+                    <input value={r.time} onChange={e => setRow(i, { time: e.target.value })} placeholder={cals ? '45' : '2:18'} inputMode='numeric'
                       className={`${inputCls} font-mono ${err === 'time' ? 'border-red-400' : ''}`} />
                     <select value={r.sc} onChange={e => setRow(i, { sc: e.target.value })} className={`${inputCls} px-1.5`} title='Only if different from the scale above'>
                       <option value=''>as above</option><option>Rx</option><option>Sc</option>
@@ -973,8 +1011,9 @@ function AddScoresModal({ tasks, taskId, members, onClose, onSaved }: {
   );
 }
 
-function EditScoreModal({ score, members, nameOf, onClose, onSaved }: {
+function EditScoreModal({ score, cals, members, nameOf, onClose, onSaved }: {
   score: PacingScore;
+  cals: boolean;
   members: MemberLite[];
   nameOf: (s: PacingScore) => string;
   onClose: () => void;
@@ -982,7 +1021,7 @@ function EditScoreModal({ score, members, nameOf, onClose, onSaved }: {
 }) {
   const originalName = nameOf(score);
   const [athlete, setAthlete] = useState(originalName);
-  const [time, setTime] = useState(fmtTime(score.time_seconds));
+  const [time, setTime] = useState(cals ? String(score.calories ?? '') : fmtTime(score.time_seconds ?? 0));
   const [phase, setPhase] = useState<string>(score.round_phase ?? '');
   const [place, setPlace] = useState<string>(score.round_place ?? '');
   const [scaling, setScaling] = useState(score.scaling ?? '');
@@ -993,8 +1032,8 @@ function EditScoreModal({ score, members, nameOf, onClose, onSaved }: {
 
   const save = async () => {
     setError('');
-    const secs = parseTime(time);
-    if (secs === null) { setError('Write the time as minutes:seconds, e.g. 2:18.'); return; }
+    const secs = parseResult(time, cals);
+    if (secs === null) { setError(cals ? 'Write the calories as a whole number, e.g. 45.' : 'Write the time as minutes:seconds, e.g. 2:18.'); return; }
     const member = resolveMember(athlete, members);
     const keepLegacy = !score.member_id && athlete.trim() === originalName;
     if (!member && !keepLegacy) { setError('Pick the athlete from the members list.'); return; }
@@ -1002,7 +1041,7 @@ function EditScoreModal({ score, members, nameOf, onClose, onSaved }: {
     const { error: err } = await supabase.from('pacing_scores').update({
       member_id: member?.id ?? null,
       legacy_name: member ? null : score.legacy_name,
-      time_seconds: secs,
+      ...resultFields(secs, cals),
       round_phase: phase || null,
       round_place: place || null,
       scaling: scaling || null,
@@ -1029,7 +1068,7 @@ function EditScoreModal({ score, members, nameOf, onClose, onSaved }: {
               <input list='pacing-members-edit' value={athlete} onChange={e => setAthlete(e.target.value)} className={inputCls} />
               <datalist id='pacing-members-edit'>{members.map(m => <option key={m.id} value={m.label} />)}</datalist>
             </label>
-            <label className='grid gap-1 text-sm font-medium'>Time <span className='text-xs font-normal text-gray-500'>min:sec</span>
+            <label className='grid gap-1 text-sm font-medium'>{cals ? 'Calories' : 'Time'} <span className='text-xs font-normal text-gray-500'>{cals ? 'whole number' : 'min:sec'}</span>
               <input value={time} onChange={e => setTime(e.target.value)} inputMode='numeric' className={`${inputCls} font-mono`} />
             </label>
             <label className='grid gap-1 text-sm font-medium'>Scale<ScaleSelect value={scaling} onChange={setScaling} /></label>
