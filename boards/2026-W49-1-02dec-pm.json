@@ -1,0 +1,35 @@
+{
+ "note": "2026 Week 49.1 update: 02.12 17:15 (3 parts, each 'cals/reps scaling': Pt1 SkiErg+HSPU, Pt2 Rower+GHD SU, Pt3 Airbike+Ring Chin-up) and 02.12 18:30 KB complex (KB = Load 1, R+R, 'Sc' = Sc1, unmarked = Rx; 'Rx' KB = 16/24kg). Lena Pt3 board '39.3' cals stored as 39. Anni = Anneke Spegele. Anfisa not booked -> booked 18:30. Niko + Michi W held back: booked into 18:25 (Sumo DL), coach-cancelled from 18:30.",
+ "sessions": [
+  { "date": "2026-12-02", "time": "17:15", "sectionId": "section-1792585351650", "rows": [
+    { "member": "Amelie Kirch", "calories_result": 31, "reps_result": 55, "scaling_level": "Sc3" },
+    { "member": "Dinny Braatz", "calories_result": 31, "reps_result": 28, "scaling_level": "Sc2" },
+    { "member": "Lena Jähn", "calories_result": 39, "reps_result": 12, "scaling_level": "Sc1" },
+    { "member": "Sabrina Lucas", "calories_result": 30, "reps_result": 32, "scaling_level": "Sc3" },
+    { "member": "Valerie Mesenburg", "calories_result": 34, "reps_result": 40, "scaling_level": "Sc3" },
+    { "member": "Wayne Lucas", "calories_result": 51, "reps_result": 18, "scaling_level": "Rx" }
+  ]},
+  { "date": "2026-12-02", "time": "17:15", "sectionId": "section-1792585400677", "rows": [
+    { "member": "Amelie Kirch", "calories_result": 40, "reps_result": 36, "scaling_level": "Sc1" },
+    { "member": "Dinny Braatz", "calories_result": 33, "reps_result": 33, "scaling_level": "Rx" },
+    { "member": "Lena Jähn", "calories_result": 38, "reps_result": 29, "scaling_level": "Rx" },
+    { "member": "Sabrina Lucas", "calories_result": 30, "reps_result": 38, "scaling_level": "Sc3" },
+    { "member": "Valerie Mesenburg", "calories_result": 43, "reps_result": 33, "scaling_level": "Rx" },
+    { "member": "Wayne Lucas", "calories_result": 53, "reps_result": 40, "scaling_level": "Rx" }
+  ]},
+  { "date": "2026-12-02", "time": "17:15", "sectionId": "section-1792585434417", "rows": [
+    { "member": "Amelie Kirch", "calories_result": 41, "reps_result": 13, "scaling_level": "Sc1" },
+    { "member": "Dinny Braatz", "calories_result": 29, "reps_result": 4, "scaling_level": "Rx" },
+    { "member": "Lena Jähn", "calories_result": 39, "reps_result": 19, "scaling_level": "Sc1" },
+    { "member": "Sabrina Lucas", "calories_result": 29, "reps_result": 15, "scaling_level": "Sc3" },
+    { "member": "Valerie Mesenburg", "calories_result": 39, "reps_result": 18, "scaling_level": "Sc1" },
+    { "member": "Wayne Lucas", "calories_result": 55, "reps_result": 15, "scaling_level": "Rx" }
+  ]},
+  { "date": "2026-12-02", "time": "18:30", "sectionId": "section-1769605693275", "rows": [
+    { "member": "Anfisa Bornemann", "book": true, "weight_result": 10, "scaling_level": "Sc1", "rounds_result": 8, "reps_result": 7 },
+    { "member": "Anneke Spegele", "weight_result": 16, "scaling_level": "Rx", "rounds_result": 9, "reps_result": 0 },
+    { "member": "Martina Fenster", "weight_result": 8, "scaling_level": "Sc1", "rounds_result": 6, "reps_result": 0 },
+    { "member": "Thomas Spegele", "weight_result": 20, "scaling_level": "Rx", "rounds_result": 6, "reps_result": 13 }
+  ]}
+ ]
+}
