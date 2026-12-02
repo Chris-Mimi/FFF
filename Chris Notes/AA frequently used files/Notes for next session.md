@@ -21,7 +21,8 @@ http://192.168.178.75:3000
 * Kids 1.7, 27.7 31.7 needs exercises
 * And now you asked me to allow reading the .json file. & allow grep
 * I am missing some kids workouts from October, check the security cams and fill them in
-
+* "Add the scores from the Run 5km Speed Test workouts to Split Times." This is an example command for the Split Times tab in Toolkit.
+* Toolkit: Split Times: Create a new task for 3 mins SkiErg, Rower & Airbike and add the scores from 
 Athletes app: Give me the possibility to send Athletes who pay for the app a message.
 * Parked athletes shouldn't appear as athletes to select in the Session Management or 
 * NOTE: Eufy clip saved to Mac: Foam roller movements from 10.06.26 to sav e to YT and then link in app exercises.

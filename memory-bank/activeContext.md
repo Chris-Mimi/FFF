@@ -1,7 +1,7 @@
 # Active Context
 
-**Version:** 307
-**Updated:** 2026-11-30 (Session 439 — Opus 5.5, PC. **Explicit git allow rules for PC permission prompts.** Previous: S438 — coach note pop-up on Members cards + automatic Parent chip.)
+**Version:** 308
+**Updated:** 2026-12-02 (Session 440 — Opus 5.5, Mac. **Split Times: erg imports + calorie tasks; booking-removal toast.** Previous: S439 — PC permission prompts.)
 
 ---
 
@@ -41,6 +41,8 @@ Synology Drive syncs files in the background and is **not git-aware**. When Chri
 ## ⚡ Next Session Kickoff
 
 _Updated at every session close. The "first 5 minutes of tomorrow" — read this immediately after the regular activeContext + latest project-history file._
+
+**S440 (2026-12-02, Mac) — Split Times (`25dc165`, `d784d08`, build clean, SQL run by Chris).** First action: `git pull` + branch housekeeping. **Split Times imports = I run them, Chris only asks** ("add the X scores to Split Times") → `scripts/import-split-times-from-workouts.ts split-times/<file>.json [--commit]` (config format in the header; dry run first; re-run safe). **Calorie tasks** (`pacing_tasks.score_type='calories'`, `pacing_scores.calories`): most is best, no time-cap helper, scores from photos go in the config's `manual` list. Open: Chris may say who started the MetCon on which erg → update `round_phase` for those athletes (tick-box bulk edit exists; per-athlete order shortcut offered, not asked for). Booking removal toast now reminds "notified by push — only if switched on".
 
 **S439 (2026-11-30, PC) — permission prompts only.** **Next PC session: watch whether the session-start git commands (`fetch --prune`, `reset --hard`, `clean`) still prompt** despite the new `Bash(git …:*)` rules. If they do → built-in destructive-command check; change the PC routine instead (ask Chris). S438 questions below were offered at S439 start, not answered — don't re-ask every session.
 
@@ -190,6 +192,11 @@ Athlete Tools
 
 ## 📍 Current Status (Last 5 Sessions)
 
+**Session 440 (2026-12-02 — Opus 5.5, Mac) — SPLIT TIMES ERG IMPORTS + CALORIE TASKS (all pushed, build clean)**
+- Booking-removal toast reminds that the athlete got a push, if enabled (`38ef23c`).
+- Reusable `scripts/import-split-times-from-workouts.ts`; 2 km Ski/Row + 5 km Airbike speed tests → 57 scores (`25dc165`).
+- Calorie tasks in Split Times (SQL + page + script `manual` scores) (`d784d08`); MetCon DBPP/BGM 3-min erg cals → 48 scores read from photos 48.2 + 49.1.
+
 **Session 439 (2026-11-30 — Opus 5.5, PC) — PC PERMISSION PROMPTS (settings + rules only, no app code)**
 - PC was at S423 locally → reset to origin/main (S438). No `ccr-*`/`claude/*` branches.
 - 4 Bash prompts at session start despite blanket `Bash` allow → explicit `Bash(git …:*)` rules in `.claude/settings.json` (`c2522a9`). Unverified until next PC session.
@@ -213,12 +220,7 @@ Athlete Tools
 - Kids 10-Card price server-side + note records card type (`3e415c1`); Payment tab buys for the child (`0bba5fc`).
 - Markus Fischer's 14.11 Kids card (€85) moved to Jano (2/10); Markus back on 12.10 cash card (6/10); Jano 16.11 booking marked consumed.
 
-**Session 434 (2026-11-18 — Opus 5.5, Mac) — PLANNER POPOVER CLARITY (all pushed, build clean)**
-- Last-5 popovers show the line that got each workout counted (`dbd88f0`) + class times (`d5f330e`).
-- Open #26.2 "Lunge & Snatch" → "Lunge & DB Alternating Snatch" (6 wods); Chris fixed 9.10 "Snatch game" → "Grab" himself.
-- Rename-to-"Barbell Snatch" considered and rejected (data: wrong hits are rare, single shorthand lines).
-
-**Older sessions (57-433):** See `project-history/` folder.
+**Older sessions (57-434):** See `project-history/` folder.
 
 ---
 
@@ -249,6 +251,7 @@ Athlete Tools
 
 ## 📋 Next Immediate Steps
 
+00000. **Split Times (S440):** Chris asks → I import (script above). Optional: MetCon erg start order per athlete if Chris provides it.
 0000. **Member notes + Parent chip (S438):** confirm live with Chris; Anna-Katharina Herb's Guardian Only → off (Chris does it).
 000. **Historical benchmark scores (S437):** Chris dictates → `scripts/insert-benchmark-results.ts`. Cindy so far (28 rows). S436 log back-fill offered, optional.
 00. **Wellpass re-sync (S435):** Chris syncs the corrected Excel once the `a5c4fdb` deploy is live → run `scripts/compare-wellpass-excel.ts` → expect 0 differences. Check whether either Anna got blocked by that sync.
