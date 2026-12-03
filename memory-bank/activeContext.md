@@ -1,7 +1,7 @@
 # Active Context
 
-**Version:** 308
-**Updated:** 2026-12-02 (Session 440 — Opus 5.5, Mac. **Split Times: erg imports + calorie tasks; booking-removal toast.** Previous: S439 — PC permission prompts.)
+**Version:** 309
+**Updated:** 2026-12-03 (Session 441 — Opus 5.5, Mac. **Trial link moves scores; 02.12 09:30 time restored.** Previous: S440 — Split Times erg imports + calorie tasks.)
 
 ---
 
@@ -41,6 +41,8 @@ Synology Drive syncs files in the background and is **not git-aware**. When Chri
 ## ⚡ Next Session Kickoff
 
 _Updated at every session close. The "first 5 minutes of tomorrow" — read this immediately after the regular activeContext + latest project-history file._
+
+**S441 (2026-12-03, Mac) — Trial link + lost 09:30 (`55fd3f6`, build clean).** First action: `git pull` + branch housekeeping. **Link to member now moves the trial's scores** on that workout to the member (collisions stay + reported in the toast); results modal hides linked trials (`bookings.linked_trial_name` or `members.whiteboard_name`); Link list hides under-16s outside kids/turnen classes. Repair `scripts/move-linked-trial-scores.ts` (re-run = 0). **Moved trial scores never get Lifts/Benchmark entries until the class is re-saved in Enter Scores** — the toast says so. **"Workout lost" = check the session's time first:** the workout window's header time box saves onto the ORIGINAL on Save (S441: copy to today left 02.12 09:30 at 17:55 — `weekly_sessions.time` + `wods.publish_time` + `wods.class_times` all overwritten). Google Calendar for 02.12 09:30 may still say 17:55 (re-publish fixes). Open: did Niko + Michi W do Sumo DL 02.12 evening? (phone notes say 18:25 Sumo DL; both now confirmed 18:30, no Sumo DL score.)
 
 **S440 (2026-12-02, Mac) — Split Times (`25dc165`, `d784d08`, build clean, SQL run by Chris).** First action: `git pull` + branch housekeeping. **Split Times imports = I run them, Chris only asks** ("add the X scores to Split Times") → `scripts/import-split-times-from-workouts.ts split-times/<file>.json [--commit]` (config format in the header; dry run first; re-run safe). **Calorie tasks** (`pacing_tasks.score_type='calories'`, `pacing_scores.calories`): most is best, no time-cap helper, scores from photos go in the config's `manual` list. Open: Chris may say who started the MetCon on which erg → update `round_phase` for those athletes (tick-box bulk edit exists; per-athlete order shortcut offered, not asked for). Booking removal toast now reminds "notified by push — only if switched on".
 
@@ -192,6 +194,11 @@ Athlete Tools
 
 ## 📍 Current Status (Last 5 Sessions)
 
+**Session 441 (2026-12-03 — Opus 5.5, Mac) — TRIAL LINK MOVES SCORES + 02.12 09:30 RESTORED (all pushed, build clean)**
+- Linked trial showed twice in results modal → link route moves scores; modal skips linked trials; under-16s hidden from Link list outside kids classes (`55fd3f6`).
+- Data: 4 scores moved (Toni, Magdalena, AnnaM, Kia); 3 duplicate trial rows deleted (Tabea, Ruby, Jan — Jan's member row → Sc1); Jana link removed (trial "Jana" linked to Justine's 4-year-old).
+- 02.12 09:30 Sumo DL "lost": header time edited to 17:55 while copying to today → restored session time, publish_time, class_times. Nothing else touched.
+
 **Session 440 (2026-12-02 — Opus 5.5, Mac) — SPLIT TIMES ERG IMPORTS + CALORIE TASKS (all pushed, build clean)**
 - Booking-removal toast reminds that the athlete got a push, if enabled (`38ef23c`).
 - Reusable `scripts/import-split-times-from-workouts.ts`; 2 km Ski/Row + 5 km Airbike speed tests → 57 scores (`25dc165`).
@@ -214,13 +221,7 @@ Athlete Tools
 - New `scripts/insert-benchmark-results.ts` (AMRAP batch insert, resolves names first, insert-only).
 - Found S436 undocumented (no history file, activeContext skipped it).
 
-**Session 435 (2026-11-20 — Opus 5.5, Mac) — WELLPASS SYNC + KIDS 10-CARD (all pushed, build clean)**
-- "Team: Bumper Plate Frog Catcher" → "Crocodile Frog Catcher" in 5 kids wods + 2 names + 2 calendar titles.
-- Wellpass: Mon–Sun guard (`af8bc00`), legend rewrite (`c394350`), Excel-always-wins zero-fill (`a5c4fdb`); `scripts/compare-wellpass-excel.ts`.
-- Kids 10-Card price server-side + note records card type (`3e415c1`); Payment tab buys for the child (`0bba5fc`).
-- Markus Fischer's 14.11 Kids card (€85) moved to Jano (2/10); Markus back on 12.10 cash card (6/10); Jano 16.11 booking marked consumed.
-
-**Older sessions (57-434):** See `project-history/` folder.
+**Older sessions (57-436):** See `project-history/` folder.
 
 ---
 
@@ -251,6 +252,7 @@ Athlete Tools
 
 ## 📋 Next Immediate Steps
 
+000000. **Niko + Michi W 02.12 (S441):** ask Chris once — Sumo DL in the evening or KB complex 18:30? Both confirmed 18:30, no scores either way. Optional: re-publish 02.12 09:30 Sumo DL so Google Calendar shows 09:30.
 00000. **Split Times (S440):** Chris asks → I import (script above). Optional: MetCon erg start order per athlete if Chris provides it.
 0000. **Member notes + Parent chip (S438):** confirm live with Chris; Anna-Katharina Herb's Guardian Only → off (Chris does it).
 000. **Historical benchmark scores (S437):** Chris dictates → `scripts/insert-benchmark-results.ts`. Cindy so far (28 rows). S436 log back-fill offered, optional.
