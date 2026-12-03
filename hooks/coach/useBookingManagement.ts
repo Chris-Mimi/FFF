@@ -239,7 +239,16 @@ export function useBookingManagement({
       if (!res.ok) throw new Error(body.error || 'Failed to link trial');
       await onRefresh();
       onSessionUpdated();
-      toast.success(`Linked ${trialName} to ${memberName}`);
+      const moved = (body.movedScores as number | undefined) ?? 0;
+      const skipped = (body.skippedScores as number | undefined) ?? 0;
+      if (moved > 0 || skipped > 0) {
+        const parts: string[] = [];
+        if (moved > 0) parts.push(`${moved} score${moved === 1 ? '' : 's'} moved to ${memberName}. Open Enter Scores and press Save once so lifts/benchmarks reach their profile.`);
+        if (skipped > 0) parts.push(`${skipped} score${skipped === 1 ? '' : 's'} not moved — ${memberName} already has a score for that part.`);
+        toast.success(`Linked ${trialName} to ${memberName}`, { description: parts.join(' '), duration: 10000 });
+      } else {
+        toast.success(`Linked ${trialName} to ${memberName}`);
+      }
     } catch (error) {
       console.error('Error linking trial to member:', error);
       toast.error(error instanceof Error ? error.message : 'Failed to link trial');

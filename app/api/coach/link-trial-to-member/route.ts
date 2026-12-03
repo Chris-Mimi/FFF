@@ -11,6 +11,84 @@ const supabaseAdmin = createClient(
   { auth: { autoRefreshToken: false, persistSession: false } }
 );
 
+/**
+ * Relabel a trial's whiteboard-name scores on one workout to the member.
+ * user_id is resolved like the score-entry save route: auth id via email,
+ * else the member id for family members (no email). Rows the member already
+ * has a score for (same section) are left on the trial name and counted as
+ * skipped — the unique constraint would reject them.
+ */
+async function moveTrialScoresToMember(
+  wodId: string,
+  trialName: string,
+  memberId: string
+): Promise<{ movedScores: number; skippedScores: number }> {
+  const { data: trialRows, error: trialRowsError } = await supabaseAdmin
+    .from('wod_section_results')
+    .select('id, section_id, workout_date')
+    .eq('wod_id', wodId)
+    .eq('whiteboard_name', trialName)
+    .is('member_id', null);
+  if (trialRowsError) {
+    console.error('link-trial-to-member score lookup failed:', trialRowsError);
+    return { movedScores: 0, skippedScores: 0 };
+  }
+  if (!trialRows || trialRows.length === 0) return { movedScores: 0, skippedScores: 0 };
+
+  const { data: member } = await supabaseAdmin
+    .from('members')
+    .select('id, email, primary_member_id')
+    .eq('id', memberId)
+    .single();
+
+  let userId: string | null = null;
+  if (member?.email) {
+    const { data: { users } } = await supabaseAdmin.auth.admin.listUsers({ perPage: 1000 });
+    userId = (users || []).find(u => u.email === member.email)?.id ?? null;
+  } else if (member?.primary_member_id) {
+    userId = memberId;
+  }
+
+  const ownFilter = userId ? `member_id.eq.${memberId},user_id.eq.${userId}` : `member_id.eq.${memberId}`;
+  const { data: ownRows } = await supabaseAdmin
+    .from('wod_section_results')
+    .select('section_id, workout_date')
+    .eq('wod_id', wodId)
+    .or(ownFilter);
+  const taken = new Set((ownRows || []).map(r => `${r.section_id}|${r.workout_date}`));
+
+  const movableIds: string[] = [];
+  let skippedScores = 0;
+  for (const row of trialRows) {
+    const key = `${row.section_id}|${row.workout_date}`;
+    if (taken.has(key)) {
+      skippedScores++;
+    } else {
+      taken.add(key);
+      movableIds.push(row.id);
+    }
+  }
+
+  if (movableIds.length === 0) return { movedScores: 0, skippedScores };
+
+  const { data: moved, error: moveError } = await supabaseAdmin
+    .from('wod_section_results')
+    .update({
+      member_id: memberId,
+      user_id: userId,
+      whiteboard_name: null,
+      updated_at: new Date().toISOString(),
+    })
+    .in('id', movableIds)
+    .select('id');
+
+  if (moveError) {
+    console.error('link-trial-to-member score move failed:', moveError);
+    return { movedScores: 0, skippedScores: skippedScores + movableIds.length };
+  }
+  return { movedScores: moved?.length || 0, skippedScores };
+}
+
 export async function POST(request: NextRequest) {
   try {
     const coach = await requireCoach(request);
@@ -31,7 +109,7 @@ export async function POST(request: NextRequest) {
 
     const { data: session, error: sessionError } = await supabaseAdmin
       .from('weekly_sessions')
-      .select('id, trial_names')
+      .select('id, trial_names, workout_id')
       .eq('id', sessionId)
       .single();
 
@@ -99,7 +177,13 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Failed to create booking' }, { status: 500 });
     }
 
-    return NextResponse.json({ bookingId: booking.id });
+    // Move the trial's scores on this session's workout onto the member, so the
+    // results modal / leaderboard show one athlete instead of trial + member.
+    const { movedScores, skippedScores } = session.workout_id
+      ? await moveTrialScoresToMember(session.workout_id as string, trialName, memberId)
+      : { movedScores: 0, skippedScores: 0 };
+
+    return NextResponse.json({ bookingId: booking.id, movedScores, skippedScores });
   } catch (error) {
     console.error('link-trial-to-member error:', error);
     return NextResponse.json({ error: 'Internal error' }, { status: 500 });

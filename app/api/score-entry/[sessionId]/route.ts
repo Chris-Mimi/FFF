@@ -51,8 +51,8 @@ export async function GET(
     const { data: bookings, error: bookingsError } = await supabaseAdmin
       .from('bookings')
       .select(`
-        id, status, booked_at,
-        members!bookings_member_id_fkey (id, name, display_name, email, gender)
+        id, status, booked_at, linked_trial_name,
+        members!bookings_member_id_fkey (id, name, display_name, email, gender, whiteboard_name)
       `)
       .eq('session_id', sessionId)
       .eq('is_og', false)
@@ -109,9 +109,18 @@ export async function GET(
     // trials + drop-ins below cover the only remaining name-only (unregistered) cases.
 
     // 5c. Append trial athletes (pre-known, not yet registered) as whiteboard-style entries
+    // A trial already linked to a booked member (Link to member → bookings.linked_trial_name,
+    // or Approve → members.whiteboard_name) is that member — don't list them twice.
+    const linkedTrialNames = new Set<string>();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    for (const b of (bookings || []) as any[]) {
+      if (b.linked_trial_name) linkedTrialNames.add((b.linked_trial_name as string).toLowerCase());
+      if (b.members?.whiteboard_name) linkedTrialNames.add((b.members.whiteboard_name as string).toLowerCase());
+    }
     const trialNames = (session.trial_names as string[] | null) || [];
     for (const trialName of trialNames) {
       const trialNameLower = trialName.toLowerCase();
+      if (linkedTrialNames.has(trialNameLower)) continue;
       const alreadyAdded = athletes.some(
         a => (a.whiteboardName && a.whiteboardName.toLowerCase() === trialNameLower) ||
              (a.name && a.name.toLowerCase() === trialNameLower)

@@ -9,6 +9,7 @@ import SessionInfoPanel from './SessionInfoPanel';
 import ManualBookingPanel from './ManualBookingPanel';
 import BookingListItem from './BookingListItem';
 import { FocusTrap } from '@/components/ui/FocusTrap';
+import { isKidAge } from '@/lib/bookingRules';
 
 interface SessionManagementModalProps {
   isOpen: boolean;
@@ -360,9 +361,12 @@ export default function SessionManagementModal({
                               className='text-xs border border-gray-300 rounded px-2 py-1 flex-1 max-w-xs'
                             >
                               <option value=''>Select member to link…</option>
-                              {sessionDetails.availableMembers.map(m => (
-                                <option key={m.id} value={m.id}>{m.name}</option>
-                              ))}
+                              {/* S441: under-16s only in kids classes — a 4-year-old once got linked to an adult trial */}
+                              {sessionDetails.availableMembers
+                                .filter(m => /kids|turnen/i.test(sessionDetails.session?.workout_type || '') || !isKidAge(m.date_of_birth))
+                                .map(m => (
+                                  <option key={m.id} value={m.id}>{m.name}</option>
+                                ))}
                             </select>
                             <button
                               type='button'
