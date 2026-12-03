@@ -1,0 +1,9 @@
+{
+ "note": "02.12 18:30 KB complex: Niko + Michi W, held back until the 18:25 session was removed and they were rebooked into 18:30. Unmarked = Rx.",
+ "sessions": [
+  { "date": "2026-12-02", "time": "18:30", "sectionId": "section-1769605693275", "rows": [
+    { "member": "Nikolina Vlasalija", "weight_result": 12, "scaling_level": "Rx", "rounds_result": 6, "reps_result": 0 },
+    { "member": "Michael Weber", "weight_result": 20, "scaling_level": "Rx", "rounds_result": 8, "reps_result": 0 }
+  ]}
+ ]
+}
