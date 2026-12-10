@@ -3,7 +3,7 @@
 import { authFetch } from '@/lib/auth-fetch';
 import { supabase } from '@/lib/supabase';
 import { toast } from 'sonner';
-import { Calendar, Upload, X, Info } from 'lucide-react';
+import { Calendar, Upload, X, Info, FolderOpen } from 'lucide-react';
 import Image from 'next/image';
 import { useState } from 'react';
 
@@ -132,8 +132,11 @@ export default function WhiteboardUploadPanel({
         const file = selectedFiles[i];
         setUploadProgress(i + 1);
 
-        // Try to parse week from filename, fall back to selected week
-        const parsed = parseWeekFromFilename(file.name);
+        // Try to parse week from filename, then from a single-file base label
+        // (e.g. typed "2026 Week 49.2"), fall back to selected week
+        const parsed =
+          parseWeekFromFilename(file.name) ||
+          (selectedFiles.length === 1 ? parseWeekFromFilename(photoLabel) : null);
         const targetWeek = parsed?.week || selectedWeek;
 
         // Generate label: parsed from filename > base label + number > Photo N
@@ -319,6 +322,23 @@ export default function WhiteboardUploadPanel({
             {selectedFiles.length > 0
               ? `${selectedFiles.length} photo${selectedFiles.length > 1 ? 's' : ''}`
               : 'Choose Photos'}
+          </div>
+        </div>
+
+        {/* Browse Files Button — no `accept` filter, so Android opens the file
+            manager (keeps the filename) instead of the Photo Picker (renames to
+            numbers). Non-images are still rejected in handleFileSelect. */}
+        <div className='relative overflow-hidden rounded-lg group flex-1'>
+          <input
+            type='file'
+            multiple
+            onChange={handleFileSelect}
+            className='absolute inset-0 w-full h-full opacity-0 cursor-pointer'
+            style={{ fontSize: '100px' }}
+          />
+          <div className='flex items-center justify-center gap-1 w-full px-2 py-1.5 bg-teal-700 text-white text-xs rounded-lg font-medium pointer-events-none group-hover:bg-teal-800 transition'>
+            <FolderOpen size={14} />
+            Browse Files
           </div>
         </div>
 
