@@ -307,24 +307,6 @@ export default function WhiteboardUploadPanel({
 
       {/* Action Buttons - Side by Side */}
       <div className='flex gap-2'>
-        {/* Choose Files Button */}
-        <div className='relative overflow-hidden rounded-lg group flex-1'>
-          <input
-            type='file'
-            accept='image/*'
-            multiple
-            onChange={handleFileSelect}
-            className='absolute inset-0 w-full h-full opacity-0 cursor-pointer'
-            style={{ fontSize: '100px' }}
-          />
-          <div className='flex items-center justify-center gap-1 w-full px-2 py-1.5 bg-teal-600 text-white text-xs rounded-lg font-medium pointer-events-none group-hover:bg-teal-700 transition'>
-            <Upload size={14} />
-            {selectedFiles.length > 0
-              ? `${selectedFiles.length} photo${selectedFiles.length > 1 ? 's' : ''}`
-              : 'Choose Photos'}
-          </div>
-        </div>
-
         {/* Browse Files Button — no `accept` filter, so Android opens the file
             manager (keeps the filename) instead of the Photo Picker (renames to
             numbers). Non-images are still rejected in handleFileSelect. */}
@@ -338,7 +320,9 @@ export default function WhiteboardUploadPanel({
           />
           <div className='flex items-center justify-center gap-1 w-full px-2 py-1.5 bg-teal-700 text-white text-xs rounded-lg font-medium pointer-events-none group-hover:bg-teal-800 transition'>
             <FolderOpen size={14} />
-            Browse Files
+            {selectedFiles.length > 0
+              ? `${selectedFiles.length} photo${selectedFiles.length > 1 ? 's' : ''}`
+              : 'Browse Files'}
           </div>
         </div>
 
