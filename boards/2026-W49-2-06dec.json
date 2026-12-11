@@ -1,0 +1,24 @@
+{
+ "note": "2026 Week 49.2 = 06.12. 10:00 Partner Chipper (6 x 100 cals/reps, machines 100/90/80): board 'Machines/Reps' = machine tier / rep tier, 'TC-N' = time cap N short -> reps_result = team total - N (protocol S415), same score for each partner. Total: 80/100 = 540, 80/80 = 480, 100 = 600. Scaling: machine tier 80 = Sc2, 100 = Rx. Box jumps (jump/step) not stored. Mimi wrote under Thomas G + Lukas = 3rd team member, not booked -> booked. 11:00 12-min AMRAP R+R + Rope Climb scaling; Ferdi '(TF # KB DL)' = KB Deadlift instead of Tyre Flip.",
+ "sessions": [
+  { "date": "2026-12-06", "time": "10:00", "sectionId": "section-1795956993339-4", "rows": [
+    { "member": "Kathrin Mühlen", "reps_result": 505, "scaling_level": "Sc2" },
+    { "member": "Helen Schüler", "reps_result": 505, "scaling_level": "Sc2" },
+    { "member": "Amelie Kirch", "reps_result": 415, "scaling_level": "Sc2" },
+    { "member": "Rosita Blum", "reps_result": 415, "scaling_level": "Sc2" },
+    { "member": "Gloria Stoffer", "reps_result": 379, "scaling_level": "Sc2" },
+    { "member": "Carla Courtois", "reps_result": 379, "scaling_level": "Sc2" },
+    { "member": "Thomas Graf", "reps_result": 581, "scaling_level": "Rx" },
+    { "member": "Lukas Simnacher", "reps_result": 581, "scaling_level": "Rx" },
+    { "member": "Mimi Hiles", "book": true, "reps_result": 581, "scaling_level": "Rx" }
+  ]},
+  { "date": "2026-12-06", "time": "11:00", "sectionId": "section-1795956993339-4", "rows": [
+    { "member": "Anna Mavrommatis-Karaaslan", "rounds_result": 5, "reps_result": 4, "scaling_level": "Sc1" },
+    { "member": "Kia Alida Hartmeyer", "rounds_result": 5, "reps_result": 4, "scaling_level": "Sc3" },
+    { "member": "Tamara Baur", "rounds_result": 7, "reps_result": 11, "scaling_level": "Rx" },
+    { "member": "Nicole Rauh", "rounds_result": 6, "reps_result": 6, "scaling_level": "Sc3" },
+    { "member": "Max Geisler", "rounds_result": 7, "reps_result": 0, "scaling_level": "Sc1" },
+    { "member": "Ferdi Karaaslan", "rounds_result": 6, "reps_result": 0, "scaling_level": "Rx", "modified": true, "modified_note": "KB Deadlift instead of Tyre Flip" }
+  ]}
+ ]
+}
