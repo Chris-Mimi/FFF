@@ -1,0 +1,370 @@
+{
+ "note": "2026 Week 50.1 + 50.2. 50.1: 07.12 Partner Chipper (10:00 Michi S + Irene finished 29:55 at 90/100 = 570; 18:00 teams TC-N = total - N, 80/100=540, 90/100=570, 100/100=600; machine tier 100/90/80 = Rx/Sc1/Sc2; 'Anneke + Max' = Michael Weber, the only unplaced booking) + 07.12 17:55 Amelie strict movements. 50.2: 08.12 18:00 (Wall Walk scaling, KB Goblet Squat load; reps_result = WW + Goblet Squat + Burpee Bench Over reps; Pull-Up Bar Hang secs as hold (max_time switched on); Johanna = drop-in). 09.12 18:00 + 11.12 09:00 speed test (Pt1 Ski 2km, Pt2 Row 2km, Pt3 Airbike 5km). 11.12 17:15 KB complex (Rx = 16/24kg; dashes = Did not score).",
+ "sessions": [
+  {
+   "date": "2026-12-07",
+   "time": "10:00",
+   "sectionId": "section-1795956993339-4",
+   "rows": [
+    {
+     "member": "Michael Städele",
+     "reps_result": 570,
+     "scaling_level": "Sc1",
+     "time_result": "29:55"
+    },
+    {
+     "member": "Irene Koffler",
+     "reps_result": 570,
+     "scaling_level": "Sc1",
+     "time_result": "29:55"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "time": "18:00",
+   "sectionId": "section-1795956993339-4",
+   "rows": [
+    {
+     "member": "Martina Fenster",
+     "reps_result": 469,
+     "scaling_level": "Sc2"
+    },
+    {
+     "member": "Anja Götte",
+     "reps_result": 469,
+     "scaling_level": "Sc2"
+    },
+    {
+     "member": "Valerie Mesenburg",
+     "reps_result": 475,
+     "scaling_level": "Sc2"
+    },
+    {
+     "member": "Sabrina Lucas",
+     "reps_result": 475,
+     "scaling_level": "Sc2"
+    },
+    {
+     "member": "Anneke Spegele",
+     "reps_result": 522,
+     "scaling_level": "Sc1"
+    },
+    {
+     "member": "Michael Weber",
+     "reps_result": 522,
+     "scaling_level": "Sc1"
+    },
+    {
+     "member": "Wayne Lucas",
+     "reps_result": 550,
+     "scaling_level": "Rx"
+    },
+    {
+     "member": "Tobias Götte",
+     "reps_result": 550,
+     "scaling_level": "Rx"
+    },
+    {
+     "member": "Senol",
+     "reps_result": 581,
+     "scaling_level": "Rx"
+    },
+    {
+     "member": "Dimitar Peresyov",
+     "reps_result": 581,
+     "scaling_level": "Rx"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "time": "17:55",
+   "sectionId": "section-1794406699223",
+   "rows": [
+    {
+     "member": "Amelie Kirch",
+     "reps_result": 9,
+     "scaling_level": "Rx"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "time": "17:55",
+   "sectionId": "section-1794138567092-4",
+   "rows": [
+    {
+     "member": "Amelie Kirch",
+     "time_result": "2:00",
+     "scaling_level": "Rx"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "time": "17:55",
+   "sectionId": "section-1794405995441",
+   "rows": [
+    {
+     "member": "Amelie Kirch",
+     "reps_result": 37,
+     "weight_result": 15,
+     "scaling_level": "Rx"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "time": "17:55",
+   "sectionId": "section-1794406039168",
+   "rows": [
+    {
+     "member": "Amelie Kirch",
+     "time_result": "1:17",
+     "scaling_level": "Sc1"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "time": "17:55",
+   "sectionId": "section-1794406618491",
+   "rows": [
+    {
+     "member": "Amelie Kirch",
+     "reps_result": 16,
+     "scaling_level": "Sc1"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "time": "17:55",
+   "sectionId": "section-1794406655076",
+   "rows": [
+    {
+     "member": "Amelie Kirch",
+     "time_result": "1:18",
+     "scaling_level": "Sc1"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "time": "18:00",
+   "sectionId": "section-1796563359395-6",
+   "rows": [
+    {
+     "member": "Bodo Lehmann",
+     "scaling_level": "Sc1",
+     "weight_result": 20,
+     "reps_result": 113,
+     "time_result": "2:50"
+    },
+    {
+     "member": "Manuel Albrecht",
+     "scaling_level": "Sc2",
+     "weight_result": 20,
+     "reps_result": 62,
+     "time_result": "0:24"
+    },
+    {
+     "member": "Christian Müller",
+     "scaling_level": "Rx",
+     "weight_result": 24,
+     "reps_result": 103,
+     "time_result": "2:40"
+    },
+    {
+     "member": "Carla Courtois",
+     "scaling_level": "Rx",
+     "weight_result": 12,
+     "reps_result": 80,
+     "time_result": "1:50"
+    },
+    {
+     "member": "Kathrin Mühlen",
+     "scaling_level": "Rx",
+     "weight_result": 16,
+     "reps_result": 138,
+     "time_result": "3:00"
+    },
+    {
+     "whiteboard": "Johanna Bubla",
+     "scaling_level": "Sc1",
+     "weight_result": 16,
+     "reps_result": 112,
+     "time_result": "3:00"
+    },
+    {
+     "member": "Diana Di Benedetto",
+     "scaling_level": "Sc1",
+     "weight_result": 12,
+     "reps_result": 80,
+     "time_result": "2:10"
+    },
+    {
+     "member": "Angela Schulz",
+     "scaling_level": "Sc2",
+     "weight_result": 12,
+     "reps_result": 104,
+     "time_result": "2:30"
+    },
+    {
+     "member": "Natalie Rydval",
+     "scaling_level": "Sc2",
+     "weight_result": 12,
+     "reps_result": 82,
+     "time_result": "2:30"
+    },
+    {
+     "member": "Marion Weber",
+     "scaling_level": "Sc2",
+     "weight_result": 12,
+     "reps_result": 114,
+     "time_result": "2:25"
+    },
+    {
+     "member": "Nikolina Vlasalija",
+     "scaling_level": "Sc1",
+     "weight_result": 16,
+     "reps_result": 77,
+     "time_result": "2:40"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "time": "18:00",
+   "sectionId": "section-1796826532415",
+   "rows": [
+    {
+     "member": "Valerie Mesenburg",
+     "time_result": "9:42"
+    },
+    {
+     "member": "Christian Müller",
+     "time_result": "8:02"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "time": "18:00",
+   "sectionId": "section-1796826542307",
+   "rows": [
+    {
+     "member": "Amelie Kirch",
+     "time_result": "8:54"
+    },
+    {
+     "member": "Michael Weber",
+     "time_result": "7:33"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "time": "18:00",
+   "sectionId": "section-1796826547858",
+   "rows": [
+    {
+     "member": "Senol",
+     "time_result": "7:14"
+    },
+    {
+     "member": "Wayne Lucas",
+     "time_result": "6:49"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:00",
+   "sectionId": "section-1796826532415",
+   "rows": [
+    {
+     "member": "Michael Städele",
+     "time_result": "8:17"
+    },
+    {
+     "member": "Irene Koffler",
+     "time_result": "10:19"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:00",
+   "sectionId": "section-1796826542307",
+   "rows": [
+    {
+     "member": "Stefan G",
+     "time_result": "8:01"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "time": "17:15",
+   "sectionId": "section-1769605693275",
+   "rows": [
+    {
+     "member": "Anja Götte",
+     "weight_result": 12,
+     "scaling_level": "Rx",
+     "rounds_result": 10,
+     "reps_result": 0
+    },
+    {
+     "member": "Kathrin Mühlen",
+     "weight_result": 16,
+     "scaling_level": "Rx",
+     "rounds_result": 10,
+     "reps_result": 0
+    },
+    {
+     "member": "Magdalena Gebska",
+     "weight_result": 12,
+     "modified": true,
+     "modified_note": "Did not score"
+    },
+    {
+     "member": "Tamara Baur",
+     "weight_result": 12,
+     "scaling_level": "Rx",
+     "rounds_result": 8,
+     "reps_result": 0
+    },
+    {
+     "member": "Valerie Mesenburg",
+     "weight_result": 16,
+     "scaling_level": "Rx",
+     "rounds_result": 9,
+     "reps_result": 0
+    },
+    {
+     "member": "Bodo Lehmann",
+     "weight_result": 16,
+     "modified": true,
+     "modified_note": "Did not score"
+    },
+    {
+     "member": "Dimitar Peresyov",
+     "weight_result": 24,
+     "scaling_level": "Rx",
+     "rounds_result": 8,
+     "reps_result": 0
+    },
+    {
+     "member": "Paul Bielenski",
+     "weight_result": 24,
+     "scaling_level": "Rx",
+     "rounds_result": 8,
+     "reps_result": 0
+    }
+   ]
+  }
+ ]
+}
