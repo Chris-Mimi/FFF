@@ -1,0 +1,27 @@
+{
+ "note": "2026 Week 50.3 = 12.12 10:00 Hyrox Erg Monster (time; WB = Load 1; prefix Rx / Sc where Sc = 10 WB + 10 Burpee instead of 20 -> Sc1; time, load, scaling switched on). 50.4 = 13.12 10:00 KB complex AMRAP (KB = Load 1, 'Rx' = 16/24kg; '10/12kg' stored as the lighter 10; 'Sc 1/2m Jump' = Sc1, scaling switched on, others Rx).",
+ "sessions": [
+  { "date": "2026-12-12", "time": "10:00", "sectionId": "section-1796563360828-6", "rows": [
+    { "member": "Kathrin Mühlen", "time_result": "46:30", "weight_result": 6, "scaling_level": "Rx" },
+    { "member": "Lena Jähn", "time_result": "48:55", "weight_result": 6, "scaling_level": "Rx" },
+    { "member": "Sabrina Lucas", "time_result": "49:42", "weight_result": 3, "scaling_level": "Sc1" },
+    { "member": "Angela Schulz", "time_result": "48:10", "weight_result": 4, "scaling_level": "Sc1" },
+    { "member": "Helen Schüler", "time_result": "47:01", "weight_result": 3, "scaling_level": "Sc1" },
+    { "member": "Wayne Lucas", "time_result": "46:10", "weight_result": 9, "scaling_level": "Rx" }
+  ]},
+  { "date": "2026-12-13", "time": "10:00", "sectionId": "section-1796563361017-6", "rows": [
+    { "member": "Carla Courtois", "weight_result": 12, "scaling_level": "Sc1", "rounds_result": 5, "reps_result": 9 },
+    { "member": "Kia Alida Hartmeyer", "weight_result": 8, "scaling_level": "Rx", "rounds_result": 4, "reps_result": 33 },
+    { "member": "Marion Weber", "weight_result": 10, "scaling_level": "Rx", "rounds_result": 5, "reps_result": 30 },
+    { "member": "Martina Fenster", "weight_result": 12, "scaling_level": "Sc1", "rounds_result": 5, "reps_result": 15 },
+    { "member": "Nicole Rauh", "weight_result": 8, "scaling_level": "Rx", "rounds_result": 5, "reps_result": 15 },
+    { "member": "Nikolina Vlasalija", "weight_result": 10, "scaling_level": "Rx", "rounds_result": 4, "reps_result": 0 },
+    { "member": "Mimi Hiles", "weight_result": 16, "scaling_level": "Rx", "rounds_result": 6, "reps_result": 30 },
+    { "member": "Valerie Mesenburg", "weight_result": 12, "scaling_level": "Rx", "rounds_result": 6, "reps_result": 20 },
+    { "member": "Carmine Carrozzo", "weight_result": 20, "scaling_level": "Rx", "rounds_result": 4, "reps_result": 20 },
+    { "member": "Michael Weber", "weight_result": 16, "scaling_level": "Rx", "rounds_result": 7, "reps_result": 10 },
+    { "member": "Lukas Simnacher", "weight_result": 24, "scaling_level": "Rx", "rounds_result": 6, "reps_result": 0 },
+    { "member": "Tobias Schiegg", "weight_result": 16, "scaling_level": "Rx", "rounds_result": 5, "reps_result": 30 }
+  ]}
+ ]
+}
