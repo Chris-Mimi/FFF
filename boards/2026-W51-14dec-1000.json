@@ -1,0 +1,9 @@
+{
+ "note": "2026 Week 50.4 (updated) last 2 rows = 14.12 10:00 (Wk51) KB complex AMRAP. 'Rx' = 24kg; Irene '12/10kg' stored as the lighter 10 (as Marion/Nikolina on 13.12).",
+ "sessions": [
+  { "date": "2026-12-14", "time": "10:00", "sectionId": "section-1796563361017-6", "rows": [
+    { "member": "Michael Städele", "weight_result": 24, "scaling_level": "Rx", "rounds_result": 6, "reps_result": 10 },
+    { "member": "Irene Koffler", "weight_result": 10, "scaling_level": "Rx", "rounds_result": 6, "reps_result": 11 }
+  ]}
+ ]
+}
