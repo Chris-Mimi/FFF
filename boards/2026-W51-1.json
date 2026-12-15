@@ -1,0 +1,276 @@
+{
+ "note": "2026 Week 51.1. Snatch E3MOM + AMRAP: 14.12 17:15 (Claudia..Wayne), 14.12 18:30 (Anfisa..Thomas S), 15.12 17:15 (Anfisa..Sven). Barbell = Load 1 ('Rx' = 34/43kg; Senol 'Sc1 (no OHS)' = 35kg + modified), Rings Push-up = Scaling 1, V-Up = Scaling 2 (Julia 'Sc' = Sc1), R+R. Anfisa also on 14.12 18:30 with R+R dash: not booked -> booked, Did not score. 15.12 18:30 Foundations: DB Row Load 1 ('Rx' = 15/22.5), SB Decline Push-up Sc1, SB Ham Curl Sc2 (board headed 'SB Push-up' twice); Michi A = trial Michael Arnold. No Front Squat 5RM on the board.",
+ "sessions": [
+  {
+   "date": "2026-12-14",
+   "time": "17:15",
+   "sectionId": "section-1797169224466-3",
+   "rows": [
+    {
+     "member": "Claudia Herrmann",
+     "weight_result": 25,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Rx",
+     "rounds_result": 7,
+     "reps_result": 12
+    },
+    {
+     "member": "Julia Weihe",
+     "weight_result": 17.5,
+     "scaling_level": "Sc3",
+     "scaling_level_2": "Sc1",
+     "rounds_result": 5,
+     "reps_result": 0
+    },
+    {
+     "member": "Nikolina Vlasalija",
+     "weight_result": 20,
+     "scaling_level": "Sc2",
+     "scaling_level_2": "Sc1",
+     "rounds_result": 5,
+     "reps_result": 7
+    },
+    {
+     "member": "Valerie Mesenburg",
+     "weight_result": 17.5,
+     "scaling_level": "Sc1",
+     "scaling_level_2": "Rx",
+     "rounds_result": 7,
+     "reps_result": 9
+    },
+    {
+     "member": "Carmine Carrozzo",
+     "weight_result": 43,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Sc1",
+     "rounds_result": 5,
+     "reps_result": 0
+    },
+    {
+     "member": "Dimitar Peresyov",
+     "weight_result": 43,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Sc1",
+     "rounds_result": 8,
+     "reps_result": 9
+    },
+    {
+     "member": "Lukas Simnacher",
+     "weight_result": 43,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Rx",
+     "rounds_result": 7,
+     "reps_result": 6
+    },
+    {
+     "member": "Michael Weber",
+     "weight_result": 30,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Sc1",
+     "rounds_result": 9,
+     "reps_result": 0
+    },
+    {
+     "member": "Wayne Lucas",
+     "weight_result": 43,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Rx",
+     "rounds_result": 7,
+     "reps_result": 0
+    }
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "time": "18:30",
+   "sectionId": "section-1797169224466-3",
+   "rows": [
+    {
+     "member": "Anfisa Bornemann",
+     "weight_result": 15,
+     "scaling_level": "Sc3",
+     "scaling_level_2": "Sc1",
+     "modified": true,
+     "modified_note": "Did not score",
+     "book": true
+    },
+    {
+     "member": "Anneke Spegele",
+     "weight_result": 25,
+     "scaling_level": "Sc1",
+     "scaling_level_2": "Rx",
+     "rounds_result": 6,
+     "reps_result": 13
+    },
+    {
+     "member": "Lena Jähn",
+     "weight_result": 25,
+     "scaling_level": "Sc1",
+     "scaling_level_2": "Sc1",
+     "rounds_result": 8,
+     "reps_result": 14
+    },
+    {
+     "member": "Soledad",
+     "weight_result": 12.5,
+     "scaling_level": "Sc3",
+     "scaling_level_2": "Sc2",
+     "rounds_result": 5,
+     "reps_result": 0
+    },
+    {
+     "member": "Markus Fischer",
+     "weight_result": 43,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Sc2",
+     "rounds_result": 7,
+     "reps_result": 3
+    },
+    {
+     "member": "Paul Bielenski",
+     "weight_result": 43,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Rx",
+     "rounds_result": 6,
+     "reps_result": 0
+    },
+    {
+     "member": "Senol",
+     "weight_result": 35,
+     "scaling_level": "Sc1",
+     "scaling_level_2": "Sc2",
+     "rounds_result": 7,
+     "reps_result": 0,
+     "modified": true,
+     "modified_note": "No OHS"
+    },
+    {
+     "member": "Thomas Spegele",
+     "weight_result": 30,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Rx",
+     "rounds_result": 8,
+     "reps_result": 7
+    }
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "time": "17:15",
+   "sectionId": "section-1797169224466-3",
+   "rows": [
+    {
+     "member": "Anfisa Bornemann",
+     "weight_result": 17.5,
+     "scaling_level": "Sc3",
+     "scaling_level_2": "Sc1",
+     "rounds_result": 8,
+     "reps_result": 3
+    },
+    {
+     "member": "Marion Weber",
+     "weight_result": 15,
+     "scaling_level": "Sc3",
+     "scaling_level_2": "Sc2",
+     "rounds_result": 8,
+     "reps_result": 6
+    },
+    {
+     "member": "Martina Fenster",
+     "weight_result": 17.5,
+     "scaling_level": "Sc3",
+     "scaling_level_2": "Sc2",
+     "rounds_result": 6,
+     "reps_result": 9
+    },
+    {
+     "member": "Susi Glocker",
+     "weight_result": 17.5,
+     "scaling_level": "Sc3",
+     "scaling_level_2": "Sc1",
+     "rounds_result": 7,
+     "reps_result": 9
+    },
+    {
+     "member": "Carmine Carrozzo",
+     "weight_result": 43,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Sc1",
+     "rounds_result": 6,
+     "reps_result": 3
+    },
+    {
+     "member": "Chris Hiles",
+     "weight_result": 43,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Rx",
+     "rounds_result": 9,
+     "reps_result": 0
+    },
+    {
+     "member": "Christian Müller",
+     "weight_result": 25,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Rx",
+     "rounds_result": 7,
+     "reps_result": 9
+    },
+    {
+     "member": "Stefan G",
+     "weight_result": 20,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Rx",
+     "rounds_result": 8,
+     "reps_result": 3
+    },
+    {
+     "member": "Sven Hujo",
+     "weight_result": 35,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Sc1",
+     "rounds_result": 7,
+     "reps_result": 4
+    }
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "time": "18:30",
+   "sectionId": "section-1792326670462-4",
+   "rows": [
+    {
+     "member": "Angela Schulz",
+     "weight_result": 10,
+     "scaling_level": "Sc2",
+     "scaling_level_2": "Rx",
+     "rounds_result": 8,
+     "reps_result": 12
+    },
+    {
+     "member": "Bodo Lehmann",
+     "weight_result": 22.5,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Rx",
+     "rounds_result": 7,
+     "reps_result": 12
+    },
+    {
+     "member": "Manuel Albrecht",
+     "weight_result": 15,
+     "scaling_level": "Sc2",
+     "scaling_level_2": "Rx",
+     "rounds_result": 6,
+     "reps_result": 12
+    },
+    {
+     "whiteboard": "Michael Arnold",
+     "weight_result": 12.5,
+     "scaling_level": "Sc2",
+     "scaling_level_2": "Sc1",
+     "rounds_result": 8,
+     "reps_result": 0
+    }
+   ]
+  }
+ ]
+}
