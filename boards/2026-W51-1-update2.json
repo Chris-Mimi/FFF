@@ -1,0 +1,124 @@
+{
+ "note": "2026 Week 51.1 (updated) right column, headed '15.12.26' but = 16.12 17:15 (Claudia..Wayne) + 18:30 (Anneke..Tobi G) per bookings. KB PP/AKBS metcon: KB = Load 1 ('Rx' = 16/24kg), SBJ = Scaling 1 (Julia 'Sc' = Sc1), Reps (50 per round) total -> rounds + reps. Sabrina Lucas booked 17:15 but didn't do the WOD (Chris) -> no row.",
+ "sessions": [
+  {
+   "date": "2026-12-16",
+   "time": "17:15",
+   "sectionId": "section-1797169225950-6",
+   "rows": [
+    {
+     "member": "Claudia Herrmann",
+     "weight_result": 12,
+     "scaling_level": "Rx",
+     "rounds_result": 3,
+     "reps_result": 37
+    },
+    {
+     "member": "Julia Weihe",
+     "weight_result": 8,
+     "scaling_level": "Sc1",
+     "rounds_result": 3,
+     "reps_result": 13
+    },
+    {
+     "member": "Helen Schüler",
+     "weight_result": 6,
+     "scaling_level": "Sc2",
+     "rounds_result": 4,
+     "reps_result": 14
+    },
+    {
+     "member": "Lena Jähn",
+     "weight_result": 16,
+     "scaling_level": "Rx",
+     "rounds_result": 3,
+     "reps_result": 40
+    },
+    {
+     "member": "Martina Fenster",
+     "weight_result": 8,
+     "scaling_level": "Sc3",
+     "rounds_result": 3,
+     "reps_result": 49
+    },
+    {
+     "member": "Soledad",
+     "weight_result": 8,
+     "scaling_level": "Sc3",
+     "rounds_result": 3,
+     "reps_result": 10
+    },
+    {
+     "member": "Valerie Mesenburg",
+     "weight_result": 12,
+     "scaling_level": "Rx",
+     "rounds_result": 3,
+     "reps_result": 33
+    },
+    {
+     "member": "Lukas Simnacher",
+     "weight_result": 24,
+     "scaling_level": "Rx",
+     "rounds_result": 3,
+     "reps_result": 5
+    },
+    {
+     "member": "Wayne Lucas",
+     "weight_result": 24,
+     "scaling_level": "Rx",
+     "rounds_result": 4,
+     "reps_result": 1
+    }
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "time": "18:30",
+   "sectionId": "section-1797169225950-6",
+   "rows": [
+    {
+     "member": "Anneke Spegele",
+     "weight_result": 16,
+     "scaling_level": "Rx",
+     "rounds_result": 3,
+     "reps_result": 18
+    },
+    {
+     "member": "Kathrin Mühlen",
+     "weight_result": 16,
+     "scaling_level": "Rx",
+     "rounds_result": 3,
+     "reps_result": 36
+    },
+    {
+     "member": "Christian Müller",
+     "weight_result": 20,
+     "scaling_level": "Rx",
+     "rounds_result": 3,
+     "reps_result": 40
+    },
+    {
+     "member": "Thomas Graf",
+     "weight_result": 20,
+     "scaling_level": "Rx",
+     "rounds_result": 3,
+     "reps_result": 10
+    },
+    {
+     "member": "Thomas Spegele",
+     "weight_result": 20,
+     "scaling_level": "Rx",
+     "rounds_result": 4,
+     "reps_result": 3
+    },
+    {
+     "member": "Tobias Götte",
+     "weight_result": 20,
+     "scaling_level": "Rx",
+     "rounds_result": 3,
+     "reps_result": 36
+    }
+   ]
+  }
+ ]
+}
