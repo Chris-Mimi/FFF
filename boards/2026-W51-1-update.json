@@ -1,0 +1,12 @@
+{
+ "note": "2026 Week 51.1 (updated) last 5 rows = 16.12 09:30 Snatch E3MOM + AMRAP. Barbell Load 1 ('Rx' = 43kg men), R. Push-up = Scaling 1, V-Up = Scaling 2, R+R. Dave '35kg! depth' stored as 35 (as Julia/Martina/Christian M). Mimi not booked -> booked.",
+ "sessions": [
+  { "date": "2026-12-16", "time": "09:30", "sectionId": "section-1797169224466-3", "rows": [
+    { "member": "Anna Kr", "weight_result": 15, "scaling_level": "Sc3", "scaling_level_2": "Sc2", "rounds_result": 8, "reps_result": 6 },
+    { "member": "Irene Koffler", "weight_result": 20, "scaling_level": "Sc2", "scaling_level_2": "Sc2", "rounds_result": 7, "reps_result": 15 },
+    { "member": "Mimi Hiles", "weight_result": 30, "scaling_level": "Rx", "scaling_level_2": "Rx", "rounds_result": 7, "reps_result": 6, "book": true },
+    { "member": "David Montgomery", "weight_result": 35, "scaling_level": "Sc2", "scaling_level_2": "Sc3", "rounds_result": 6, "reps_result": 3 },
+    { "member": "Michael Städele", "weight_result": 43, "scaling_level": "Rx", "scaling_level_2": "Rx", "rounds_result": 8, "reps_result": 15 }
+  ]}
+ ]
+}
