@@ -143,6 +143,7 @@ export default function AdminToolsPage() {
   // `registered` = the trial name matches a members.whiteboard_name (athlete signed up after).
   const [trialStats, setTrialStats] = useState<{ name: string; count: number; dates: string[]; registered: boolean }[]>([]);
   const [trialPanelExpanded, setTrialPanelExpanded] = useState(false);
+  const [trialSort, setTrialSort] = useState<'recent' | 'count'>('recent');
 
   // Drop-ins — pulled from weekly_sessions.drop_in_names, respects the same date filter.
   // One-time visitors (no login), counted for yearly stats.
@@ -809,7 +810,29 @@ export default function AdminToolsPage() {
                     </button>
                     {trialPanelExpanded && (
                       <div className='px-4 pb-4 space-y-1.5'>
-                        {trialStats.map(t => {
+                        <div className='flex items-center gap-1 pb-1 text-xs'>
+                          <span className='text-amber-800 mr-1'>Sort:</span>
+                          {([['recent', 'Most recent'], ['count', 'Most sessions']] as const).map(([key, label]) => (
+                            <button
+                              key={key}
+                              onClick={() => setTrialSort(key)}
+                              className={`px-2 py-0.5 rounded-full border transition ${
+                                trialSort === key
+                                  ? 'bg-amber-600 border-amber-600 text-white'
+                                  : 'bg-white border-amber-200 text-amber-900 hover:bg-amber-100'
+                              }`}
+                            >
+                              {label}
+                            </button>
+                          ))}
+                        </div>
+                        {(trialSort === 'recent'
+                          // dates are sorted ascending YYYY-MM-DD → last entry = latest visit
+                          ? [...trialStats].sort((a, b) =>
+                              (b.dates[b.dates.length - 1] || '').localeCompare(a.dates[a.dates.length - 1] || '') ||
+                              a.name.localeCompare(b.name))
+                          : trialStats
+                        ).map(t => {
                           const chipCls = t.registered
                             ? 'bg-green-50 border-green-300 text-green-900'
                             : 'bg-white border-amber-200 text-amber-900';

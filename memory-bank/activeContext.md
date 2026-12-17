@@ -255,13 +255,11 @@ Athlete Tools
 
 ## 📋 Next Immediate Steps
 
-000000. **Niko + Michi W 02.12 (S441):** ask Chris once — Sumo DL in the evening or KB complex 18:30? Both confirmed 18:30, no scores either way. Optional: re-publish 02.12 09:30 Sumo DL so Google Calendar shows 09:30.
 00000. **Split Times (S440):** Chris asks → I import (script above). Optional: MetCon erg start order per athlete if Chris provides it.
-0000. **Member notes + Parent chip (S438):** confirm live with Chris; Anna-Katharina Herb's Guardian Only → off (Chris does it).
+0000. **Member notes + Parent chip (S438):** ✅ done (S444). Janosch Herb "0/10 · used 2" chip = holder Anna-Katharina lacked 10-card in her types (Members page only treats `ten_card` types as holders) → Chris added it, correct now. **A kid's first session is always free** (Chris, S444) — a kid's first booking before the card's purchase date is expected, not an error.
 000. **Historical benchmark scores (S437):** Chris dictates → `scripts/insert-benchmark-results.ts`. Cindy so far (28 rows). S436 log back-fill offered, optional.
 00. **Wellpass re-sync (S435):** Chris syncs the corrected Excel once the `a5c4fdb` deploy is live → run `scripts/compare-wellpass-excel.ts` → expect 0 differences. Check whether either Anna got blocked by that sync.
 0. **Salma Berraho (S433):** Guardian Only with a confirmed booking 13.11 15:00 — ask Chris once what to do; don't act without him.
-0a. **Open Gym (S443):** first live Open Gym bookings — ask Chris once if anyone was refused wrongly. Magdalena/Sermet/Ferdi NOT allowed (Chris, S443).
 1. **Whiteboard — entered from the phone through 51.1 (16.12).** Next boards when Chris uploads. At Mac session start: `git pull` + branch housekeeping (claude-rules).
 1a. **Foundations clearance — live (S430), kids <16 exempt + kids-only booking (S431).** Check with Chris: works for Magdalena? Bianca to unclear? Booking Rules tick-boxes right? (Lena Rothe left the gym — restored as blocked, S432.)
 1b. **Release-window 10-card block (S431)** — first live run Sunday 8.11 15:00; ask Chris if anyone hit it. Optional: align the two older refused messages ("schreib uns") to "sprich mit Chris oder Mimi".
