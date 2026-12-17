@@ -25,6 +25,7 @@ interface TrialVisit {
   date: string;
   time: string;
   type: string;
+  linkedTo: string | null;
 }
 
 // Trial visit pill colour by session type — kids classes / Foundations stand out.
@@ -153,8 +154,8 @@ export default function AdminToolsPage() {
   // Name search — filters the displayed ranking (does not refetch)
   const [nameQuery, setNameQuery] = useState<string>('');
   // Trial athletes — pulled from weekly_sessions.trial_names, respects the same date filter.
-  // `registered` = the trial name matches a members.whiteboard_name (athlete signed up after).
-  const [trialStats, setTrialStats] = useState<{ name: string; count: number; dates: string[]; visits: TrialVisit[]; registered: boolean }[]>([]);
+  // `linkedTo` = member(s) this trial was linked to in Session Management.
+  const [trialStats, setTrialStats] = useState<{ name: string; count: number; dates: string[]; visits: TrialVisit[]; linkedTo: string[] }[]>([]);
   const [trialPanelExpanded, setTrialPanelExpanded] = useState(false);
   const [trialSort, setTrialSort] = useState<'recent' | 'count'>('recent');
 
@@ -457,32 +458,39 @@ export default function AdminToolsPage() {
         endDate = new Date().toISOString().slice(0, 10);
       }
 
-      const [{ data, error }, { data: members }] = await Promise.all([
-        supabase
-          .from('weekly_sessions')
-          .select('date, time, workout_type, trial_names')
-          .gte('date', startDate)
-          .lte('date', endDate)
-          .not('trial_names', 'is', null),
-        supabase
-          .from('members')
-          .select('name, display_name, whiteboard_name'),
-      ]);
+      const { data, error } = await supabase
+        .from('weekly_sessions')
+        .select('id, date, time, workout_type, trial_names')
+        .gte('date', startDate)
+        .lte('date', endDate)
+        .not('trial_names', 'is', null);
       if (error) throw error;
 
-      // Match trial names against any registered name field (case-insensitive).
-      // whiteboard_name is legacy — new registrations don't set it — so name/display_name
-      // carry the match for new athletes once they sign up.
-      const registered = new Set<string>();
-      for (const m of (members || []) as { name: string | null; display_name: string | null; whiteboard_name: string | null }[]) {
-        for (const v of [m.name, m.display_name, m.whiteboard_name]) {
-          const s = v?.trim().toLowerCase();
-          if (s) registered.add(s);
+      // "Linked" = the trial was linked to a member in Session Management, which
+      // leaves a booking with linked_trial_name on that session (S444). Before,
+      // a green "Registered" chip came from a name match against members, which
+      // missed renamed links and lit up for unrelated members with the same name.
+      const linkedBySessionName = new Map<string, string>(); // `${sessionId}|${lowerName}` → member name
+      for (let from = 0; ; from += 1000) {
+        const { data: links, error: linkErr } = await supabase
+          .from('bookings')
+          .select('session_id, linked_trial_name, members(name, display_name)')
+          .not('linked_trial_name', 'is', null)
+          .not('status', 'in', '(cancelled,coach_cancelled)') // unlinked / relinked under another name
+          .range(from, from + 999);
+        if (linkErr) throw linkErr;
+        for (const l of (links || []) as unknown as { session_id: string; linked_trial_name: string; members: { name: string | null; display_name: string | null } | { name: string | null; display_name: string | null }[] | null }[]) {
+          const m = Array.isArray(l.members) ? l.members[0] : l.members;
+          linkedBySessionName.set(
+            `${l.session_id}|${l.linked_trial_name.trim().toLowerCase()}`,
+            m?.display_name || m?.name || 'member'
+          );
         }
+        if (!links || links.length < 1000) break;
       }
 
       const byName = new Map<string, { name: string; count: number; dates: Set<string>; visits: TrialVisit[] }>();
-      for (const row of (data || []) as { date: string; time: string | null; workout_type: string | null; trial_names: string[] | null }[]) {
+      for (const row of (data || []) as { id: string; date: string; time: string | null; workout_type: string | null; trial_names: string[] | null }[]) {
         for (const name of row.trial_names || []) {
           const key = name.trim();
           if (!key) continue;
@@ -490,7 +498,12 @@ export default function AdminToolsPage() {
           const entry = byName.get(key)!;
           entry.count++;
           entry.dates.add(row.date);
-          entry.visits.push({ date: row.date, time: (row.time || '').slice(0, 5), type: row.workout_type || '' });
+          entry.visits.push({
+            date: row.date,
+            time: (row.time || '').slice(0, 5),
+            type: row.workout_type || '',
+            linkedTo: linkedBySessionName.get(`${row.id}|${key.toLowerCase()}`) ?? null,
+          });
         }
       }
       const arr = Array.from(byName.values())
@@ -499,7 +512,7 @@ export default function AdminToolsPage() {
           count: e.count,
           dates: Array.from(e.dates).sort(),
           visits: e.visits.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)),
-          registered: registered.has(e.name.toLowerCase()),
+          linkedTo: Array.from(new Set(e.visits.map(v => v.linkedTo).filter((x): x is string => !!x))),
         }))
         .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
       setTrialStats(arr);
@@ -801,14 +814,14 @@ export default function AdminToolsPage() {
                 )}
               </div>
 
-              {/* Trial Athletes panel — collapsible. Green chip = registered (matched a member's
-                  whiteboard_name). Amber chip = trial only, hasn't registered. X removes the name
+              {/* Trial Athletes panel — collapsible. Green chip = linked to a member in Session
+                  Management (bookings.linked_trial_name). Amber chip = not linked. X removes the name
                   from every session's trial_names array (for accidental tags).
                   Hidden when Adults/Kids filter is active — trials aren't registered members so they
                   have no class_types to scope by. */}
               {classFilter === 'all' && trialStats.length > 0 && (() => {
                 const totalSessions = trialStats.reduce((sum, s) => sum + s.count, 0);
-                const registeredCount = trialStats.filter(t => t.registered).length;
+                const linkedCount = trialStats.filter(t => t.linkedTo.length > 0).length;
                 return (
                   <div className='mb-6 bg-amber-50 border border-amber-200 rounded-lg'>
                     <button
@@ -820,7 +833,7 @@ export default function AdminToolsPage() {
                         Trial Athletes
                       </h3>
                       <span className='text-xs text-amber-700'>
-                        {totalSessions} trial session{totalSessions === 1 ? '' : 's'} · {trialStats.length} unique{registeredCount > 0 ? ` · ${registeredCount} registered` : ''}
+                        {totalSessions} trial session{totalSessions === 1 ? '' : 's'} · {trialStats.length} unique{linkedCount > 0 ? ` · ${linkedCount} linked` : ''}
                       </span>
                     </button>
                     {trialPanelExpanded && (
@@ -848,10 +861,11 @@ export default function AdminToolsPage() {
                               a.name.localeCompare(b.name))
                           : trialStats
                         ).map(t => {
-                          const chipCls = t.registered
+                          const isLinked = t.linkedTo.length > 0;
+                          const chipCls = isLinked
                             ? 'bg-green-50 border-green-300 text-green-900'
                             : 'bg-white border-amber-200 text-amber-900';
-                          const countCls = t.registered
+                          const countCls = isLinked
                             ? 'bg-green-200 text-green-900'
                             : 'bg-amber-200 text-amber-900';
                           return (
@@ -861,17 +875,18 @@ export default function AdminToolsPage() {
                                 {t.count > 1 && (
                                   <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-semibold ${countCls}`}>×{t.count}</span>
                                 )}
-                                {t.registered && (
-                                  <span className='text-[10px] font-semibold uppercase tracking-wide'>Registered</span>
+                                {isLinked && (
+                                  <span className='text-[10px] font-semibold'>Linked → {t.linkedTo.join(', ')}</span>
                                 )}
                               </span>
                               <span className='flex-1 flex flex-wrap gap-1'>
                                 {t.visits.map((v, i) => (
                                   <span
                                     key={`${v.date}-${v.time}-${i}`}
-                                    className={`text-[11px] border rounded px-1.5 py-0.5 whitespace-nowrap ${trialVisitClass(v.type)}`}
+                                    className={`text-[11px] border rounded px-1.5 py-0.5 whitespace-nowrap ${trialVisitClass(v.type)} ${v.linkedTo ? 'ring-1 ring-green-500' : ''}`}
+                                    title={v.linkedTo ? `Linked to ${v.linkedTo}` : 'Not linked'}
                                   >
-                                    {v.date.split('-').reverse().join('.')} {v.time} · {v.type || '—'}
+                                    {v.date.split('-').reverse().join('.')} {v.time} · {v.type || '—'}{v.linkedTo ? ' ✓' : ''}
                                   </span>
                                 ))}
                               </span>
