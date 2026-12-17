@@ -25,10 +25,11 @@ const EXEMPTION_LABEL: Record<WellpassExemptionMode, string> = {
   always_enforce: 'Always enforce',
 };
 
-type SortMode = 'urgency' | 'app_payers' | 'alphabetical';
+type SortMode = 'urgency' | 'blocked' | 'app_payers' | 'alphabetical';
 
 const SORT_LABEL: Record<SortMode, string> = {
   urgency: 'By current week (worst first)',
+  blocked: 'Blocked first',
   app_payers: 'By app payers',
   alphabetical: 'A–Z',
 };
@@ -262,6 +263,13 @@ export default function WellpassTab() {
     .filter((r) => r.tracked)
     .sort((a, b) => {
       if (sortMode === 'alphabetical') return a.wellpass_name.localeCompare(b.wellpass_name);
+      if (sortMode === 'blocked') {
+        // S443: households with anyone booking-restricted on top (they can't book Open Gym), then A–Z.
+        const aBlk = a.linked_members.some((m) => m.wellpass_booking_restricted);
+        const bBlk = b.linked_members.some((m) => m.wellpass_booking_restricted);
+        if (aBlk !== bBlk) return aBlk ? -1 : 1;
+        return a.wellpass_name.localeCompare(b.wellpass_name);
+      }
       if (sortMode === 'app_payers') {
         const aPay = isPayerHousehold(a);
         const bPay = isPayerHousehold(b);

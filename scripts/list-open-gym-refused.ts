@@ -2,7 +2,7 @@
  * S443: which active athletes the Open Gym rule refuses (read-only).
  * Same test as /api/bookings/create: Member OR active Athlete App OR Wellpass not
  * booking-restricted; Foundations athletes only with an open_gym_allowances row.
- * Skips guardian-only accounts and kids under 16 (they can't book Open Gym anyway).
+ * Skips parked members, guardian-only accounts and kids under 16.
  * Shows each athlete's confirmed sessions in the last 90 days so the regulars stand out.
  *
  *   npx tsx scripts/list-open-gym-refused.ts
@@ -26,13 +26,13 @@ async function all<T>(build: (from: number) => PromiseLike<{ data: T[] | null; e
 
 type M = {
   id: string; name: string | null; display_name: string | null; date_of_birth: string | null;
-  guardian_only: boolean | null; membership_types: string[] | null;
+  guardian_only: boolean | null; parked: boolean | null; membership_types: string[] | null;
   athlete_subscription_status: string | null; wellpass_booking_restricted: boolean | null;
 };
 
 async function main() {
   const members = await all<M>((f) => db.from('members')
-    .select('id, name, display_name, date_of_birth, guardian_only, membership_types, athlete_subscription_status, wellpass_booking_restricted')
+    .select('id, name, display_name, date_of_birth, guardian_only, parked, membership_types, athlete_subscription_status, wellpass_booking_restricted')
     .eq('status', 'active').order('id').range(f, f + 999));
   const cleared = new Set((await all<{ member_id: string }>((f) => db.from('foundations_clearances').select('member_id').order('member_id').range(f, f + 999))).map((r) => r.member_id));
   const allowed = new Set((await all<{ member_id: string }>((f) => db.from('open_gym_allowances').select('member_id').order('member_id').range(f, f + 999))).map((r) => r.member_id));
@@ -46,7 +46,7 @@ async function main() {
 
   const rows: { name: string; types: string; reason: string; visits: number }[] = [];
   for (const m of members) {
-    if (m.guardian_only || isKidAge(m.date_of_birth)) continue;
+    if (m.parked || m.guardian_only || isKidAge(m.date_of_birth)) continue;
     const reasons: string[] = [];
     if (!meetsOpenGymCriteria(m)) {
       const t = m.membership_types || [];
