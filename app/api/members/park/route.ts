@@ -15,9 +15,10 @@ const supabaseAdmin = createClient(
   }
 );
 
-// Park / un-park a member. Parking only hides them from the coach's lists
+// Park / un-park a member. Parking hides them from the coach's lists
 // (Active / At-Risk / Subscriptions / 10-Card) — it does NOT touch their real
-// `status`, so booking and login access are unaffected. "Restart" = parked:false.
+// `status`, so login is unaffected. S443: parked athletes can't self-book
+// (/api/bookings/create refuses + pushes the coaches). "Restart" = parked:false.
 export async function POST(request: NextRequest) {
   try {
     const coach = await requireCoach(request);

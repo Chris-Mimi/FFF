@@ -324,8 +324,8 @@ export function notifyParkedMemberBooked(memberName: string, sessionDate: string
   });
 
   const payload: PushPayload = {
-    title: 'Parked athlete is back',
-    body: `${memberName} booked ${dateFormatted} at ${sessionTime}. Restart them?`,
+    title: 'Parked athlete tried to book',
+    body: `${memberName} tried to book ${dateFormatted} at ${sessionTime} (refused). Restart them?`,
     data: { url: '/coach/members', type: 'parked_member_booked' },
   };
 

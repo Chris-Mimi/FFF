@@ -82,7 +82,7 @@ export async function POST(request: NextRequest) {
       .from('members')
       .select(`
         id, status, membership_types, primary_payment_method, ten_card_holder_id,
-        guardian_only, wellpass_booking_restricted, date_of_birth,
+        guardian_only, wellpass_booking_restricted, date_of_birth, parked, name, display_name,
         ten_card_sessions_used, ten_card_total, ten_card_expiry_date,
         athlete_subscription_status, athlete_subscription_end
       `)
@@ -223,6 +223,16 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         { error: 'This session is not available for booking' },
         { status: 400 }
+      );
+    }
+
+    // S443: parked athletes can't book (Chris). The coaches get the existing push so they
+    // can Restart them if it's an error. Coach bookings don't use this route.
+    if (member.parked) {
+      notifyParkedMemberBooked(member.display_name || member.name || 'A parked athlete', session.date, session.time);
+      return NextResponse.json(
+        { error: 'Buchungen sind für dich gerade nicht möglich – bitte melde dich bei Chris oder Mimi.' },
+        { status: 403 }
       );
     }
 
@@ -559,28 +569,6 @@ export async function POST(request: NextRequest) {
     } else {
       notifyBookingWaitlisted(bookingMemberId, session.date, session.time);
     }
-
-    // If a PARKED athlete just booked, they're likely returning — nudge the coaches
-    // so they can Restart the member. Fire-and-forget; never blocks the booking.
-    // Service-role read so RLS can't hide the parked flag (booker may be a parent).
-    void (async () => {
-      try {
-        const admin = createClient(
-          process.env.NEXT_PUBLIC_SUPABASE_URL!,
-          process.env.SUPABASE_SERVICE_ROLE_KEY!
-        );
-        const { data: bm } = await admin
-          .from('members')
-          .select('name, display_name, parked')
-          .eq('id', bookingMemberId)
-          .single();
-        if (bm?.parked) {
-          notifyParkedMemberBooked(bm.display_name || bm.name || 'A parked athlete', session.date, session.time);
-        }
-      } catch (err) {
-        console.error('parked-rebook notify failed:', err);
-      }
-    })();
 
     // Build response with payment info for UI warnings
     const response: {
