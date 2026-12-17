@@ -391,6 +391,36 @@ export async function getClearedMemberIds(memberIds: string[]): Promise<Set<stri
   return ids;
 }
 
+// S443: Open Gym = no coach present. Matched by session type name ("Open Gym").
+export function isOpenGymType(sessionType: string | null | undefined): boolean {
+  return (sessionType || '').toLowerCase().replace(/[^a-z0-9]/g, '') === 'opengym';
+}
+
+// S443: Member, OR active Athlete App, OR Wellpass not booking-restricted (enough check-ins).
+// Foundations is checked separately (open_gym_allowances).
+export function meetsOpenGymCriteria(m: {
+  membership_types: string[] | null;
+  athlete_subscription_status: string | null;
+  wellpass_booking_restricted: boolean | null;
+}): boolean {
+  const types = m.membership_types || [];
+  if (types.includes('member')) return true;
+  if (m.athlete_subscription_status === 'active') return true;
+  return types.includes('wellpass') && m.wellpass_booking_restricted !== true;
+}
+
+// S443: Foundations athletes a coach has allowed into Open Gym individually.
+export async function getOpenGymAllowedIds(memberIds: string[]): Promise<Set<string>> {
+  if (memberIds.length === 0) return new Set();
+  const supabase = adminClient();
+  const { data, error } = await supabase
+    .from('open_gym_allowances')
+    .select('member_id')
+    .in('member_id', memberIds);
+  if (error) throw error;
+  return new Set((data || []).map((r) => r.member_id as string));
+}
+
 // Upserts a per-session-type rule. Pass null to remove the override (fall back to global).
 export async function setSessionTypeLockRule(sessionType: string, minutes: number | null): Promise<void> {
   const supabase = adminClient();

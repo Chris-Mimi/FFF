@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { NextRequest, NextResponse } from 'next/server';
 import { notifyBookingConfirmed, notifyBookingWaitlisted, notifyParkedMemberBooked } from '@/lib/notifications';
-import { getBookingRules, getLockLeadMinutesForSessionType, getMaxVisibleSessionDate, sessionAutoLockInstant, berlinWallClock, berlinWallTimeToUTC, isMinor, isKidAge, berlinToday, getClearedMemberIds, getFoundationsOpenTypes, isTypeOpenToFoundations } from '@/lib/bookingRules';
+import { getBookingRules, getLockLeadMinutesForSessionType, getMaxVisibleSessionDate, sessionAutoLockInstant, berlinWallClock, berlinWallTimeToUTC, isMinor, isKidAge, berlinToday, getClearedMemberIds, getFoundationsOpenTypes, isTypeOpenToFoundations, isOpenGymType, meetsOpenGymCriteria, getOpenGymAllowedIds } from '@/lib/bookingRules';
 
 export async function POST(request: NextRequest) {
   try {
@@ -264,7 +264,22 @@ export async function POST(request: NextRequest) {
           { status: 403 }
         );
       }
-      if (!isKidsClass) {
+      if (!isKidsClass && isOpenGymType(session.workout_type)) {
+        // S443: Open Gym (no coach present) = Member, active Athlete App, or Wellpass with
+        // enough check-ins. Foundations athletes only if a coach allowed them individually
+        // (the Booking Rules tick-box doesn't apply to Open Gym). Message never names Wellpass.
+        const [cleared, allowed] = await Promise.all([
+          getClearedMemberIds([bookingMemberId]),
+          getOpenGymAllowedIds([bookingMemberId]),
+        ]);
+        const foundationsOk = cleared.has(bookingMemberId) || allowed.has(bookingMemberId);
+        if (!foundationsOk || !meetsOpenGymCriteria(member)) {
+          return NextResponse.json(
+            { error: 'Open Gym ist für dich nicht freigegeben – bitte sprich mit Chris oder Mimi.' },
+            { status: 403 }
+          );
+        }
+      } else if (!isKidsClass) {
         const [cleared, openTypes] = await Promise.all([
           getClearedMemberIds([bookingMemberId]),
           getFoundationsOpenTypes(),

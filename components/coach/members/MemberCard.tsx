@@ -100,8 +100,10 @@ interface MemberCardProps {
   onSetTenCardHolder: (memberId: string, holderId: string | null) => void;
   onOpenTenCard: (member: Member) => void;
   /** S430: undefined = still loading, null = cleared for all classes, object = Foundations athlete. */
-  foundations?: { foundations: number; other: number } | null;
+  foundations?: { foundations: number; other: number; openGym: boolean } | null;
   onSetFoundationsCleared?: (memberId: string, cleared: boolean) => void;
+  /** S443: let a Foundations athlete book Open Gym. */
+  onSetOpenGym?: (memberId: string, openGym: boolean) => void;
 }
 
 const FOUNDATIONS_TARGET = 20;
@@ -307,6 +309,7 @@ export default function MemberCard({
   onOpenTenCard,
   foundations,
   onSetFoundationsCleared,
+  onSetOpenGym,
 }: MemberCardProps) {
   const [selectedWhiteboardName, setSelectedWhiteboardName] = useState<string>('');
   const hasMembershipType = (member.membership_types?.length ?? 0) > 0;
@@ -578,6 +581,21 @@ export default function MemberCard({
                   >
                     Clear for all classes
                   </button>
+                  {onSetOpenGym && (
+                    <button
+                      onClick={() => onSetOpenGym(member.id, !foundations.openGym)}
+                      className={`px-2 py-1 rounded text-xs font-medium transition ${
+                        foundations.openGym
+                          ? 'bg-green-700 text-white hover:bg-gray-700 hover:text-gray-300'
+                          : 'bg-gray-700 text-gray-300 hover:bg-green-700 hover:text-white'
+                      }`}
+                      title={foundations.openGym
+                        ? 'This Foundations athlete may book Open Gym. Click to remove.'
+                        : 'Foundations athletes can\'t book Open Gym. Click to allow this athlete.'}
+                    >
+                      {foundations.openGym ? 'Open Gym ✓' : 'Allow Open Gym'}
+                    </button>
+                  )}
                 </>
               ) : (
                 <button

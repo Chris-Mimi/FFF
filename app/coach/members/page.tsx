@@ -19,7 +19,7 @@ export default function CoachMembersPage() {
   const router = useRouter();
 
   // S430: Foundations athletes (not yet cleared for all classes) + their attended counts.
-  const [foundations, setFoundations] = useState<Record<string, { foundations: number; other: number }> | null>(null);
+  const [foundations, setFoundations] = useState<Record<string, { foundations: number; other: number; openGym: boolean }> | null>(null);
   const loadFoundations = useCallback(async () => {
     const res = await authFetch('/api/coach/foundations');
     if (res.ok) setFoundations((await res.json()).notCleared);
@@ -30,6 +30,16 @@ export default function CoachMembersPage() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ memberId, cleared }),
+    });
+    if (!res.ok) { toast.error('Failed to save'); return; }
+    await loadFoundations();
+  };
+  // S443: let a Foundations athlete book Open Gym.
+  const handleSetOpenGym = async (memberId: string, openGym: boolean) => {
+    const res = await authFetch('/api/coach/foundations', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ memberId, openGym }),
     });
     if (!res.ok) { toast.error('Failed to save'); return; }
     await loadFoundations();
@@ -389,6 +399,7 @@ export default function CoachMembersPage() {
                 onSetTenCardHolder={handleSetTenCardHolder}
                 foundations={foundations === null ? undefined : foundations[member.id] ?? null}
                 onSetFoundationsCleared={handleSetFoundationsCleared}
+                onSetOpenGym={handleSetOpenGym}
                 onOpenTenCard={(m) => {
                   // Refresh members list so chip + modal show fresh counter on open.
                   // Cheap safety net for the "chip shows full, modal shows fewer used" drift case.

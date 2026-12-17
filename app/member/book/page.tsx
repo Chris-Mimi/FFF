@@ -15,7 +15,7 @@ import BirthdayModal from '@/components/athlete/BirthdayModal';
 import TenCardBalance from '@/components/athlete/TenCardBalance';
 import { collectBirthdayGreetings, markBirthdayGreeted, joinNames, type BirthdayPerson } from '@/utils/birthday';
 import { NotificationPrompt } from '@/components/ui/NotificationPrompt';
-import { getMaxVisibleSessionDate, getNextReleaseInstant, DEFAULT_BOOKING_RULES, sessionAutoLockInstant, isMinor, isKidAge, isTypeOpenToFoundations } from '@/lib/bookingRules';
+import { getMaxVisibleSessionDate, getNextReleaseInstant, DEFAULT_BOOKING_RULES, sessionAutoLockInstant, isMinor, isKidAge, isTypeOpenToFoundations, isOpenGymType } from '@/lib/bookingRules';
 import { authFetch } from '@/lib/auth-fetch';
 
 interface WeeklySession {
@@ -67,7 +67,8 @@ export default function MemberBookingPage() {
   const router = useRouter();
   const [user, setUser] = useState<{ id: string; email: string } | null>(null);
   // S430: Foundations athletes see non-Foundations classes locked (server enforces it too).
-  const [foundationsAccess, setFoundationsAccess] = useState<{ clearedIds: string[]; openTypes: string[] } | null>(null);
+  // S443: openGymAllowedIds = Foundations athletes a coach let into Open Gym.
+  const [foundationsAccess, setFoundationsAccess] = useState<{ clearedIds: string[]; openTypes: string[]; openGymAllowedIds?: string[] } | null>(null);
   useEffect(() => {
     if (!user) return;
     authFetch('/api/bookings/foundations-access')
@@ -1017,7 +1018,9 @@ export default function MemberBookingPage() {
                         && isKidAge(familyMembers.find(fm => fm.id === bookingForMemberId)?.date_of_birth);
                       const foundationsBlocked = !isKids && !!foundationsAccess && !!bookingForMemberId
                         && !foundationsAccess.clearedIds.includes(bookingForMemberId)
-                        && !isTypeOpenToFoundations(session.workout_type, foundationsAccess.openTypes);
+                        && (isOpenGymType(session.workout_type)
+                          ? !(foundationsAccess.openGymAllowedIds || []).includes(bookingForMemberId)
+                          : !isTypeOpenToFoundations(session.workout_type, foundationsAccess.openTypes));
                       const borderAccent = isKids
                         ? 'border-l-teal-400'
                         : isFoundations

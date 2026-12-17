@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { ArrowLeft, Settings, Save } from 'lucide-react';
 import { getCurrentUser } from '@/lib/auth';
 import { authFetch } from '@/lib/auth-fetch';
-import type { BookingRules } from '@/lib/bookingRules';
+import { isOpenGymType, type BookingRules } from '@/lib/bookingRules';
 
 type FormState = {
   ten_card_refund_hours: string;
@@ -334,12 +334,14 @@ export default function BookingRulesPage() {
             <div className='space-y-1'>
               {perType.map((row, idx) => {
                 const alwaysOpen = row.session_type.toLowerCase().includes('foundations');
+                // S443: Open Gym is allowed per athlete on the Members page, not here.
+                const openGym = isOpenGymType(row.session_type);
                 return (
                   <label key={row.session_type} className='flex items-center gap-2 text-sm text-gray-700'>
                     <input
                       type='checkbox'
-                      checked={alwaysOpen || row.open}
-                      disabled={alwaysOpen}
+                      checked={!openGym && (alwaysOpen || row.open)}
+                      disabled={alwaysOpen || openGym}
                       onChange={(e) => {
                         const next = [...perType];
                         next[idx] = { ...row, open: e.target.checked };
@@ -347,6 +349,7 @@ export default function BookingRulesPage() {
                       }}
                     />
                     {row.session_type}
+                    {openGym && <span className='text-xs text-gray-500'>— per athlete: &quot;Allow Open Gym&quot; on the Members page</span>}
                   </label>
                 );
               })}

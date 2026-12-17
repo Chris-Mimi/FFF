@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { requireAuth, isAuthError } from '@/lib/auth-api';
-import { getClearedMemberIds, getFoundationsOpenTypes } from '@/lib/bookingRules';
+import { getClearedMemberIds, getFoundationsOpenTypes, getOpenGymAllowedIds } from '@/lib/bookingRules';
 
 // S430: which of the caller's profiles (self + family) are cleared for all classes, and
 // which session types are open to Foundations athletes. Drives the lock on /member/book;
@@ -20,8 +20,11 @@ export async function GET(request: NextRequest) {
     const { data: family, error } = await db.from('members').select('id').eq('primary_member_id', auth.id);
     if (error) throw error;
     const ids = [auth.id, ...(family || []).map((f) => f.id as string)];
-    const [cleared, openTypes] = await Promise.all([getClearedMemberIds(ids), getFoundationsOpenTypes()]);
-    return NextResponse.json({ clearedIds: [...cleared], openTypes });
+    const [cleared, openTypes, openGymAllowed] = await Promise.all([
+      getClearedMemberIds(ids), getFoundationsOpenTypes(), getOpenGymAllowedIds(ids),
+    ]);
+    // S443: openGymAllowedIds = Foundations athletes a coach let into Open Gym.
+    return NextResponse.json({ clearedIds: [...cleared], openTypes, openGymAllowedIds: [...openGymAllowed] });
   } catch (err) {
     console.error('foundations-access:', err);
     return NextResponse.json({ error: 'Failed to load' }, { status: 500 });

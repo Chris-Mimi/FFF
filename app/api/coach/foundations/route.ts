@@ -36,10 +36,18 @@ export async function GET(request: NextRequest) {
     .map((m) => m.id as string)
     .filter((id) => !cleared.has(id));
 
-  const notCleared: Record<string, { foundations: number; other: number }> = {};
-  for (const id of ids) notCleared[id] = { foundations: 0, other: 0 };
+  const notCleared: Record<string, { foundations: number; other: number; openGym: boolean }> = {};
+  for (const id of ids) notCleared[id] = { foundations: 0, other: 0, openGym: false };
 
   if (ids.length > 0) {
+    // S443: Foundations athletes a coach let into Open Gym.
+    const { data: og, error: ogError } = await db.from('open_gym_allowances').select('member_id').in('member_id', ids);
+    if (ogError) {
+      console.error('foundations GET open gym:', ogError);
+      return NextResponse.json({ error: 'Failed to load' }, { status: 500 });
+    }
+    for (const r of og || []) notCleared[r.member_id as string].openGym = true;
+
     const { data, error } = await db
       .from('bookings')
       .select('member_id, weekly_sessions!inner(workout_type, date)')
@@ -66,15 +74,33 @@ export async function POST(request: NextRequest) {
   const auth = await requireCoach(request);
   if (isAuthError(auth)) return auth;
 
-  const { memberId, cleared } = await request.json();
-  if (typeof memberId !== 'string' || typeof cleared !== 'boolean') {
-    return NextResponse.json({ error: 'memberId and cleared required' }, { status: 400 });
+  const { memberId, cleared, openGym } = await request.json();
+  if (typeof memberId !== 'string' || (typeof cleared !== 'boolean' && typeof openGym !== 'boolean')) {
+    return NextResponse.json({ error: 'memberId and cleared or openGym required' }, { status: 400 });
   }
 
   const db = adminClient();
+
+  // S443: per-athlete Open Gym allowance for a Foundations athlete.
+  if (typeof openGym === 'boolean') {
+    const { error } = openGym
+      ? await db.from('open_gym_allowances').upsert({ member_id: memberId, allowed_by: auth.id, allowed_at: new Date().toISOString() })
+      : await db.from('open_gym_allowances').delete().eq('member_id', memberId);
+    if (error) {
+      console.error('foundations POST open gym:', error);
+      return NextResponse.json({ error: 'Failed to save' }, { status: 500 });
+    }
+    return NextResponse.json({ success: true });
+  }
+
   const { error } = cleared
     ? await db.from('foundations_clearances').upsert({ member_id: memberId, cleared_by: auth.id, cleared_at: new Date().toISOString() })
     : await db.from('foundations_clearances').delete().eq('member_id', memberId);
+  // Clearing makes the Open Gym allowance redundant — drop it so a return to Foundations starts without it.
+  if (!error && cleared) {
+    const { error: ogError } = await db.from('open_gym_allowances').delete().eq('member_id', memberId);
+    if (ogError) console.error('foundations POST drop open gym:', ogError);
+  }
   if (error) {
     console.error('foundations POST:', error);
     return NextResponse.json({ error: 'Failed to save' }, { status: 500 });
