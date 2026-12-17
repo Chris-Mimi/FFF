@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 import { supabase } from '@/lib/supabase';
 import { authFetch } from '@/lib/auth-fetch';
+import { isMemberNameTakenClient } from '@/lib/name-check-client';
 import { calculateConfirmedCount, canAddToSession } from '@/lib/coach/bookingHelpers';
 import { getEffectivePaymentMethod } from '@/types/member';
 import { Booking, Member } from './useSessionDetails';
@@ -129,6 +130,17 @@ export function useBookingManagement({
     if (!name) return;
     if (trialNames.some(n => n.toLowerCase() === name.toLowerCase())) {
       toast.warning('That name is already in the trial list');
+      return;
+    }
+    // S444: a trial name may not equal a member's name.
+    try {
+      if (await isMemberNameTakenClient(name)) {
+        toast.error(`"${name}" is already a member's name — use a different trial name (e.g. ${name}G).`);
+        return;
+      }
+    } catch (error) {
+      console.error('Error checking member names:', error);
+      toast.error('Could not check member names');
       return;
     }
     // Same name in an earlier/other session? Scores + links match trials by exact

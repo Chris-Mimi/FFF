@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { notifyNewMemberRegistered } from '@/lib/notifications';
+import { isMemberNameTaken } from '@/lib/memberNames';
 
 // Use service role for bypassing RLS during registration
 const supabaseAdmin = createClient(
@@ -72,6 +73,14 @@ export async function POST(request: NextRequest) {
     if (existingMember) {
       return NextResponse.json(
         { error: 'An account with this email already exists' },
+        { status: 409 }
+      );
+    }
+
+    // S444: no two members may share a name (scores + trial links match by name).
+    if (await isMemberNameTaken(supabaseAdmin, name)) {
+      return NextResponse.json(
+        { error: 'This name is already registered. If you already have an account, please log in — otherwise contact Chris or Mimi.' },
         { status: 409 }
       );
     }

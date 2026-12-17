@@ -17,6 +17,7 @@ import { collectBirthdayGreetings, markBirthdayGreeted, joinNames, type Birthday
 import { NotificationPrompt } from '@/components/ui/NotificationPrompt';
 import { getMaxVisibleSessionDate, getNextReleaseInstant, DEFAULT_BOOKING_RULES, sessionAutoLockInstant, isMinor, isKidAge, isTypeOpenToFoundations, isOpenGymType } from '@/lib/bookingRules';
 import { authFetch } from '@/lib/auth-fetch';
+import { isMemberNameTakenClient } from '@/lib/name-check-client';
 
 interface WeeklySession {
   id: string;
@@ -439,6 +440,10 @@ export default function MemberBookingPage() {
     setProcessing('family-add');
     try {
       const fullName = withFamilyName(familyFormData.display_name, familyFormData.relationship);
+      if (await isMemberNameTakenClient(fullName)) {
+        toast.error(`"${fullName}" is already used by another member. Please add something to tell them apart (e.g. a middle name).`);
+        return;
+      }
       const { error } = await supabase
         .from('members')
         .insert({
@@ -482,6 +487,10 @@ export default function MemberBookingPage() {
     setProcessing('family-edit');
     try {
       const fullName = withFamilyName(familyFormData.display_name, familyFormData.relationship);
+      if (await isMemberNameTakenClient(fullName, editingMember.id)) {
+        toast.error(`"${fullName}" is already used by another member. Please add something to tell them apart (e.g. a middle name).`);
+        return;
+      }
       const { error } = await supabase
         .from('members')
         .update({

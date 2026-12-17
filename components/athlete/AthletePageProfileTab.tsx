@@ -6,6 +6,7 @@ import { Edit2, User } from 'lucide-react';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
+import { isMemberNameTakenClient } from '@/lib/name-check-client';
 
 interface AthletePageProfileTabProps {
   userName: string;
@@ -185,6 +186,12 @@ export default function AthletePageProfileTab({ userName, userId }: AthletePageP
     }
 
     try {
+      // S444: names are unique across members (unchanged name always passes).
+      if (profile.full_name && await isMemberNameTakenClient(profile.full_name, userId)) {
+        toast.error(`"${profile.full_name}" is already used by another member. Please add something to tell you apart (e.g. a middle name).`);
+        return;
+      }
+
       // Check if profile exists (get most recent if duplicates exist)
       const { data: existingProfile, error: _fetchError } = await supabase
         .from('athlete_profiles')
