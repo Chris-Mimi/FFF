@@ -1,7 +1,7 @@
 # Active Context
 
-**Version:** 309
-**Updated:** 2026-12-03 (Session 441 — Opus 5.5, Mac. **Trial link moves scores; 02.12 09:30 time restored.** Previous: S440 — Split Times erg imports + calorie tasks.)
+**Version:** 310
+**Updated:** 2026-12-17 (Session 443 — Opus 5.5, Mac. **Open Gym eligibility, parked can't self-book, token-based context limits.** Previous: S442 — phone whiteboard 50.1–51.1; S441 — trial link moves scores.)
 
 ---
 
@@ -41,6 +41,8 @@ Synology Drive syncs files in the background and is **not git-aware**. When Chri
 ## ⚡ Next Session Kickoff
 
 _Updated at every session close. The "first 5 minutes of tomorrow" — read this immediately after the regular activeContext + latest project-history file._
+
+**S443 (2026-12-17, Mac) — Open Gym rule + parked block (`096d17e`, `8691a35`, `285d0d3`, build clean, SQL run by Chris).** First action: `git pull` + branch housekeeping. **Open Gym** (session type matched by `isOpenGymType`, `lib/bookingRules.ts`): self-book only if Member OR active Athlete App OR Wellpass not `wellpass_booking_restricted` (`meetsOpenGymCriteria`); Foundations only with an `open_gym_allowances` row ("Allow Open Gym" on the member card; dropped when cleared). Booking Rules tick-box no longer applies to Open Gym. Refusal message never names Wellpass. Chris: 10-card holders excluded on purpose (they don't do OG). List: `npx tsx scripts/list-open-gym-refused.ts` (54 refused at S443). **Parked athletes can't self-book** → German "melde dich bei Chris oder Mimi" + coach push "Parked athlete tried to book". Wellpass tab: "Blocked first" sort. **Context limits now tokens:** alert 200k/250k, stop 300k, auto-compact ~400k (Chris checks with `/context`). **Parallel classes at an identical time:** copy/paste onto that day deletes one session + its bookings — always offset (S443: Mimi moved Turnen 16.12 onto K&T 16:00; Chris moved K&T to 15:55). S442 (phone) has no history file: whiteboard 50.1–51.1 + "`!` next to a load = modified flag" rule.
 
 **S441 (2026-12-03, Mac) — Trial link + lost 09:30 (`55fd3f6`, build clean).** First action: `git pull` + branch housekeeping. **Link to member now moves the trial's scores** on that workout to the member (collisions stay + reported in the toast); results modal hides linked trials (`bookings.linked_trial_name` or `members.whiteboard_name`); Link list hides under-16s outside kids/turnen classes. Repair `scripts/move-linked-trial-scores.ts` (re-run = 0). **Moved trial scores never get Lifts/Benchmark entries until the class is re-saved in Enter Scores** — the toast says so. **"Workout lost" = check the session's time first:** the workout window's header time box saves onto the ORIGINAL on Save (S441: copy to today left 02.12 09:30 at 17:55 — `weekly_sessions.time` + `wods.publish_time` + `wods.class_times` all overwritten). Google Calendar for 02.12 09:30 may still say 17:55 (re-publish fixes). Open: did Niko + Michi W do Sumo DL 02.12 evening? (phone notes say 18:25 Sumo DL; both now confirmed 18:30, no Sumo DL score.)
 
@@ -194,6 +196,13 @@ Athlete Tools
 
 ## 📍 Current Status (Last 5 Sessions)
 
+**Session 443 (2026-12-17 — Opus 5.5, Mac) — OPEN GYM ELIGIBILITY + PARKED BLOCK + TOKEN LIMITS (all pushed, build clean)**
+- Open Gym: Member / Athlete App / Wellpass in good standing; Foundations per-athlete "Allow Open Gym" (`096d17e`, SQL `open_gym_allowances` run).
+- Wellpass tab "Blocked first" sort; refused-list script skips parked (`8691a35`).
+- Parked athletes can't self-book; coach push on the attempt (`285d0d3`).
+- Context rules → absolute tokens (200k/250k/300k) after auto-compact set to ~400k; stale Cline/throttling notes removed from CLAUDE.md (`409e202`).
+- 16.12 Turnen + K&T both at 16:00 (one-off) → explained copy/paste-deletes risk; Chris offset K&T to 15:55.
+
 **Session 441 (2026-12-03 — Opus 5.5, Mac) — TRIAL LINK MOVES SCORES + 02.12 09:30 RESTORED (all pushed, build clean)**
 - Linked trial showed twice in results modal → link route moves scores; modal skips linked trials; under-16s hidden from Link list outside kids classes (`55fd3f6`).
 - Data: 4 scores moved (Toni, Magdalena, AnnaM, Kia); 3 duplicate trial rows deleted (Tabea, Ruby, Jan — Jan's member row → Sc1); Jana link removed (trial "Jana" linked to Justine's 4-year-old).
@@ -215,13 +224,7 @@ Athlete Tools
 - Automatic "Parent" chip for training members with linked kids — replaces the requested "Guardian +" button.
 - Whiteboard week picker: no change (upload box date picker already covers it).
 
-**Session 437 (2026-11-26 → 28 — Opus 5.5, Mac) — HISTORICAL CINDY SCORES (DB + 1 script, build clean)**
-- Confirmed the S313–S355 lift import never covered benchmarks.
-- 28 Cindy `benchmark_results` rows: Chris (6), Mimi (4), Michael Städele (4), 16.09.25 class (14).
-- New `scripts/insert-benchmark-results.ts` (AMRAP batch insert, resolves names first, insert-only).
-- Found S436 undocumented (no history file, activeContext skipped it).
-
-**Older sessions (57-436):** See `project-history/` folder.
+**Older sessions (57-437):** See `project-history/` folder.
 
 ---
 
@@ -258,7 +261,8 @@ Athlete Tools
 000. **Historical benchmark scores (S437):** Chris dictates → `scripts/insert-benchmark-results.ts`. Cindy so far (28 rows). S436 log back-fill offered, optional.
 00. **Wellpass re-sync (S435):** Chris syncs the corrected Excel once the `a5c4fdb` deploy is live → run `scripts/compare-wellpass-excel.ts` → expect 0 differences. Check whether either Anna got blocked by that sync.
 0. **Salma Berraho (S433):** Guardian Only with a confirmed booking 13.11 15:00 — ask Chris once what to do; don't act without him.
-1. **Whiteboard — entered from the phone through 47.3 (20.11).** Next boards when Chris uploads. At Mac session start: `git pull` + branch housekeeping (claude-rules).
+0a. **Open Gym (S443):** first live Open Gym bookings — ask Chris once if anyone was refused wrongly. Magdalena/Sermet/Ferdi NOT allowed (Chris, S443).
+1. **Whiteboard — entered from the phone through 51.1 (16.12).** Next boards when Chris uploads. At Mac session start: `git pull` + branch housekeeping (claude-rules).
 1a. **Foundations clearance — live (S430), kids <16 exempt + kids-only booking (S431).** Check with Chris: works for Magdalena? Bianca to unclear? Booking Rules tick-boxes right? (Lena Rothe left the gym — restored as blocked, S432.)
 1b. **Release-window 10-card block (S431)** — first live run Sunday 8.11 15:00; ask Chris if anyone hit it. Optional: align the two older refused messages ("schreib uns") to "sprich mit Chris oder Mimi".
 2. **S425 checks still open (Chris):** pages faster after fra1? (not sure yet) · Planner Benchmarks panel numbers (he'll check). Everything else from S424/S425 confirmed (S426).
