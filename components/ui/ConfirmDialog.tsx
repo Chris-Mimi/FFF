@@ -60,7 +60,7 @@ export function ConfirmDialog() {
                   {options.title}
                 </h3>
               )}
-              <p className={`text-sm text-gray-600 ${options.title ? 'mt-1' : ''}`}>
+              <p className={`text-sm text-gray-600 whitespace-pre-line ${options.title ? 'mt-1' : ''}`}>
                 {options.message}
               </p>
             </div>

@@ -131,6 +131,45 @@ export function useBookingManagement({
       toast.warning('That name is already in the trial list');
       return;
     }
+    // Same name in an earlier/other session? Scores + links match trials by exact
+    // name, so two different people sharing "Max" get mixed up (S444). Warn and
+    // let the coach confirm it's the same person returning.
+    try {
+      const earlier: { date: string; time: string }[] = [];
+      const lower = name.toLowerCase();
+      for (let from = 0; ; from += 1000) {
+        const { data, error } = await supabase
+          .from('weekly_sessions')
+          .select('id, date, time, trial_names')
+          .not('trial_names', 'is', null)
+          .neq('id', sessionId)
+          .order('date', { ascending: true })
+          .range(from, from + 999);
+        if (error) throw error;
+        for (const s of data || []) {
+          if (((s.trial_names as string[] | null) || []).some(n => n.trim().toLowerCase() === lower)) {
+            earlier.push({ date: s.date, time: s.time });
+          }
+        }
+        if (!data || data.length < 1000) break;
+      }
+      if (earlier.length > 0) {
+        const when = earlier
+          .map(e => `${e.date.split('-').reverse().join('.')} ${(e.time || '').slice(0, 5)}`)
+          .join(', ');
+        const samePerson = await confirm({
+          title: 'Trial name already used',
+          message: `"${name}" was already used as a trial name: ${when}.\n\nIs this the same person coming back? If it's someone else, choose "Different person" and add them with a different name (e.g. ${name}G).`,
+          confirmText: 'Same person – add',
+          cancelText: 'Different person',
+        });
+        if (!samePerson) return;
+      }
+    } catch (error) {
+      console.error('Error checking earlier trial names:', error);
+      toast.error('Could not check earlier trial names');
+      return;
+    }
     try {
       const { error } = await supabase
         .from('weekly_sessions')
