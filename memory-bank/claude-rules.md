@@ -240,7 +240,8 @@ Past sessions burned 70%+ context on tasks that should cost 15%. The full rule l
 10. **Project-history files: cap at ~150 lines / 5 KB** (matches neighbors in `project-history/`).
 11. **activeContext session entries: cap at 6 bullets max** — ship-log, not dissertation.
 12. **Don't narrate the diagnostic process** — state the root cause in one sentence and fix it.
-13. **Session-start reads are ~20% fixed overhead** — working budget is ~60%, not ~80%.
+13. **Session-start reads are fixed overhead** — count them against the 300k stop point.
+14. **Context thresholds are absolute tokens, not % (Dec 2026).** Auto-compact fires at ~400k on 1M-window models. Alert at 200k + 250k (finish current task), STOP + handoff at 300k, critical 350k. A % of 1M would put the stop point past auto-compact → it fires mid-task. My count is an estimate; Chris checks with `/context`. Don't suggest raising the auto-compact limit (cost + accuracy, Chris agreed to keep 400k).
 
 ---
 

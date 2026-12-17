@@ -180,22 +180,22 @@ Proceed with [approach]?
 
 ## 🎯 TOKEN EFFICIENCY
 
-**MANDATE:** Keep sessions under 70% context usage.
+**MANDATE:** Keep sessions under **300k tokens**. Auto-compact fires at ~400k (set Dec 2026 for 1M-window models) — the 100k gap means it never fires mid-task. Thresholds are absolute tokens, not % (a % of 1M would put the stop point past auto-compact). My count is an estimate; Chris checks the real figure with `/context`.
 
-**Why this matters:** Every user message re-reads the ENTIRE conversation history. Updating Memory Bank in a bloated session (70%+) is extremely expensive.
+**Why this matters:** Every user message re-reads the ENTIRE conversation history. Updating Memory Bank in a bloated session is extremely expensive.
 
 ### Context Monitoring & Actions
 
-**At 50% context:**
-- Alert: "⚠️ Context 50%: Session nearing hard stop"
+**At 200k tokens:**
+- Alert: "⚠️ Context ~200k: Session nearing hard stop"
 - Continue working, but plan to wrap up soon
 
-**At 60% context:**
-- Alert: "⚠️ Context 60%: Approaching critical limit"
-- Begin wrapping up current task
+**At 250k tokens:**
+- Alert: "⚠️ Context ~250k: Approaching stop point"
+- Finish the current task
 - No new multi-step features
 
-**At 70% context - COST-OPTIMAL HANDOFF:**
+**At 300k tokens - COST-OPTIMAL HANDOFF:**
 
 **STOP. Follow this exact order:**
 
@@ -222,8 +222,8 @@ Proceed with [approach]?
 
 5. **STOP** - Do NOT update Memory Bank in bloated session
 
-**At 80% context:**
-- **CRITICAL LIMIT** - Should never reach if 70% protocol followed
+**At 350k tokens:**
+- **CRITICAL LIMIT** - auto-compact is ~50k away; should never reach if the 300k protocol is followed
 - If reached: Immediately execute steps 1-5 above
 - Do NOT continue with any new work
 

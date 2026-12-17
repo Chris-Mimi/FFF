@@ -33,8 +33,8 @@ Synology Drive syncs files in the background and is **not git-aware**. When Chri
 | **Mandate** | Read `memory-bank/workflow-protocols.md` only when task actually needs it |
 | **Database Safety** | Run `npm run backup` BEFORE any migration or risky change |
 | **Agent Use** | Agent only for 3+ step tasks, multi-file changes, genuine unknowns |
-| **Efficiency** | Target < 50% context. See `Chris Notes/AA frequently used files/Claude open or close session.md` for rules |
-| **Context Monitoring** | 50/60%: alert. 70%: STOP, summary+commit+new session. 80%: critical |
+| **Efficiency** | Target < 200k tokens. See `Chris Notes/AA frequently used files/Claude open or close session.md` for rules |
+| **Context Monitoring** | Token-based (auto-compact ~400k): 200k/250k alert. 300k: STOP, summary+commit+new session. 350k: critical. Chris checks with `/context` |
 
 ---
 

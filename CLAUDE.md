@@ -41,13 +41,7 @@ significant action.
   as directed by the **`workflow-protocols.md`** for cost and efficiency. This
   includes proactively invoking low-level Haiku slash commands (e.g.,
   `/write-tests`, `/code-cleanup`) after completing a feature.
-- **Cline Setup:** Cline is already configured in this project (`.clinerules` directory exists) with subagents enabled.
-  - **Primary use case:** Backup when Anthropic rate limiting occurs (user experiences frequent throttling requiring hours of wait time).
-  - **Free backup models available:** When Claude is throttled, switch to FREE models in Cline:
-    - `x-ai/grok-code-fast-1` (FREE, 262K context, good for coding)
-    - `cline/code-supernova-1-million` (FREE, 1M context with image support)
-  - **How to switch:** In Cline panel → Click "Model" dropdown → Select free alternative
-  - **Cost awareness:** User learned Cline with Claude can be expensive ($25 in 2 days). Use free models as backup instead of paid alternatives.
+- **Usage limits / Cline:** Chris does NOT hit hourly/weekly limits — the app has been live since early 2026 and work is minor tweaks (Chris, Dec 2026). Don't cite throttling as a reason for anything. Cline is no longer used (not for months) and not set up in this project.
 
 ### 2. Communication and Safety
 
@@ -58,15 +52,19 @@ significant action.
   - Git operations (init, commit, branch).
 - **Project Setup (New Projects):** **MUST** initialize the `memory-bank/` first
   and use conventional Git (handle technical details yourself).
-- **Context Monitoring:** Alert at **50%/60%/70%** usage. At **70%**: STOP new
-  work, create brief session summary (1-2 messages), commit code, tell Chris to
-  start new session. DO NOT update Memory Bank in bloated session (every message
-  re-reads entire context = expensive). Memory Bank updates happen in fresh
-  session using summary + git history. At **80%**: Critical limit, immediately
-  execute handoff. See `workflow-protocols.md` TOKEN EFFICIENCY section for
-  detailed cost-optimal handoff protocol. **Handoff trigger:** at 70%, Chris
-  pastes the prompt from `Chris Notes/AA frequently used files/handoff-prompt.md`
-  verbatim to force a structured handoff doc.
+- **Context Monitoring (token-based, Dec 2026):** Auto-compact fires at
+  **~400k tokens** (1M-window models). Thresholds are absolute tokens, NOT %:
+  alert at **200k** (heads-up) and **250k** (finish current task, start nothing
+  big). At **300k**: STOP new work, create brief session summary (1-2
+  messages), commit code, tell Chris to start new session — ~100k buffer so
+  auto-compact never fires mid-task. My count is an estimate; Chris can check
+  the real figure with `/context`. DO NOT update Memory Bank in bloated session
+  (every message re-reads entire context = expensive). Memory Bank updates
+  happen in fresh session using summary + git history. See
+  `workflow-protocols.md` TOKEN EFFICIENCY section for detailed cost-optimal
+  handoff protocol. **Handoff trigger:** at 300k, Chris pastes the prompt from
+  `Chris Notes/AA frequently used files/handoff-prompt.md` verbatim to force a
+  structured handoff doc.
 
 ### 3. Chat and Tool Protocol (MAX TOKEN EFFICIENCY)
 

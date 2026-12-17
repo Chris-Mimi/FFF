@@ -30,6 +30,7 @@ Past sessions burned 70%+ context on tasks that should cost 15%. Follow these:
 4. **Short agent prompts.** 40 words, not 200.
 5. **No TodoWrite for 1–3 step tasks.** TodoWrite is for 4+ step work with distinct phases.
 6. **Ask before exploring** if the task is ambiguous — cheaper than guessing wrong.
+7. **Context limits are in tokens, not % (Dec 2026).** Auto-compact fires at ~400k. Alert at 200k and 250k (finish the current task), STOP + handoff at 300k. Chris can check the real figure any time with `/context`.
 
 
 # Note for Chris #
