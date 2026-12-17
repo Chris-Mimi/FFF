@@ -21,6 +21,19 @@ interface IncidentStat {
   total: number;
 }
 
+interface TrialVisit {
+  date: string;
+  time: string;
+  type: string;
+}
+
+// Trial visit pill colour by session type — kids classes / Foundations stand out.
+function trialVisitClass(type: string): string {
+  if (/kids|turnen|diapers/i.test(type)) return 'bg-pink-100 text-pink-900 border-pink-200';
+  if (/foundations/i.test(type)) return 'bg-sky-100 text-sky-900 border-sky-200';
+  return 'bg-gray-100 text-gray-700 border-gray-200';
+}
+
 interface AttendedStat {
   memberId: string;
   name: string;
@@ -141,7 +154,7 @@ export default function AdminToolsPage() {
   const [nameQuery, setNameQuery] = useState<string>('');
   // Trial athletes — pulled from weekly_sessions.trial_names, respects the same date filter.
   // `registered` = the trial name matches a members.whiteboard_name (athlete signed up after).
-  const [trialStats, setTrialStats] = useState<{ name: string; count: number; dates: string[]; registered: boolean }[]>([]);
+  const [trialStats, setTrialStats] = useState<{ name: string; count: number; dates: string[]; visits: TrialVisit[]; registered: boolean }[]>([]);
   const [trialPanelExpanded, setTrialPanelExpanded] = useState(false);
   const [trialSort, setTrialSort] = useState<'recent' | 'count'>('recent');
 
@@ -447,7 +460,7 @@ export default function AdminToolsPage() {
       const [{ data, error }, { data: members }] = await Promise.all([
         supabase
           .from('weekly_sessions')
-          .select('date, trial_names')
+          .select('date, time, workout_type, trial_names')
           .gte('date', startDate)
           .lte('date', endDate)
           .not('trial_names', 'is', null),
@@ -468,15 +481,16 @@ export default function AdminToolsPage() {
         }
       }
 
-      const byName = new Map<string, { name: string; count: number; dates: Set<string> }>();
-      for (const row of (data || []) as { date: string; trial_names: string[] | null }[]) {
+      const byName = new Map<string, { name: string; count: number; dates: Set<string>; visits: TrialVisit[] }>();
+      for (const row of (data || []) as { date: string; time: string | null; workout_type: string | null; trial_names: string[] | null }[]) {
         for (const name of row.trial_names || []) {
           const key = name.trim();
           if (!key) continue;
-          if (!byName.has(key)) byName.set(key, { name: key, count: 0, dates: new Set() });
+          if (!byName.has(key)) byName.set(key, { name: key, count: 0, dates: new Set(), visits: [] });
           const entry = byName.get(key)!;
           entry.count++;
           entry.dates.add(row.date);
+          entry.visits.push({ date: row.date, time: (row.time || '').slice(0, 5), type: row.workout_type || '' });
         }
       }
       const arr = Array.from(byName.values())
@@ -484,6 +498,7 @@ export default function AdminToolsPage() {
           name: e.name,
           count: e.count,
           dates: Array.from(e.dates).sort(),
+          visits: e.visits.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)),
           registered: registered.has(e.name.toLowerCase()),
         }))
         .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
@@ -850,8 +865,15 @@ export default function AdminToolsPage() {
                                   <span className='text-[10px] font-semibold uppercase tracking-wide'>Registered</span>
                                 )}
                               </span>
-                              <span className='text-xs text-gray-600 flex-1 truncate'>
-                                {t.dates.map(d => d.split('-').reverse().join('.')).join(', ')}
+                              <span className='flex-1 flex flex-wrap gap-1'>
+                                {t.visits.map((v, i) => (
+                                  <span
+                                    key={`${v.date}-${v.time}-${i}`}
+                                    className={`text-[11px] border rounded px-1.5 py-0.5 whitespace-nowrap ${trialVisitClass(v.type)}`}
+                                  >
+                                    {v.date.split('-').reverse().join('.')} {v.time} · {v.type || '—'}
+                                  </span>
+                                ))}
                               </span>
                               <button
                                 onClick={() => handleDeleteTrial(t.name, t.count)}
