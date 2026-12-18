@@ -1,0 +1,150 @@
+{
+ "note": "2026 Week 51.1 (updated). (1) 18.12 09:00 KB PP/AKBS metcon (same as 16.12): Irene '10/16kg' + AnnaKr '8/12kg' stored as the lighter load; 'Reps (50 per round)' -> rounds + reps. Michi S (205 = 4+5 Rx) already self-entered in the app -> skipped. Julia repeated it 18.12: original 16.12 17:15 row overwritten in place 3+13 -> 3+46 (196), load 8 (lighter of 8/12), outside this writer. (2) 18.12 17:00 MetCon + AMRAP: MetCon = calories, DBRR = Load 1 ('Rx' = 15/22.5kg), DBBC = Load 2 (section's Load 2 is labelled Farmers Carry; the board tracked Biceps Curl instead), WW = Scaling 1, R+R.",
+ "sessions": [
+  {
+   "date": "2026-12-18",
+   "time": "09:00",
+   "sectionId": "section-1797169225950-6",
+   "rows": [
+    {
+     "member": "Irene Koffler",
+     "weight_result": 10,
+     "scaling_level": "Rx",
+     "rounds_result": 3,
+     "reps_result": 41
+    },
+    {
+     "member": "Anna Kr",
+     "weight_result": 8,
+     "scaling_level": "Rx",
+     "rounds_result": 3,
+     "reps_result": 30
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "time": "17:00",
+   "sectionId": "section-1797169226347-6",
+   "rows": [
+    {
+     "member": "Anja Götte",
+     "calories_result": 109,
+     "weight_result": 12.5,
+     "weight_result_2": 7.5,
+     "scaling_level": "Rx",
+     "rounds_result": 5,
+     "reps_result": 40
+    },
+    {
+     "member": "Martina Fenster",
+     "calories_result": 125,
+     "weight_result": 12.5,
+     "weight_result_2": 10,
+     "scaling_level": "Sc2",
+     "rounds_result": 4,
+     "reps_result": 6
+    },
+    {
+     "member": "Nikolina Vlasalija",
+     "calories_result": 98,
+     "weight_result": 10,
+     "weight_result_2": 7.5,
+     "scaling_level": "Sc2",
+     "rounds_result": 3,
+     "reps_result": 33
+    },
+    {
+     "member": "Valerie Mesenburg",
+     "calories_result": 137,
+     "weight_result": 12.5,
+     "weight_result_2": 7.5,
+     "scaling_level": "Sc2",
+     "rounds_result": 5,
+     "reps_result": 18
+    },
+    {
+     "member": "Bodo Lehmann",
+     "calories_result": 135,
+     "weight_result": 12.5,
+     "weight_result_2": 12.5,
+     "scaling_level": "Sc2",
+     "rounds_result": 3,
+     "reps_result": 0
+    },
+    {
+     "member": "Dimitar Peresyov",
+     "calories_result": 163,
+     "weight_result": 22.5,
+     "weight_result_2": 17.5,
+     "scaling_level": "Rx",
+     "rounds_result": 5,
+     "reps_result": 28
+    },
+    {
+     "member": "Jens Jensen",
+     "calories_result": 190,
+     "weight_result": 12.5,
+     "weight_result_2": 12.5,
+     "scaling_level": "Sc2",
+     "rounds_result": 6,
+     "reps_result": 0
+    },
+    {
+     "member": "Lukas Simnacher",
+     "calories_result": 170,
+     "weight_result": 22.5,
+     "weight_result_2": 17.5,
+     "scaling_level": "Rx",
+     "rounds_result": 5,
+     "reps_result": 0
+    },
+    {
+     "member": "Michael Weber",
+     "calories_result": 192,
+     "weight_result": 17.5,
+     "weight_result_2": 15,
+     "scaling_level": "Sc2",
+     "rounds_result": 5,
+     "reps_result": 0
+    },
+    {
+     "member": "Paul Bielenski",
+     "calories_result": 185,
+     "weight_result": 22.5,
+     "weight_result_2": 17.5,
+     "scaling_level": "Rx",
+     "rounds_result": 4,
+     "reps_result": 46
+    },
+    {
+     "member": "Thomas Graf",
+     "calories_result": 145,
+     "weight_result": 17.5,
+     "weight_result_2": 17.5,
+     "scaling_level": "Sc2",
+     "rounds_result": 4,
+     "reps_result": 40
+    },
+    {
+     "member": "Tobias Götte",
+     "calories_result": 132,
+     "weight_result": 22.5,
+     "weight_result_2": 17.5,
+     "scaling_level": "Rx",
+     "rounds_result": 4,
+     "reps_result": 46
+    },
+    {
+     "member": "Wayne Lucas",
+     "calories_result": 188,
+     "weight_result": 22.5,
+     "weight_result_2": 15,
+     "scaling_level": "Rx",
+     "rounds_result": 5,
+     "reps_result": 0
+    }
+   ]
+  }
+ ]
+}
