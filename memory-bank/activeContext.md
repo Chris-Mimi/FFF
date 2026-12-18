@@ -1,7 +1,7 @@
 # Active Context
 
-**Version:** 311
-**Updated:** 2026-12-17 (Session 444 — Opus 5.5, Mac. **Trial Athletes panel (sort, visits, real "Linked"), unique member names, duplicate kid profiles merged.** Previous: S443 — Open Gym eligibility, parked block, token limits.)
+**Version:** 312
+**Updated:** 2026-12-18 (Session 446 — Opus 5.5, Mac. **Exercise descriptions: Recovery, Cardio and Strength groups finished.** Previous: S445 — Barbell + Compound descriptions; S444 — trial panel, unique names.)
 
 ---
 
@@ -42,7 +42,7 @@ Synology Drive syncs files in the background and is **not git-aware**. When Chri
 
 _Updated at every session close. The "first 5 minutes of tomorrow" — read this immediately after the regular activeContext + latest project-history file._
 
-**S445 (2026-12-18, Mac) — Exercise descriptions rewrite, IN PROGRESS (DB only + one script).** First action: `git pull` + branch housekeeping, then read `memory-bank/exercise-descriptions-todo.md` (style, workflow, open questions) and carry on with **Recovery & Stretching**. Barbell + Compound done (94 saved, 494 left). Wellpass questions from S444 still not asked/answered.
+**S446 (2026-12-18, Mac) — Exercise descriptions rewrite, IN PROGRESS (DB + docs only).** First action: `git pull` + branch housekeeping, then read `memory-bank/exercise-descriptions-todo.md` (style, workflow, gotcha) and carry on with **Core, Abs & Isometric Holds** (95), then Gymnastics (110), Pre-Workout (128). Barbell, Compound, Recovery, Cardio, Strength done (S445 + S446). **Landmine:** an exercise edit window opened before a save can write the old text back → run `npx tsx scripts/exercise-descriptions.ts remaining` first; only Team: Zipline (empty on purpose) should show outside the three open groups. Wellpass questions from S444: asked at S446 start, not answered.
 
 **S444 (2026-12-17, Mac) — Trial panel + unique names (`bac8db6`, `378d265`, `ff42a72`, `b1b4b3c`, `33dbecc`, build clean, no SQL).** First action: `git pull` + branch housekeeping. Wellpass: Chris was re-syncing the Excel and had questions — **ask what they were**, then run `scripts/compare-wellpass-excel.ts` if the sync is done. **Unique names:** `lib/memberNames.ts` `isMemberNameTaken` (name + display_name, trimmed, case-insensitive; unchanged name passes) → `/api/members/name-check`; checked in register (409), family add/edit, Profile tab, coach trial entry (trial name = member name → refused; = earlier trial → "same person?" confirm). **Admin Trial panel:** green = active booking with `linked_trial_name` on that session (old "Registered" was a name match from S322, predating S351 linking). **One kid = one profile under one parent** (Chris: no two-parent code); Johnny Herbst → Katharina, Samuel Stoffer → Gloria, duplicates deleted. Parent account "Salma Berraho" → **Linda Berraho**. Kids' first session always free.
 
@@ -200,6 +200,13 @@ Athlete Tools
 
 ## 📍 Current Status (Last 5 Sessions)
 
+**Session 446 (2026-12-18 — Opus 5.5, Mac) — EXERCISE DESCRIPTIONS: RECOVERY, CARDIO, STRENGTH (DB + docs only)**
+- 147 descriptions saved, 8 exercises left without one on purpose, 4 deleted on Chris's request (+2 by Chris).
+- One saved text was overwritten with the old one after an in-app edit → re-saved, no other case found.
+
+**Session 445 (2026-12-18 — Mac) — EXERCISE DESCRIPTIONS STARTED**
+- All 778 read, backlog + style guide + save tool (`f0570a7`); Barbell + Compound done, 94 saved (`4c7b576`).
+
 **Session 444 (2026-12-17 — Opus 5.5, Mac) — TRIAL PANEL + UNIQUE NAMES + DUPLICATE KIDS (all pushed, build clean)**
 - Trial Athletes: sort Most recent/Most sessions (`bac8db6`); each visit's time + class, kids pink / Foundations blue (`ff42a72`); green = really linked, "Linked → member" (`b1b4b3c`).
 - Trial name used before → "same person?" confirm (`378d265`); member names unique everywhere + trial ≠ member name (`33dbecc`).
@@ -218,18 +225,7 @@ Athlete Tools
 - Data: 4 scores moved (Toni, Magdalena, AnnaM, Kia); 3 duplicate trial rows deleted (Tabea, Ruby, Jan — Jan's member row → Sc1); Jana link removed (trial "Jana" linked to Justine's 4-year-old).
 - 02.12 09:30 Sumo DL "lost": header time edited to 17:55 while copying to today → restored session time, publish_time, class_times. Nothing else touched.
 
-**Session 440 (2026-12-02 — Opus 5.5, Mac) — SPLIT TIMES ERG IMPORTS + CALORIE TASKS (all pushed, build clean)**
-- Booking-removal toast reminds that the athlete got a push, if enabled (`38ef23c`).
-- Reusable `scripts/import-split-times-from-workouts.ts`; 2 km Ski/Row + 5 km Airbike speed tests → 57 scores (`25dc165`).
-- Calorie tasks in Split Times (SQL + page + script `manual` scores) (`d784d08`); MetCon DBPP/BGM 3-min erg cals → 48 scores read from photos 48.2 + 49.1.
-
-**Session 439 (2026-11-30 — Opus 5.5, PC) — PC PERMISSION PROMPTS (settings + rules only, no app code)**
-- PC was at S423 locally → reset to origin/main (S438). No `ccr-*`/`claude/*` branches.
-- 4 Bash prompts at session start despite blanket `Bash` allow → explicit `Bash(git …:*)` rules in `.claude/settings.json` (`c2522a9`). Unverified until next PC session.
-- Rule added: never Read/Grep outside the project on the PC (each prompts).
-- Exercise library Description limit = 1,000 characters (`ExerciseFormModal.tsx:701`, no counter).
-
-**Older sessions (57-438):** See `project-history/` folder.
+**Older sessions (57-440):** See `project-history/` folder.
 
 ---
 
@@ -260,7 +256,7 @@ Athlete Tools
 
 ## 📋 Next Immediate Steps
 
-000000. **Exercise descriptions (S445):** rewrite textbook texts as how-to, one category at a time → `memory-bank/exercise-descriptions-todo.md`.
+000000. **Exercise descriptions (S445/S446):** next Core (95), then Gymnastics (110), Pre-Workout (128) → `memory-bank/exercise-descriptions-todo.md`.
 00000. **Split Times (S440):** Chris asks → I import (script above). Optional: MetCon erg start order per athlete if Chris provides it.
 000. **Historical benchmark scores (S437):** Chris dictates → `scripts/insert-benchmark-results.ts`. Cindy so far (28 rows). S436 log back-fill offered, optional.
 00. **Wellpass re-sync (S435, S444: Chris was syncing + had questions he didn't get to ask):** Chris syncs the corrected Excel once the `a5c4fdb` deploy is live → run `scripts/compare-wellpass-excel.ts` → expect 0 differences. Check whether either Anna got blocked by that sync.

@@ -23,5 +23,15 @@ Done S445: Olympic Lifting & Barbell Movements (32), Compound Exercises (62).
 ## Suggested order
 Recovery & Stretching → Cardio & Conditioning → Strength & Functional Conditioning → Core → Gymnastics → Pre-Workout.
 
+Recovery & Stretching: DONE (S446). TFL Floor Assisted left empty on purpose. Chris deleted Lat (GoWOD) + TFL (Conor Harris), wrote Lat Stretch (GoWOD) himself and added TFL Wall Assisted stretch.
+Cardio & Conditioning: DONE (60 saved; Quick Step + Battle Rope Double Under deleted on Chris's request).
+Strength & Functional Conditioning: DONE (S446, 44 saved). Scoop Toss + Seated Med Ball Throw deleted. No description wanted (Chris), left empty on purpose: Team: Parcours, Team: Plate Sidestep Dance, Team: Frisbee, Team: Zipline (still shows as "remaining"), Trolley Sit & Pull, Parcours: Furniture Roller under Airtrack, Parcours: Lanes workout. Next group: Core. Team-game rules often sit in the workout's coach notes (stepping stones 2026-08-03, slamball push 2026-08-05, foot hold + bunny hop 2026-07-22).
+
 ## Open questions
 None.
+
+## Gotcha
+An exercise edit window opened before a `save` still holds the old text, and saving it in the app overwrites the new one (likely cause for Lat Stretch Conor Harris, 2026-12-18). After Chris edits exercises in the app, run `remaining` on the finished groups and re-save anything that reappears.
+
+## Names that mislead
+- **Half Lotus (GoWOD)** = lying on the back, foot on the wall, other ankle crossed over the knee (Chris). **Side Pretzel Stretch** = on the back, not side-lying (Chris). **V-Sit (GoWOD)** = seated straddle fold, not the gymnastics hold.
