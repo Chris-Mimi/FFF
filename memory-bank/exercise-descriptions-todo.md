@@ -3,7 +3,7 @@
 Chris wants library descriptions that tell you **how to do** the movement, not which muscles work. All 778 were read in S445; the ones to rewrite are in `exercise-descriptions-backlog.json` (generated, don't edit).
 
 **Progress:** `npx tsx scripts/exercise-descriptions.ts remaining` (counts live, always current).
-Done S445: Olympic Lifting & Barbell Movements (32), Compound Exercises (61 of 62, KB Rockit open).
+Done S445: Olympic Lifting & Barbell Movements (32), Compound Exercises (62).
 
 ## Style (approved by Chris on both groups)
 - Model: **Pull-Up Bar Hollow Hold** in the library. Reference: any barbell lift, e.g. Pendlay Row.
@@ -24,5 +24,4 @@ Done S445: Olympic Lifting & Barbell Movements (32), Compound Exercises (61 of 6
 Recovery & Stretching → Cardio & Conditioning → Strength & Functional Conditioning → Core → Gymnastics → Pre-Workout.
 
 ## Open questions
-- **KB Rockit:** Chris: "do it like Mark Wildman" ("Kettlebell Front Rock-it", youtube CcJqrCGxWIo). No written description found; needs 1–2 sentences from Chris.
-- **DB Incline Static Hold Press:** saved as "one arm still, the other presses"; where the still arm is held (top or bottom) isn't stated.
+None.
