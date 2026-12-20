@@ -1,0 +1,19 @@
+{
+ "note": "2026 Week 51.1 (update 19.12). 19.12 10:00 Sledge focus, 2 rounds x 6 min per station: (A) 10m Sled Push + 100m SkiErg = 110m/round, (B) 10m Tyre Pull + 10m Squat Broad Jump = 20m/round, (C) 1000m Row + max-metre KB Farmers Carry. Board 'N+Xm' = N rounds + X metres. metres_result = total metres over all three stations (A + B + 1000 + FC), following the 8.8 Endurance 'sum of all stations' precedent. 'Rx' mark = scaling Rx; unmarked (Daniela, Dinny, Mimi) = Sc1. Daniela: sled +25kg, '(Knie!)' next to tyre/BJ, row/FC dashed -> modified, total without station C. Mimi not booked -> booked per board.",
+ "sessions": [
+  {
+   "date": "2026-12-19",
+   "time": "10:00",
+   "sectionId": "section-1797169226853-6",
+   "rows": [
+    { "member": "Senol", "metres_result": 2260, "scaling_level": "Rx" },
+    { "member": "Daniel Braatz", "metres_result": 2210, "scaling_level": "Rx" },
+    { "member": "Wayne", "metres_result": 2720, "scaling_level": "Rx" },
+    { "member": "Sonja", "metres_result": 2230, "scaling_level": "Rx" },
+    { "member": "Daniela", "metres_result": 1175, "scaling_level": "Sc1", "modified": true, "modified_note": "Sled +25kg; Knee! (Tyre/BJ); Row/FC did not score" },
+    { "member": "Dinny", "metres_result": 2100, "scaling_level": "Sc1" },
+    { "member": "Mimi Hiles", "metres_result": 2560, "scaling_level": "Sc1", "book": true }
+   ]
+  }
+ ]
+}
