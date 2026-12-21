@@ -1,7 +1,7 @@
 # Active Context
 
-**Version:** 312
-**Updated:** 2026-12-18 (Session 446 — Opus 5.5, Mac. **Exercise descriptions: Recovery, Cardio and Strength groups finished.** Previous: S445 — Barbell + Compound descriptions; S444 — trial panel, unique names.)
+**Version:** 313
+**Updated:** 2026-12-21 (Session 447 — Opus 5.5, Mac. **Shared 10-card self-booking fixed, contract types editable, Ferdi on his own Wellpass.** Previous: S446 — Recovery, Cardio, Strength descriptions; S445 — Barbell + Compound.)
 
 ---
 
@@ -41,6 +41,8 @@ Synology Drive syncs files in the background and is **not git-aware**. When Chri
 ## ⚡ Next Session Kickoff
 
 _Updated at every session close. The "first 5 minutes of tomorrow" — read this immediately after the regular activeContext + latest project-history file._
+
+**S447 (2026-12-21, Mac) — Shared card booking + contract types (`2c0272f`, `56c2aa8`, build clean, SQL run by Chris).** First action: `git pull` + branch housekeeping, then back to the exercise descriptions (S446 below, Core next — not touched in S447). Ask Chris once: **did Torben manage to book himself?** (fix is live but not tested with a real booking). **Landmine:** `/api/bookings/create` runs on the booker's own login → any read of ANOTHER adult's `members` row must use the service role, or it silently comes back empty. **Contract types** live in `gym_contract_types` (Admin → Memberships → Contract types: add, rename, delete if unused; length fixed after adding). `gym_memberships.contract_type` is a foreign key to it — no hard-coded list any more. **Ferdi Karaaslan** is on his own Wellpass only; link to Anna's removed. **Torben Stoffer is `active`, not parked** — "Stoffer: parked" below means the old-link question is on hold, not his member status.
 
 **S446 (2026-12-18, Mac) — Exercise descriptions rewrite, IN PROGRESS (DB + docs only).** First action: `git pull` + branch housekeeping, then read `memory-bank/exercise-descriptions-todo.md` (style, workflow, gotcha) and carry on with **Core, Abs & Isometric Holds** (95), then Gymnastics (110), Pre-Workout (128). Barbell, Compound, Recovery, Cardio, Strength done (S445 + S446). **Landmine:** an exercise edit window opened before a save can write the old text back → run `npx tsx scripts/exercise-descriptions.ts remaining` first; only Team: Zipline (empty on purpose) should show outside the three open groups. Wellpass questions from S444: asked at S446 start, not answered.
 
@@ -125,7 +127,7 @@ _Updated at every session close. The "first 5 minutes of tomorrow" — read this
 **Open with Chris — don't chase:**
 - **Jan Huelbig:** 11.10 in-app 10-card purchase blocked by Stripe's own risk filter (no charge). Waiting for Jan. If blocked again → cash/transfer + **Close & Issue New**.
 - **Michael Weber:** on Marion's Wellpass. When he returns to the 10-card: switch Pay with back + enter the purchase date.
-- **Stoffer:** parked by Chris (Torben's old Wellpass link).
+- **Stoffer:** question about Torben's old Wellpass link put on hold by Chris (Torben himself is an active member, shares Gloria's 10-card).
 - **S424 uncertain list** only if Chris raises it: Mimi 23.10 GHD 66, Carmine 21.10 Row 25 cals, Lena FS 5RM 47.5 > Feb 1RM 45, Anja booked 21.10 18:30 by guess.
 - **Decided, don't revisit:** delete-session notification = NO; 15.08 Endurance block = Chris himself; Wellpass manual-link button = NO (I add links in the DB and tell him).
 - **Not translated yet:** `components/ui/NotificationPrompt.tsx` preference labels + non-10-card booking messages.
@@ -183,6 +185,10 @@ Athlete Tables (linked to members.id)
 ├─ lift_records (id, user_id, lift_name, weight_kg, reps, rep_max_type ['1RM'|'3RM'|'5RM'|'10RM'], rep_scheme, calculated_1rm, notes, lift_date, wod_id [CASCADE])
 ├─ wod_section_results (id, user_id, member_id, wod_id, section_id, workout_date, time_result, reps_result, weight_result, weight_result_2, weight_result_3, scaling_level, scaling_level_2, scaling_level_3, rounds_result, calories_result, metres_result, task_completed, track [SMALLINT 1/2/3 or NULL], whiteboard_name)
 
+Gym Memberships (coach-only, service role)
+├─ gym_contract_types (key PK, label [UNIQUE], months [1-60], display_order, created_at)
+├─ gym_memberships (id, member_id, contract_type → gym_contract_types.key, start_date, end_date, status [active|expired|cancelled], notes)
+
 Achievement Tables
 ├─ achievement_definitions (id, name, description, category, branch, tier, difficulty, created_at)
 ├─ athlete_achievements (id, user_id, achievement_id, achieved_date, notes, awarded_by, created_at [UNIQUE user_id + achievement_id])
@@ -199,6 +205,11 @@ Athlete Tools
 ---
 
 ## 📍 Current Status (Last 5 Sessions)
+
+**Session 447 (2026-12-21 — Opus 5.5, Mac) — SHARED CARD BOOKING + CONTRACT TYPES + FERDI (all pushed, build clean)**
+- Torben (shares Gloria's card via Share a card) got "10-card holder not found" → holder now read with the service role, before and after booking (`2c0272f`). Only 1 of 40 sharers was affected.
+- Contract types editable in Admin → Memberships, "6 months (paid upfront)" added (`56c2aa8`, SQL `gym_contract_types` run).
+- Ferdi Karaaslan: leftover link to Anna's Wellpass removed (own pass auto-linked by the 17.12 sync).
 
 **Session 446 (2026-12-18 — Opus 5.5, Mac) — EXERCISE DESCRIPTIONS: RECOVERY, CARDIO, STRENGTH (DB + docs only)**
 - 147 descriptions saved, 8 exercises left without one on purpose, 4 deleted on Chris's request (+2 by Chris).
@@ -220,12 +231,7 @@ Athlete Tools
 - Context rules → absolute tokens (200k/250k/300k) after auto-compact set to ~400k; stale Cline/throttling notes removed from CLAUDE.md (`409e202`).
 - 16.12 Turnen + K&T both at 16:00 (one-off) → explained copy/paste-deletes risk; Chris offset K&T to 15:55.
 
-**Session 441 (2026-12-03 — Opus 5.5, Mac) — TRIAL LINK MOVES SCORES + 02.12 09:30 RESTORED (all pushed, build clean)**
-- Linked trial showed twice in results modal → link route moves scores; modal skips linked trials; under-16s hidden from Link list outside kids classes (`55fd3f6`).
-- Data: 4 scores moved (Toni, Magdalena, AnnaM, Kia); 3 duplicate trial rows deleted (Tabea, Ruby, Jan — Jan's member row → Sc1); Jana link removed (trial "Jana" linked to Justine's 4-year-old).
-- 02.12 09:30 Sumo DL "lost": header time edited to 17:55 while copying to today → restored session time, publish_time, class_times. Nothing else touched.
-
-**Older sessions (57-440):** See `project-history/` folder.
+**Older sessions (57-442):** See `project-history/` folder.
 
 ---
 
@@ -259,8 +265,8 @@ Athlete Tools
 000000. **Exercise descriptions (S445/S446):** next Core (95), then Gymnastics (110), Pre-Workout (128) → `memory-bank/exercise-descriptions-todo.md`.
 00000. **Split Times (S440):** Chris asks → I import (script above). Optional: MetCon erg start order per athlete if Chris provides it.
 000. **Historical benchmark scores (S437):** Chris dictates → `scripts/insert-benchmark-results.ts`. Cindy so far (28 rows). S436 log back-fill offered, optional.
-00. **Wellpass re-sync (S435, S444: Chris was syncing + had questions he didn't get to ask):** Chris syncs the corrected Excel once the `a5c4fdb` deploy is live → run `scripts/compare-wellpass-excel.ts` → expect 0 differences. Check whether either Anna got blocked by that sync.
-1. **Whiteboard — entered from the phone through 51.1 (16.12).** Next boards when Chris uploads. At Mac session start: `git pull` + branch housekeeping (claude-rules).
+00. **Wellpass re-sync (S435, S444: Chris had questions he didn't get to ask):** synced 17.12 (weeks up to 50 are in) → comparison still to do: run `scripts/compare-wellpass-excel.ts` → expect 0 differences. Check whether either Anna got blocked by that sync.
+1. **Whiteboard — entered from the phone through 19.12 (51.1 + updates).** Next boards when Chris uploads. At Mac session start: `git pull` + branch housekeeping (claude-rules).
 1a. **Foundations clearance — live (S430), kids <16 exempt + kids-only booking (S431).** Check with Chris: works for Magdalena? Bianca to unclear? Booking Rules tick-boxes right? (Lena Rothe left the gym — restored as blocked, S432.)
 1b. **Release-window 10-card block (S431)** — first live run Sunday 8.11 15:00; ask Chris if anyone hit it. Optional: align the two older refused messages ("schreib uns") to "sprich mit Chris oder Mimi".
 2. **S425 checks still open (Chris):** pages faster after fra1? (not sure yet) · Planner Benchmarks panel numbers (he'll check). Everything else from S424/S425 confirmed (S426).
