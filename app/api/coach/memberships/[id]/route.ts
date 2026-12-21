@@ -1,11 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { requireCoach, isAuthError } from '@/lib/auth-api';
-import {
-  computeContractEndDate,
-  type GymContractType,
-  type GymMembershipStatus,
-} from '@/types/membership';
+import { computeContractEndDate, type GymMembershipStatus } from '@/types/membership';
 
 const supabaseAdmin = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -13,9 +9,6 @@ const supabaseAdmin = createClient(
   { auth: { autoRefreshToken: false, persistSession: false } }
 );
 
-const VALID_CONTRACT_TYPES: GymContractType[] = [
-  'full_year_upfront', 'monthly_1_year', 'monthly_6_months',
-];
 const VALID_STATUSES: GymMembershipStatus[] = ['active', 'expired', 'cancelled'];
 
 // PATCH /api/coach/memberships/[id]
@@ -38,15 +31,12 @@ export async function PATCH(
 
   const update: Record<string, unknown> = {};
   let needsRecompute = false;
-  let nextContractType: GymContractType | null = null;
+  let nextContractType: string | null = null;
   let nextStartDate: string | null = null;
 
   if (body.contractType !== undefined) {
-    if (!VALID_CONTRACT_TYPES.includes(body.contractType as GymContractType)) {
-      return NextResponse.json({ error: 'invalid contractType' }, { status: 400 });
-    }
     update.contract_type = body.contractType;
-    nextContractType = body.contractType as GymContractType;
+    nextContractType = body.contractType;
     needsRecompute = true;
   }
   if (body.startDate !== undefined) {
@@ -75,9 +65,21 @@ export async function PATCH(
     if (readErr || !current) {
       return NextResponse.json({ error: 'membership not found' }, { status: 404 });
     }
-    const ct = nextContractType ?? (current.contract_type as GymContractType);
+    const ct = nextContractType ?? (current.contract_type as string);
     const sd = nextStartDate ?? (current.start_date as string);
-    update.end_date = computeContractEndDate(sd, ct);
+    const { data: contract, error: ctErr } = await supabaseAdmin
+      .from('gym_contract_types')
+      .select('months')
+      .eq('key', ct)
+      .maybeSingle();
+    if (ctErr) {
+      console.error('Contract type lookup failed:', ctErr);
+      return NextResponse.json({ error: 'Failed to update membership' }, { status: 500 });
+    }
+    if (!contract) {
+      return NextResponse.json({ error: 'invalid contractType' }, { status: 400 });
+    }
+    update.end_date = computeContractEndDate(sd, contract.months);
   }
 
   if (Object.keys(update).length === 0) {

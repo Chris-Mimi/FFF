@@ -1,14 +1,17 @@
-export type GymContractType =
-  | 'full_year_upfront'
-  | 'monthly_1_year'
-  | 'monthly_6_months';
-
 export type GymMembershipStatus = 'active' | 'expired' | 'cancelled';
+
+/** Row of gym_contract_types — coach-editable in Admin → Memberships → Contract types. */
+export interface GymContractType {
+  key: string;
+  label: string;
+  months: number;
+}
 
 export interface GymMembership {
   id: string;
   member_id: string;
-  contract_type: GymContractType;
+  contract_type: string;  // gym_contract_types.key
+  contract: Pick<GymContractType, 'label' | 'months'> | null;
   start_date: string;   // YYYY-MM-DD
   end_date: string;     // YYYY-MM-DD
   status: GymMembershipStatus;
@@ -17,26 +20,14 @@ export interface GymMembership {
   updated_at: string;
 }
 
-export const CONTRACT_TYPE_LABELS: Record<GymContractType, string> = {
-  full_year_upfront: '1 year (paid upfront)',
-  monthly_1_year: '1 year (monthly)',
-  monthly_6_months: '6 months (monthly)',
-};
-
-export function contractDurationMonths(t: GymContractType): number {
-  return t === 'monthly_6_months' ? 6 : 12;
-}
+export const MAX_CONTRACT_MONTHS = 60;  // matches the DB check on gym_contract_types.months
 
 /**
- * Compute end_date for a given contract type and start_date.
+ * Compute end_date from start_date and the contract length.
  * Adds N months to the start_date; the result is the day BEFORE the next
  * contract anniversary (e.g. 2026-05-10 + 12mo → 2027-05-09).
  */
-export function computeContractEndDate(
-  startDate: string,
-  contractType: GymContractType,
-): string {
-  const months = contractDurationMonths(contractType);
+export function computeContractEndDate(startDate: string, months: number): string {
   const [y, m, d] = startDate.split('-').map(Number);
   const end = new Date(Date.UTC(y, m - 1 + months, d));
   end.setUTCDate(end.getUTCDate() - 1);

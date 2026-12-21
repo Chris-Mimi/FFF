@@ -5,9 +5,9 @@ import { authFetch } from '@/lib/auth-fetch';
 import { supabase } from '@/lib/supabase';
 import { confirm } from '@/lib/confirm';
 import { toast } from 'sonner';
-import { Plus, Trash2, Pencil, X } from 'lucide-react';
+import { Plus, Settings2, Trash2, Pencil, X } from 'lucide-react';
+import ContractTypesModal from '@/components/coach/admin/ContractTypesModal';
 import {
-  CONTRACT_TYPE_LABELS,
   computeContractEndDate,
   type GymContractType,
   type GymMembership,
@@ -33,6 +33,8 @@ export default function MembershipsTab() {
   const [showAdd, setShowAdd] = useState(false);
   const [editingRow, setEditingRow] = useState<Row | null>(null);
   const [members, setMembers] = useState<MemberOpt[]>([]);
+  const [contractTypes, setContractTypes] = useState<GymContractType[]>([]);
+  const [showTypes, setShowTypes] = useState(false);
 
   const fetchRows = async (f: Filter) => {
     setLoading(true);
@@ -50,6 +52,20 @@ export default function MembershipsTab() {
   };
 
   useEffect(() => { fetchRows(filter); }, [filter]);
+
+  const fetchContractTypes = async () => {
+    try {
+      const res = await authFetch('/api/coach/contract-types');
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || 'fetch failed');
+      setContractTypes(json.contractTypes || []);
+    } catch (err) {
+      console.error(err);
+      toast.error('Failed to load contract types');
+    }
+  };
+
+  useEffect(() => { fetchContractTypes(); }, []);
 
   // Member dropdown options — load once, primary accounts only.
   useEffect(() => {
@@ -101,10 +117,17 @@ export default function MembershipsTab() {
             {f.charAt(0).toUpperCase() + f.slice(1)}
           </button>
         ))}
-        <div className='ml-auto'>
+        <div className='ml-auto flex items-center gap-2'>
+          <button
+            onClick={() => setShowTypes(true)}
+            className='flex items-center gap-1.5 px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm rounded-md transition'
+          >
+            <Settings2 size={16} /> Contract types
+          </button>
           <button
             onClick={() => setShowAdd(true)}
-            className='flex items-center gap-1.5 px-3 py-1.5 bg-[#178da6] hover:bg-[#14758c] text-white text-sm rounded-md transition'
+            disabled={contractTypes.length === 0}
+            className='flex items-center gap-1.5 px-3 py-1.5 bg-[#178da6] hover:bg-[#14758c] disabled:bg-[#178da6]/50 text-white text-sm rounded-md transition'
           >
             <Plus size={16} /> Add Membership
           </button>
@@ -132,10 +155,21 @@ export default function MembershipsTab() {
         </div>
       )}
 
+      {showTypes && (
+        <ContractTypesModal
+          types={contractTypes}
+          onClose={() => setShowTypes(false)}
+          onChanged={async () => {
+            await Promise.all([fetchContractTypes(), fetchRows(filter)]);
+          }}
+        />
+      )}
+
       {/* Add modal */}
       {showAdd && (
         <AddMembershipModal
           members={members}
+          contractTypes={contractTypes}
           onClose={() => setShowAdd(false)}
           onAdded={() => {
             setShowAdd(false);
@@ -148,6 +182,7 @@ export default function MembershipsTab() {
       {editingRow && (
         <EditMembershipModal
           row={editingRow}
+          contractTypes={contractTypes}
           onClose={() => setEditingRow(null)}
           onSaved={() => {
             setEditingRow(null);
@@ -190,7 +225,7 @@ function MembershipRow({ row, onDelete, onEdit }: { row: Row; onDelete: (id: str
           {statusBadge}
         </div>
         <div className='text-xs text-gray-600 mt-0.5'>
-          {CONTRACT_TYPE_LABELS[row.contract_type]} · {row.start_date} → {row.end_date}
+          {row.contract?.label || '?'} · {row.start_date} → {row.end_date}
           {row.status === 'active' && (
             <>
               {' '}·{' '}
@@ -222,21 +257,24 @@ function MembershipRow({ row, onDelete, onEdit }: { row: Row; onDelete: (id: str
 
 function EditMembershipModal({
   row,
+  contractTypes,
   onClose,
   onSaved,
 }: {
   row: Row;
+  contractTypes: GymContractType[];
   onClose: () => void;
   onSaved: () => void;
 }) {
-  const [contractType, setContractType] = useState<GymContractType>(row.contract_type);
+  const [contractType, setContractType] = useState(row.contract_type);
   const [startDate, setStartDate] = useState(row.start_date);
   const [notes, setNotes] = useState(row.notes ?? '');
   const [status, setStatus] = useState<GymMembershipStatus>(row.status);
   const [saving, setSaving] = useState(false);
 
-  const previewEnd = startDate && /^\d{4}-\d{2}-\d{2}$/.test(startDate)
-    ? computeContractEndDate(startDate, contractType)
+  const selectedType = contractTypes.find(t => t.key === contractType);
+  const previewEnd = selectedType && startDate && /^\d{4}-\d{2}-\d{2}$/.test(startDate)
+    ? computeContractEndDate(startDate, selectedType.months)
     : null;
 
   const memberName = row.members?.display_name || row.members?.name || '?';
@@ -285,11 +323,11 @@ function EditMembershipModal({
             <label className='block text-sm font-medium text-gray-700 mb-1'>Contract type</label>
             <select
               value={contractType}
-              onChange={(e) => setContractType(e.target.value as GymContractType)}
+              onChange={(e) => setContractType(e.target.value)}
               className='w-full px-3 py-2 border border-gray-300 rounded-md text-sm'
             >
-              {(Object.keys(CONTRACT_TYPE_LABELS) as GymContractType[]).map(t => (
-                <option key={t} value={t}>{CONTRACT_TYPE_LABELS[t]}</option>
+              {contractTypes.map(t => (
+                <option key={t.key} value={t.key}>{t.label}</option>
               ))}
             </select>
           </div>
@@ -362,16 +400,20 @@ function EditMembershipModal({
 
 function AddMembershipModal({
   members,
+  contractTypes,
   onClose,
   onAdded,
 }: {
   members: MemberOpt[];
+  contractTypes: GymContractType[];
   onClose: () => void;
   onAdded: () => void;
 }) {
   const [search, setSearch] = useState('');
   const [memberId, setMemberId] = useState<string | null>(null);
-  const [contractType, setContractType] = useState<GymContractType>('monthly_1_year');
+  const [contractType, setContractType] = useState(
+    () => (contractTypes.find(t => t.key === 'monthly_1_year') ?? contractTypes[0]).key,
+  );
   const [startDate, setStartDate] = useState(() => new Date().toISOString().slice(0, 10));
   const [notes, setNotes] = useState('');
   const [saving, setSaving] = useState(false);
@@ -382,8 +424,9 @@ function AddMembershipModal({
     return members.filter(m => m.label.toLowerCase().includes(q));
   }, [search, members]);
 
-  const previewEnd = startDate && /^\d{4}-\d{2}-\d{2}$/.test(startDate)
-    ? computeContractEndDate(startDate, contractType)
+  const selectedType = contractTypes.find(t => t.key === contractType);
+  const previewEnd = selectedType && startDate && /^\d{4}-\d{2}-\d{2}$/.test(startDate)
+    ? computeContractEndDate(startDate, selectedType.months)
     : null;
 
   const selectedLabel = members.find(m => m.id === memberId)?.label;
@@ -471,11 +514,11 @@ function AddMembershipModal({
             <label className='block text-sm font-medium text-gray-700 mb-1'>Contract type</label>
             <select
               value={contractType}
-              onChange={(e) => setContractType(e.target.value as GymContractType)}
+              onChange={(e) => setContractType(e.target.value)}
               className='w-full px-3 py-2 border border-gray-300 rounded-md text-sm'
             >
-              {(Object.keys(CONTRACT_TYPE_LABELS) as GymContractType[]).map(t => (
-                <option key={t} value={t}>{CONTRACT_TYPE_LABELS[t]}</option>
+              {contractTypes.map(t => (
+                <option key={t.key} value={t.key}>{t.label}</option>
               ))}
             </select>
           </div>

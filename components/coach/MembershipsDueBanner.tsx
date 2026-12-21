@@ -4,13 +4,12 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { authFetch } from '@/lib/auth-fetch';
-import { CONTRACT_TYPE_LABELS, type GymContractType } from '@/types/membership';
 
 interface DueRow {
   id: string;
   memberId: string;
   name: string;
-  contractType: GymContractType;
+  contractLabel: string;
   endDate: string;
   daysLeft: number;
 }
@@ -20,7 +19,7 @@ const COLLAPSED_KEY = 'membershipsDueBanner:collapsed';
 interface MembershipApiRow {
   id: string;
   member_id: string;
-  contract_type: GymContractType;
+  contract: { label: string } | null;
   end_date: string;
   status: string;
   members: { id: string; name: string | null; display_name: string | null } | null;
@@ -52,7 +51,7 @@ export default function MembershipsDueBanner() {
               id: m.id,
               memberId: m.member_id,
               name: m.members?.display_name || m.members?.name || '?',
-              contractType: m.contract_type,
+              contractLabel: m.contract?.label || '?',
               endDate: m.end_date,
               daysLeft: Math.max(0, Math.ceil((endMs - now) / (1000 * 60 * 60 * 24))),
             };
@@ -107,7 +106,7 @@ export default function MembershipsDueBanner() {
                 <span className={`w-2 h-2 rounded-full flex-shrink-0 ${dotClass(r.daysLeft)}`} />
                 <span className='font-medium text-sm text-gray-900 flex-1 truncate'>{r.name}</span>
                 <span className='text-xs text-gray-700 whitespace-nowrap hidden sm:inline'>
-                  {CONTRACT_TYPE_LABELS[r.contractType]}
+                  {r.contractLabel}
                 </span>
                 <span className='text-xs text-gray-700 whitespace-nowrap'>
                   {r.daysLeft === 0 ? 'today' : r.daysLeft === 1 ? '1 day left' : `${r.daysLeft} days left`}
