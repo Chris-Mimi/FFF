@@ -125,7 +125,11 @@ export async function POST(request: NextRequest) {
           ten_card_expiry_date: member.ten_card_expiry_date,
         };
       } else {
-        const { data: holder } = await supabase
+        // Service role: the holder can be a separate adult login ("Share a card…",
+        // e.g. Torben → Gloria), whose row the booker's RLS can't read. holderId
+        // comes from the booker's own row, never from the request.
+        const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
+        const { data: holder } = await admin
           .from('members')
           .select('id, ten_card_sessions_used, ten_card_total, ten_card_expiry_date')
           .eq('id', holderId)
@@ -553,7 +557,9 @@ export async function POST(request: NextRequest) {
     // gets accurate remaining.
     let newTenCardRemaining = tenCardRemaining;
     if (consumesCard && holderCard) {
-      const { data: refreshedHolder } = await supabase
+      // Service role — a shared card's holder may be another adult login (RLS-hidden).
+      const admin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
+      const { data: refreshedHolder } = await admin
         .from('members')
         .select('ten_card_total, ten_card_sessions_used')
         .eq('id', holderCard.id)
