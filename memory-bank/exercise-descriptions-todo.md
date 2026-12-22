@@ -30,7 +30,7 @@ Core, Abs & Isometric Holds: DONE (S448, 88 saved). Chris wrote 4 himself in the
 Gymnastics & Bodyweight: DONE (S448, 110 saved). Chris's own versions used: Push-up Deep (feet walked forward, shoulders ahead of hands), Push-up Stretch OH (forehead between thumbs), Push-Up to Barbell (hands on bar, chest to bar), Wall Walk Bent-knee drills (5 levels from the 16.03 workout). 
 Pre-Workout: DONE (S449, 126 saved). Pec Rock Stretch deleted (Chris; it was in 1 Planner movement pattern). Catalyst warm-up left as is (Chris: don't worry about it, still shows as "remaining"). Chris's own versions used for Gakk Squat, KB Weight Shift, Kneeling Glute Squeeze Lean, Lu Xiaojun (3 plate raises + pulse), Partner Arch (hanging from the rig), Piriformis Stretch GMB, PVC Elbow Rotation (pipe under the chin), Hollow Y Pullback (band anchored between the feet), Twisting Bear Reach, Straight-legged Frogger (= Mule Kick, legs apart).
 
-**ALL GROUPS DONE.** `remaining` should show only Catalyst warm-up + Team: Zipline. Next: the all-descriptions review file for Chris in `Chris Notes/Forge app documentation/`.
+**ALL GROUPS DONE.** `remaining` should show only Catalyst warm-up + Team: Zipline. Review file for Chris: `Chris Notes/Forge app documentation/Exercise descriptions review.md` — regenerate with `npx tsx scripts/export-exercise-descriptions-review.ts` (read-only, overwrites the file).
 
 **Asking Chris works well as a lettered list with my best guess after each** — he answers "yes" (I write it), "done" (he wrote it in the app), or "deleted".
 
