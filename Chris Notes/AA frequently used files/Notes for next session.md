@@ -17,11 +17,7 @@ http://192.168.178.75:3000
 * iphone bug (I think) Coach-side: Workouts search box: Mimi can't type anything in the search box
 * Mimi couldn't add a trial athlete
 * Mimi's phone when scrolling selects a workout and copies it over anotehr workout and we have no way of getting the workout back.
-* TFL Wall Stretch: 1. Set your stance: Stand sideways about an arm's length from a wall, putting your inside hand on it at shoulder height for balance.
-2. Cross your legs: Cross your outside leg in front of your inside leg (the leg you're stretching), keeping both feet planted and the inside leg straight.
-3. Stack your torso: Stand tall with your core lightly braced and shoulders level—don't collapse your inside shoulder into the wall.
-4. Shift the hip: Glide your inside hip straight toward the wall (a slight forward tuck/glute squeeze can help keep your lower back from arching) until you feel a pull along the outer hip and upper thigh.
-5. Hold and repeat: Hold for 30–45 seconds with slow breaths, then switch sides for 2–3 sets. For a more detailed breakdown, see the 
+* Edit all of the Online clips which I filmed at the box for the exercise movements in the app
 * Some members who are parked are still showing up in the Athletes list on Workouts page.
 * Bear Crawl chase around the ring (battle rope), WB Squat Carries
 * Kids 1.7, 27.7 31.7 needs exercises

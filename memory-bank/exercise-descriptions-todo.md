@@ -25,7 +25,10 @@ Recovery & Stretching → Cardio & Conditioning → Strength & Functional Condit
 
 Recovery & Stretching: DONE (S446). TFL Floor Assisted left empty on purpose. Chris deleted Lat (GoWOD) + TFL (Conor Harris), wrote Lat Stretch (GoWOD) himself and added TFL Wall Assisted stretch.
 Cardio & Conditioning: DONE (60 saved; Quick Step + Battle Rope Double Under deleted on Chris's request).
-Strength & Functional Conditioning: DONE (S446, 44 saved). Scoop Toss + Seated Med Ball Throw deleted. No description wanted (Chris), left empty on purpose: Team: Parcours, Team: Plate Sidestep Dance, Team: Frisbee, Team: Zipline (still shows as "remaining"), Trolley Sit & Pull, Parcours: Furniture Roller under Airtrack, Parcours: Lanes workout. Next group: Core. Team-game rules often sit in the workout's coach notes (stepping stones 2026-08-03, slamball push 2026-08-05, foot hold + bunny hop 2026-07-22).
+Strength & Functional Conditioning: DONE (S446, 44 saved). Scoop Toss + Seated Med Ball Throw deleted. No description wanted (Chris), left empty on purpose: Team: Parcours, Team: Plate Sidestep Dance, Team: Frisbee, Team: Zipline (still shows as "remaining"), Trolley Sit & Pull, Parcours: Furniture Roller under Airtrack, Parcours: Lanes workout. Team-game rules often sit in the workout's coach notes (stepping stones 2026-08-03, slamball push 2026-08-05, foot hold + bunny hop 2026-07-22).
+Core, Abs & Isometric Holds: DONE (S448, 88 saved). Chris wrote 4 himself in the app (Hip Elevation to Rear Push-Up, Impossible Plank, Kneeling Leg Raise onto Foam Roller, Seated Pike Foam Roller Roll) and deleted 3 (AbMat Sit-Up with Foam Roller Pass, Banded Leg Lowering, Landmine Anti-Rotation Press). Many core names are P90X Ab Ripper X moves (In and Out, Crunchy Frog, Fifer Scissor, Hip Rock And Raise, Pulse Up, Leg Climb, Mason Twist). **Next group: Gymnastics & Bodyweight (110).**
+
+**Asking Chris works well as a lettered list with my best guess after each** — he answers "yes" (I write it), "done" (he wrote it in the app), or "deleted".
 
 ## Open questions
 None.
