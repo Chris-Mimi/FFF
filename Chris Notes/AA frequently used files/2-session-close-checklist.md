@@ -8,6 +8,10 @@
 
 **Cue phrase:** Chris says "**close session**" → run this. Chris says "**checkpoint**" → run [`1-mid-session-checkpoint-checklist.md`](1-mid-session-checkpoint-checklist.md) instead.
 
+**Never run this unprompted (S448).** If context is getting high, say so and ask "close now?" — a question about context or a new session is not the cue. When the cue comes, read this file first and do every step.
+
+**One plain command per tool call** — no `|`, `&&`, `;`, `>` (they cause permission prompts, S422).
+
 ---
 
 ## Order of Operations (CRITICAL)
@@ -30,7 +34,9 @@
   - Update "Next Immediate Steps" list.
   - Update "Known Open Issues" if new bugs discovered.
 - [ ] **Keep it concise** — if an entry runs > 15 lines, move detail to `project-history/` and summarize.
-- [ ] **Do NOT touch `Chris Notes/AA frequently used files/Notes for next session.md`** — that's Chris's personal notes file and is not read by Claude. (Changed in S321; was previously step #3.)
+- [ ] **Do NOT edit `Chris Notes/AA frequently used files/Notes for next session.md`** — that's Chris's personal notes file. (Changed in S321; was previously step #3.) **But DO include it in the commit if `git status` shows it modified** — both machines sync it through git (S324).
+- [ ] **Auto-memory → claude-rules:** scan auto-memories saved this session; promote any that came from an incident or will matter on the other machine to `memory-bank/claude-rules.md` (auto-memory doesn't sync between machines).
+- [ ] **Leftover working files:** decide on purpose — delete or keep — e.g. drafts files in `memory-bank/`, one-off scripts. Scratchpad files can be ignored. Don't leave untracked files piling up.
 
 ### 4. Create Project History File
 - [ ] Create `project-history/YYYY-MM-DD-session-XXX-description.md`
@@ -42,12 +48,12 @@
 - [ ] If a new user-facing feature shipped: add an entry to `Chris Notes/Forge app documentation/Forge-Feature-Overview.md`. Written with launch-publicity / user-manual framing in mind.
 
 ### 6. Verify Production Build ⚠️ BEFORE BACKUP
-- [ ] Execute: `npm run build 2>&1 | tail -15` — runs the same lint + type-check pass Vercel uses. Catches `prefer-const`, unused vars, type errors, etc. that `next dev` skips silently.
+- [ ] Execute: `npm run build` (plain, no pipe) — runs the same lint + type-check pass Vercel uses. Continue only if the tool reports success; a cut-down `| tail`/`| grep` output once showed "Compiled successfully" while the type check failed (S416). Catches `prefer-const`, unused vars, type errors, etc. that `next dev` skips silently.
 - If errors: fix them, re-run, **do not proceed** until clean. (Session 326 incident: an S325 `let`/`const` warning blocked Vercel deploy for two pushes because nobody ran `npm run build` before pushing.)
 - Warnings are OK to defer (they don't block Vercel) but worth noting in activeContext if they accumulate.
 
 ### 7. Run Database Backup ⚠️ BEFORE GIT
-- [ ] Execute: `npm run backup 2>&1 | tail -3` — verbose per-table logs aren't useful; tail just shows success/failure.
+- [ ] Execute: `npm run backup` (plain, no pipe) — check the last lines say "ALL BACKUPS COMPLETED SUCCESSFULLY".
 - Auto-discovers all public tables via `get_public_tables()` RPC (Session 95), so the schema list stays current automatically.
 - **Backups are local-only restore points.** `backups/` is in `.gitignore` — do NOT force-add it. The JSON files exist on disk as a safety net; restore via `scripts/restore-from-backup.ts` if needed.
 
@@ -65,7 +71,7 @@ Use the session-prefix pattern from recent git log:
 
 <optional body>
 
-Co-Authored-By: Claude Opus 4.7 <noreply@anthropic.com>
+<current model's attribution line, as given in the session's system reminder>
 ```
 
 - `<type>`: `feat` | `fix` | `refactor` | `docs` | `chore` | `test`
@@ -88,7 +94,8 @@ git push
 - [ ] **Production build passes** (`npm run build` clean — no Vercel surprises)
 - [ ] Backup completed successfully
 - [ ] Commit message follows `type(session-XXX):` pattern
-- [ ] All changes committed (including backups)
+- [ ] All changes committed (backups stay local — never committed)
+- [ ] Chris's Notes file included if modified; auto-memories reviewed for claude-rules; leftover working files dealt with
 - [ ] Pushed to GitHub
 - [ ] Both accounts synced (if working across Mimi/Chris accounts)
 
@@ -97,7 +104,8 @@ git push
 ## Common Mistakes to Avoid
 
 - ❌ **Pushing without `npm run build` first** — `next dev` skips the production lint pass; Vercel will fail on `prefer-const`, unused vars, etc. (Session 326 incident).
-- ❌ **Committing before backup** — backup files won't be in the commit.
+- ❌ **Committing before backup** — the backup is the restore point for everything this session changed in the DB; take it first.
+- ❌ **Closing without the cue** — only on "close session" (S448).
 - ❌ **Skipping project history** — nuance gets lost in activeContext's 5-session window.
 - ❌ **Generic commit messages** — no session number, no specifics.
 - ❌ **Bloating activeContext.md** — keep only last 5 sessions; older detail → `project-history/`.
