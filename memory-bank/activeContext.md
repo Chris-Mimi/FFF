@@ -1,7 +1,7 @@
 # Active Context
 
-**Version:** 314
-**Updated:** 2026-12-22 (Session 448 — Opus 5.5, Mac. **Exercise descriptions: Core + Gymnastics done, only Pre-Workout left.** Previous: S447 — shared 10-card self-booking, contract types, Ferdi's Wellpass.)
+**Version:** 315
+**Updated:** 2026-12-22 (Session 449 — Opus 5.5, Mac. **Exercise descriptions COMPLETE + review file; Wellpass comparison 0 differences.** Previous: S448 — Core + Gymnastics descriptions.)
 
 ---
 
@@ -42,7 +42,9 @@ Synology Drive syncs files in the background and is **not git-aware**. When Chri
 
 _Updated at every session close. The "first 5 minutes of tomorrow" — read this immediately after the regular activeContext + latest project-history file._
 
-**S448 (2026-12-22, Mac) — Exercise descriptions: Core + Gymnastics done (DB + docs only).** First action: `git pull` + branch housekeeping, then **Pre-Workout (128), the last group** → `memory-bank/exercise-descriptions-todo.md`. Run `remaining` first (only Pre-Workout + Team: Zipline should show). **After Pre-Workout: build Chris a review file of ALL descriptions from the DB** (per category, name + text) in `Chris Notes/Forge app documentation/` — he wants to review without clicking through the library. Torben booking question (S447) not asked yet.
+**S449 (2026-12-22, Mac) — Exercise descriptions DONE + review file; Wellpass check clean.** First action: `git pull` + branch housekeeping, then ask Chris what's next — no carry-over task. Whiteboard boards when he uploads. **Review file** `Chris Notes/Forge app documentation/Exercise descriptions review.md` is a snapshot → "refresh the review file" = re-run `npx tsx scripts/export-exercise-descriptions-review.ts`. `remaining` shows only Catalyst warm-up + Team: Zipline (both on purpose). **Anna Krautwald's app profile is "Anna Kr"** — search by "Anna Kr", not the full name. Torben's shared-card booking: closed (Chris OK).
+
+**S448 (2026-12-22, Mac) — Exercise descriptions: Core + Gymnastics done (DB + docs only).** Superseded by S449.
 
 **S447 (2026-12-21, Mac) — Shared card booking + contract types (`2c0272f`, `56c2aa8`, build clean, SQL run by Chris).** First action: `git pull` + branch housekeeping, then back to the exercise descriptions (S446 below, Core next — not touched in S447). Ask Chris once: **did Torben manage to book himself?** (fix is live but not tested with a real booking). **Landmine:** `/api/bookings/create` runs on the booker's own login → any read of ANOTHER adult's `members` row must use the service role, or it silently comes back empty. **Contract types** live in `gym_contract_types` (Admin → Memberships → Contract types: add, rename, delete if unused; length fixed after adding). `gym_memberships.contract_type` is a foreign key to it — no hard-coded list any more. **Ferdi Karaaslan** is on his own Wellpass only; link to Anna's removed. **Torben Stoffer is `active`, not parked** — "Stoffer: parked" below means the old-link question is on hold, not his member status.
 
@@ -208,6 +210,11 @@ Athlete Tools
 
 ## 📍 Current Status (Last 5 Sessions)
 
+**Session 449 (2026-12-22 — Opus 5.5, Mac) — EXERCISE DESCRIPTIONS COMPLETE + REVIEW FILE + WELLPASS CHECK**
+- Pre-Workout 126 saved (34 guesses checked with Chris, 12 corrected); Pec Rock Stretch deleted; Catalyst warm-up left as is.
+- Review file of all 776 descriptions + `scripts/export-exercise-descriptions-review.ts` (build clean).
+- Wellpass Excel vs app: 0 differences W1–W51; Anna Mavrommatis-Karaaslan + Anna Kr (= Krautwald) not blocked.
+
 **Session 448 (2026-12-22 — Opus 5.5, Mac) — EXERCISE DESCRIPTIONS: CORE + GYMNASTICS (DB + docs only)**
 - Core 88 saved (Chris wrote 4, deleted 3); Gymnastics 110 saved. Only Pre-Workout (128) left.
 - Chris asked for a single review file of all descriptions → after Pre-Workout.
@@ -224,13 +231,7 @@ Athlete Tools
 **Session 445 (2026-12-18 — Mac) — EXERCISE DESCRIPTIONS STARTED**
 - All 778 read, backlog + style guide + save tool (`f0570a7`); Barbell + Compound done, 94 saved (`4c7b576`).
 
-**Session 444 (2026-12-17 — Opus 5.5, Mac) — TRIAL PANEL + UNIQUE NAMES + DUPLICATE KIDS (all pushed, build clean)**
-- Trial Athletes: sort Most recent/Most sessions (`bac8db6`); each visit's time + class, kids pink / Foundations blue (`ff42a72`); green = really linked, "Linked → member" (`b1b4b3c`).
-- Trial name used before → "same person?" confirm (`378d265`); member names unique everywhere + trial ≠ member name (`33dbecc`).
-- Janosch Herb chip 0/10: holder Anna-Katharina lacked 10-card type → Chris fixed. Kids' first session free.
-- Salma Berraho parent account → Linda Berraho; Johnny/Samuel duplicate profiles merged + deleted.
-
-**Older sessions (57-443):** See `project-history/` folder.
+**Older sessions (57-444):** See `project-history/` folder.
 
 ---
 
@@ -261,7 +262,7 @@ Athlete Tools
 
 ## 📋 Next Immediate Steps
 
-000000. **Exercise descriptions (S445–S448):** only Pre-Workout (128) left → `memory-bank/exercise-descriptions-todo.md`. Then the all-descriptions review file for Chris.
+000000. **Exercise descriptions — ✅ COMPLETE (S445–S449).** Review file on request: `npx tsx scripts/export-exercise-descriptions-review.ts`. Detail: `memory-bank/exercise-descriptions-todo.md`.
 00000. **Split Times (S440):** Chris asks → I import (script above). Optional: MetCon erg start order per athlete if Chris provides it.
 000. **Historical benchmark scores (S437):** Chris dictates → `scripts/insert-benchmark-results.ts`. Cindy so far (28 rows). S436 log back-fill offered, optional.
 00. **Wellpass re-sync — ✅ checked S449:** `scripts/compare-wellpass-excel.ts` = 0 differences, W1–W51. Anna Mavrommatis-Karaaslan not blocked; Anna Krautwald = member **"Anna Kr"** in the app (Chris) — linked to her Wellpass, not blocked, W51 = 3. **Torben's self-booking on Gloria's card: Chris says OK (S449)** — closed.
