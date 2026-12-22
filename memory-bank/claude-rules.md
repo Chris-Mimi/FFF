@@ -204,6 +204,11 @@ For "today as YYYY-MM-DD" the correct helper **depends on where the code runs** 
 3. **FitKids Turnen, Eltern-Kind-Turnen and Diapers & Dumbbells are Mimi's own notes — never audit or edit them** (Chris, S426/S428). Audits run with `--exclude "turnen|diapers"`; `rewrite-workout-lines.ts` skips them by default.
 4. Abbreviations in workout text are never read — Chris uses them in sentences on purpose. Wrong flags are fixed in the workout text, not by adding rules. Audit: `scripts/audit-movement-false-flags.ts`; backlog: `memory-bank/planner-false-flags-todo.md`.
 
+### Session close only on Chris's cue (S448)
+**Why:** S448 — Chris asked "we are at 43% context remaining, should we start a new session?" and I ran a full close (activeContext, project-history, commit, push) without being told, from memory instead of the checklist, skipping its build + backup steps.
+
+**How to apply:** run `Chris Notes/AA frequently used files/2-session-close-checklist.md` ONLY when Chris says "close session" ("checkpoint" → the checkpoint checklist). A question about context or a new session gets an answer + "close now?", nothing else. When it is run: read the checklist first and do every step, incl. `npm run build` and `npm run backup`.
+
 ### Trust the user's statements exactly as given
 When Chris says something doesn't appear in a workout, it means exactly that — don't invent explanations or assume he's mistaken. He will explicitly say when he's unsure.
 
