@@ -1,7 +1,7 @@
 # Active Context
 
-**Version:** 313
-**Updated:** 2026-12-21 (Session 447 — Opus 5.5, Mac. **Shared 10-card self-booking fixed, contract types editable, Ferdi on his own Wellpass.** Previous: S446 — Recovery, Cardio, Strength descriptions; S445 — Barbell + Compound.)
+**Version:** 314
+**Updated:** 2026-12-22 (Session 448 — Opus 5.5, Mac. **Exercise descriptions: Core + Gymnastics done, only Pre-Workout left.** Previous: S447 — shared 10-card self-booking, contract types, Ferdi's Wellpass.)
 
 ---
 
@@ -41,6 +41,8 @@ Synology Drive syncs files in the background and is **not git-aware**. When Chri
 ## ⚡ Next Session Kickoff
 
 _Updated at every session close. The "first 5 minutes of tomorrow" — read this immediately after the regular activeContext + latest project-history file._
+
+**S448 (2026-12-22, Mac) — Exercise descriptions: Core + Gymnastics done (DB + docs only).** First action: `git pull` + branch housekeeping, then **Pre-Workout (128), the last group** → `memory-bank/exercise-descriptions-todo.md`. Run `remaining` first (only Pre-Workout + Team: Zipline should show). **After Pre-Workout: build Chris a review file of ALL descriptions from the DB** (per category, name + text) in `Chris Notes/Forge app documentation/` — he wants to review without clicking through the library. Torben booking question (S447) not asked yet.
 
 **S447 (2026-12-21, Mac) — Shared card booking + contract types (`2c0272f`, `56c2aa8`, build clean, SQL run by Chris).** First action: `git pull` + branch housekeeping, then back to the exercise descriptions (S446 below, Core next — not touched in S447). Ask Chris once: **did Torben manage to book himself?** (fix is live but not tested with a real booking). **Landmine:** `/api/bookings/create` runs on the booker's own login → any read of ANOTHER adult's `members` row must use the service role, or it silently comes back empty. **Contract types** live in `gym_contract_types` (Admin → Memberships → Contract types: add, rename, delete if unused; length fixed after adding). `gym_memberships.contract_type` is a foreign key to it — no hard-coded list any more. **Ferdi Karaaslan** is on his own Wellpass only; link to Anna's removed. **Torben Stoffer is `active`, not parked** — "Stoffer: parked" below means the old-link question is on hold, not his member status.
 
@@ -206,6 +208,10 @@ Athlete Tools
 
 ## 📍 Current Status (Last 5 Sessions)
 
+**Session 448 (2026-12-22 — Opus 5.5, Mac) — EXERCISE DESCRIPTIONS: CORE + GYMNASTICS (DB + docs only)**
+- Core 88 saved (Chris wrote 4, deleted 3); Gymnastics 110 saved. Only Pre-Workout (128) left.
+- Chris asked for a single review file of all descriptions → after Pre-Workout.
+
 **Session 447 (2026-12-21 — Opus 5.5, Mac) — SHARED CARD BOOKING + CONTRACT TYPES + FERDI (all pushed, build clean)**
 - Torben (shares Gloria's card via Share a card) got "10-card holder not found" → holder now read with the service role, before and after booking (`2c0272f`). Only 1 of 40 sharers was affected.
 - Contract types editable in Admin → Memberships, "6 months (paid upfront)" added (`56c2aa8`, SQL `gym_contract_types` run).
@@ -224,14 +230,7 @@ Athlete Tools
 - Janosch Herb chip 0/10: holder Anna-Katharina lacked 10-card type → Chris fixed. Kids' first session free.
 - Salma Berraho parent account → Linda Berraho; Johnny/Samuel duplicate profiles merged + deleted.
 
-**Session 443 (2026-12-17 — Opus 5.5, Mac) — OPEN GYM ELIGIBILITY + PARKED BLOCK + TOKEN LIMITS (all pushed, build clean)**
-- Open Gym: Member / Athlete App / Wellpass in good standing; Foundations per-athlete "Allow Open Gym" (`096d17e`, SQL `open_gym_allowances` run).
-- Wellpass tab "Blocked first" sort; refused-list script skips parked (`8691a35`).
-- Parked athletes can't self-book; coach push on the attempt (`285d0d3`).
-- Context rules → absolute tokens (200k/250k/300k) after auto-compact set to ~400k; stale Cline/throttling notes removed from CLAUDE.md (`409e202`).
-- 16.12 Turnen + K&T both at 16:00 (one-off) → explained copy/paste-deletes risk; Chris offset K&T to 15:55.
-
-**Older sessions (57-442):** See `project-history/` folder.
+**Older sessions (57-443):** See `project-history/` folder.
 
 ---
 
@@ -262,7 +261,7 @@ Athlete Tools
 
 ## 📋 Next Immediate Steps
 
-000000. **Exercise descriptions (S445/S446):** next Core (95), then Gymnastics (110), Pre-Workout (128) → `memory-bank/exercise-descriptions-todo.md`.
+000000. **Exercise descriptions (S445–S448):** only Pre-Workout (128) left → `memory-bank/exercise-descriptions-todo.md`. Then the all-descriptions review file for Chris.
 00000. **Split Times (S440):** Chris asks → I import (script above). Optional: MetCon erg start order per athlete if Chris provides it.
 000. **Historical benchmark scores (S437):** Chris dictates → `scripts/insert-benchmark-results.ts`. Cindy so far (28 rows). S436 log back-fill offered, optional.
 00. **Wellpass re-sync (S435, S444: Chris had questions he didn't get to ask):** synced 17.12 (weeks up to 50 are in) → comparison still to do: run `scripts/compare-wellpass-excel.ts` → expect 0 differences. Check whether either Anna got blocked by that sync.
