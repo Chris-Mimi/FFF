@@ -1,0 +1,17 @@
+{
+ "note": "2026 Week 52.2 = 23.12 09:30 8 min AMRAP 9 DL / 6 Squat Clean / 3 PP. Barbell = Load 1, R+R = rounds+reps. Tiers per section W/M: Rx 38/52, Sc1 30/43, Sc2 25/35, below = Sc3 (board header reads 33 for W Rx; section text says 38 -> Mimi 'Rx' stored as 38). Lukas '45kg! scored as 43kg!' -> 43, Sc1, modified. Chris + Lukas not booked -> booked per board. Torben + Sonja booked, not on board.",
+ "sessions": [
+  { "date": "2026-12-23", "time": "09:30", "sectionId": "section-1797777752840-6",
+   "rows": [
+    { "member": "Aline", "weight_result": 25, "scaling_level": "Sc2", "rounds_result": 4, "reps_result": 0 },
+    { "member": "Irene", "weight_result": 20, "scaling_level": "Sc3", "rounds_result": 4, "reps_result": 15 },
+    { "member": "Mimi Hiles", "weight_result": 38, "scaling_level": "Rx", "rounds_result": 4, "reps_result": 12 },
+    { "member": "Nikolina", "weight_result": 20, "scaling_level": "Sc3", "rounds_result": 4, "reps_result": 9 },
+    { "member": "Chris Hiles", "weight_result": 43, "scaling_level": "Sc1", "rounds_result": 4, "reps_result": 9, "book": true },
+    { "member": "Lukas Simnacher", "weight_result": 43, "scaling_level": "Sc1", "rounds_result": 4, "reps_result": 0, "modified": true, "modified_note": "Used 45kg, scored as 43kg (Sc1)", "book": true },
+    { "member": "Michael Städele", "weight_result": 43, "scaling_level": "Sc1", "rounds_result": 5, "reps_result": 7 },
+    { "member": "Sven", "weight_result": 35, "scaling_level": "Sc2", "rounds_result": 4, "reps_result": 8 },
+    { "member": "Thomas Graf", "weight_result": 35, "scaling_level": "Sc2", "rounds_result": 4, "reps_result": 9 }
+   ]}
+ ]
+}
