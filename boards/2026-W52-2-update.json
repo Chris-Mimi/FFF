@@ -1,0 +1,14 @@
+{
+ "note": "2026 Week 52.2 update = 23.12 17:15 (same AMRAP as 09:30). Tiers W/M: Rx 38/52, Sc1 30/43, Sc2 25/35, below = Sc3. Martina '15/30kg' stored as the lighter (15) -> Sc3, modified. Paul 'Rx' = 52. Senol booked into 17:15 (18:30 session gone). Julia booked, not on board.",
+ "sessions": [
+  { "date": "2026-12-23", "time": "17:15", "sectionId": "section-1797777752840-6",
+   "rows": [
+    { "member": "Kathrin", "weight_result": 30, "scaling_level": "Sc1", "rounds_result": 4, "reps_result": 9 },
+    { "member": "Lena", "weight_result": 30, "scaling_level": "Sc1", "rounds_result": 4, "reps_result": 15 },
+    { "member": "Martina", "weight_result": 15, "scaling_level": "Sc3", "rounds_result": 3, "reps_result": 0, "modified": true, "modified_note": "15/30kg" },
+    { "member": "Jens", "weight_result": 40, "scaling_level": "Sc2", "rounds_result": 5, "reps_result": 9 },
+    { "member": "Paul", "weight_result": 52, "scaling_level": "Rx", "rounds_result": 4, "reps_result": 0 },
+    { "member": "Senol", "weight_result": 40, "scaling_level": "Sc2", "rounds_result": 4, "reps_result": 11 }
+   ]}
+ ]
+}
