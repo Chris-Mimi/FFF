@@ -266,7 +266,7 @@ Athlete Tools
 00000. **Split Times (S440):** Chris asks → I import (script above). Optional: MetCon erg start order per athlete if Chris provides it.
 000. **Historical benchmark scores (S437):** Chris dictates → `scripts/insert-benchmark-results.ts`. Cindy so far (28 rows). S436 log back-fill offered, optional.
 00. **Wellpass re-sync — ✅ checked S449:** `scripts/compare-wellpass-excel.ts` = 0 differences, W1–W51. Anna Mavrommatis-Karaaslan not blocked; Anna Krautwald = member **"Anna Kr"** in the app (Chris) — linked to her Wellpass, not blocked, W51 = 3. **Torben's self-booking on Gloria's card: Chris says OK (S449)** — closed.
-1. **Whiteboard — entered from the phone through 19.12 (51.1 + updates).** Next boards when Chris uploads. At Mac session start: `git pull` + branch housekeeping (claude-rules).
+1. **Whiteboard — entered from the phone through 23.12 (52.2 + update).** Next boards when Chris uploads. At Mac session start: `git pull` + branch housekeeping (claude-rules).
 1a. **Foundations clearance — live (S430), kids <16 exempt + kids-only booking (S431).** Check with Chris: works for Magdalena? Bianca to unclear? Booking Rules tick-boxes right? (Lena Rothe left the gym — restored as blocked, S432.)
 1b. **Release-window 10-card block (S431)** — first live run Sunday 8.11 15:00; ask Chris if anyone hit it. Optional: align the two older refused messages ("schreib uns") to "sprich mit Chris oder Mimi".
 2. **S425 checks still open (Chris):** pages faster after fra1? (not sure yet) · Planner Benchmarks panel numbers (he'll check). Everything else from S424/S425 confirmed (S426).

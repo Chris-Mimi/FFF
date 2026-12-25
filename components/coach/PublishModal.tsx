@@ -308,7 +308,12 @@ export default function PublishModal({
                               {section.benchmarks.map((benchmark, idx) => (
                                 <div key={idx}>
                                   <div className='font-semibold'>{formatBenchmark(benchmark)}</div>
-                                  {benchmark.exercises && benchmark.exercises.length > 0 && (
+                                  {benchmark.description && (
+                                    <div className='text-xs text-gray-600 whitespace-pre-wrap mt-0.5'>
+                                      {benchmark.description}
+                                    </div>
+                                  )}
+                                  {!benchmark.description && benchmark.exercises && benchmark.exercises.length > 0 && (
                                     <div className='text-xs text-gray-600 mt-0.5'>
                                       {benchmark.exercises.join(' • ')}
                                     </div>
@@ -324,7 +329,12 @@ export default function PublishModal({
                               {section.forge_benchmarks.map((forge, idx) => (
                                 <div key={idx}>
                                   <div className='font-semibold'>{formatForgeBenchmark(forge)}</div>
-                                  {forge.exercises && forge.exercises.length > 0 && (
+                                  {forge.description && (
+                                    <div className='text-xs text-gray-600 whitespace-pre-wrap mt-0.5'>
+                                      {forge.description}
+                                    </div>
+                                  )}
+                                  {!forge.description && forge.exercises && forge.exercises.length > 0 && (
                                     <div className='text-xs text-gray-600 mt-0.5'>
                                       {forge.exercises.join(' • ')}
                                     </div>
