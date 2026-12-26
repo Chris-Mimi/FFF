@@ -1,7 +1,7 @@
 # Active Context
 
-**Version:** 315
-**Updated:** 2026-12-22 (Session 449 — Opus 5.5, Mac. **Exercise descriptions COMPLETE + review file; Wellpass comparison 0 differences.** Previous: S448 — Core + Gymnastics descriptions.)
+**Version:** 316
+**Updated:** 2026-12-26 (Session 450 — Opus 5.6, Mac. **Publish window's Athlete Preview shows benchmark workout text.** Previous: S449 — Exercise descriptions complete, Wellpass 0 differences.)
 
 ---
 
@@ -41,6 +41,8 @@ Synology Drive syncs files in the background and is **not git-aware**. When Chri
 ## ⚡ Next Session Kickoff
 
 _Updated at every session close. The "first 5 minutes of tomorrow" — read this immediately after the regular activeContext + latest project-history file._
+
+**S450 (2026-12-26, Mac) — Benchmark text in the publish preview (`8b413d2`, build clean, no SQL, confirmed by Chris).** First action: `git pull` + branch housekeeping, then ask Chris what's next — no carry-over task. Weekly Wellpass Excel sync due Sunday 27.12 → offer `scripts/compare-wellpass-excel.ts` afterwards. Offered at S450 start, not answered (don't re-ask every session): Foundations check (Magdalena / Bianca / tick-boxes), Planner Benchmarks numbers, paper 10-cards, password-reset test. **Rule for any screen showing a benchmark:** description first, `exercises[]` only when there is no description — keep PublishModal, CalendarGrid, WODSectionComponent and AthletePageWorkoutsTab the same.
 
 **S449 (2026-12-22, Mac) — Exercise descriptions DONE + review file; Wellpass check clean.** First action: `git pull` + branch housekeeping, then ask Chris what's next — no carry-over task. Whiteboard boards when he uploads. **Review file** `Chris Notes/Forge app documentation/Exercise descriptions review.md` is a snapshot → "refresh the review file" = re-run `npx tsx scripts/export-exercise-descriptions-review.ts`. `remaining` shows only Catalyst warm-up + Team: Zipline (both on purpose). **Anna Krautwald's app profile is "Anna Kr"** — search by "Anna Kr", not the full name. Torben's shared-card booking: closed (Chris OK).
 
@@ -210,6 +212,9 @@ Athlete Tools
 
 ## 📍 Current Status (Last 5 Sessions)
 
+**Session 450 (2026-12-26 — Opus 5.6, Mac) — BENCHMARK TEXT IN PUBLISH PREVIEW (pushed, build clean)**
+- Athlete Preview listed only a benchmark's exercises, never its workout text (since `e42d807`, Dec 2025) → now the text, exercise list as fallback (`8b413d2`). Preview only; published data was always right.
+
 **Session 449 (2026-12-22 — Opus 5.5, Mac) — EXERCISE DESCRIPTIONS COMPLETE + REVIEW FILE + WELLPASS CHECK**
 - Pre-Workout 126 saved (34 guesses checked with Chris, 12 corrected); Pec Rock Stretch deleted; Catalyst warm-up left as is.
 - Review file of all 776 descriptions + `scripts/export-exercise-descriptions-review.ts` (build clean).
@@ -228,10 +233,7 @@ Athlete Tools
 - 147 descriptions saved, 8 exercises left without one on purpose, 4 deleted on Chris's request (+2 by Chris).
 - One saved text was overwritten with the old one after an in-app edit → re-saved, no other case found.
 
-**Session 445 (2026-12-18 — Mac) — EXERCISE DESCRIPTIONS STARTED**
-- All 778 read, backlog + style guide + save tool (`f0570a7`); Barbell + Compound done, 94 saved (`4c7b576`).
-
-**Older sessions (57-444):** See `project-history/` folder.
+**Older sessions (57-445):** See `project-history/` folder (S445 has no file: commits `f0570a7`, `4c7b576`).
 
 ---
 
@@ -266,7 +268,7 @@ Athlete Tools
 00000. **Split Times (S440):** Chris asks → I import (script above). Optional: MetCon erg start order per athlete if Chris provides it.
 000. **Historical benchmark scores (S437):** Chris dictates → `scripts/insert-benchmark-results.ts`. Cindy so far (28 rows). S436 log back-fill offered, optional.
 00. **Wellpass re-sync — ✅ checked S449:** `scripts/compare-wellpass-excel.ts` = 0 differences, W1–W51. Anna Mavrommatis-Karaaslan not blocked; Anna Krautwald = member **"Anna Kr"** in the app (Chris) — linked to her Wellpass, not blocked, W51 = 3. **Torben's self-booking on Gloria's card: Chris says OK (S449)** — closed.
-1. **Whiteboard — entered from the phone through 23.12 (52.2 + update).** Next boards when Chris uploads. At Mac session start: `git pull` + branch housekeeping (claude-rules).
+1. **Whiteboard — entered from the phone through 26.12 (52.3).** Next boards when Chris uploads. At Mac session start: `git pull` + branch housekeeping (claude-rules).
 1a. **Foundations clearance — live (S430), kids <16 exempt + kids-only booking (S431).** Check with Chris: works for Magdalena? Bianca to unclear? Booking Rules tick-boxes right? (Lena Rothe left the gym — restored as blocked, S432.)
 1b. **Release-window 10-card block (S431)** — first live run Sunday 8.11 15:00; ask Chris if anyone hit it. Optional: align the two older refused messages ("schreib uns") to "sprich mit Chris oder Mimi".
 2. **S425 checks still open (Chris):** pages faster after fra1? (not sure yet) · Planner Benchmarks panel numbers (he'll check). Everything else from S424/S425 confirmed (S426).

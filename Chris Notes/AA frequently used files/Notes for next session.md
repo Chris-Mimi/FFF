@@ -17,6 +17,7 @@ http://192.168.178.75:3000
 * iphone bug (I think) Coach-side: Workouts search box: Mimi can't type anything in the search box
 * Mimi couldn't add a trial athlete
 * Mimi's phone when scrolling selects a workout and copies it over anotehr workout and we have no way of getting the workout back.
+* What I meant: the review file is a copy of the descriptions as they were today. If you change a description in the app, the file won't change by itself. When you want it up to date, say "refresh the review file" and I'll rebuild it. 
 * Edit all of the Online clips which I filmed at the box for the exercise movements in the app
 * Some members who are parked are still showing up in the Athletes list on Workouts page.
 * Bear Crawl chase around the ring (battle rope), WB Squat Carries
