@@ -1,0 +1,137 @@
+{
+ "note": "2026 Week 52.3 = 26.12 10:00 12 Days of Xmas #1 (bodyweight), for time. WW scaling -> Track (Rx=1, Sc1=2, Sc2=3, per section 'WW: Trk'), Push-up = Scaling 1, T2B = Scaling 2, Pistol = Scaling 3. Arrow = Rx across. Alexandra = listed drop-in 'Alexandra Klein'. Martina: no time -> Did not score. Lukas pistol 'Sc1/Rx' with small L/R-foot marks -> Sc1 + note. Wayne 'Sc1 Depth!' -> modified.",
+ "sessions": [
+  {
+   "date": "2026-12-26",
+   "time": "10:00",
+   "sectionId": "section-1797777753411-6",
+   "rows": [
+    {
+     "whiteboard": "Alexandra Klein",
+     "track": 1,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Rx",
+     "scaling_level_3": "Rx",
+     "time_result": "20:23"
+    },
+    {
+     "member": "Anna Kr",
+     "track": 2,
+     "scaling_level": "Sc2",
+     "scaling_level_2": "Sc2",
+     "scaling_level_3": "Sc3",
+     "time_result": "29:47"
+    },
+    {
+     "member": "Angela Schulz",
+     "track": 3,
+     "scaling_level": "Sc2",
+     "scaling_level_2": "Sc2",
+     "scaling_level_3": "Sc3",
+     "time_result": "30:00"
+    },
+    {
+     "member": "Marion",
+     "track": 2,
+     "scaling_level": "Sc2",
+     "scaling_level_2": "Sc2",
+     "scaling_level_3": "Sc2",
+     "time_result": "29:30"
+    },
+    {
+     "member": "Martina",
+     "track": 1,
+     "scaling_level": "Sc1",
+     "scaling_level_2": "Sc2",
+     "scaling_level_3": "Sc3",
+     "modified": true,
+     "modified_note": "Did not score"
+    },
+    {
+     "member": "Nikolina",
+     "track": 2,
+     "scaling_level": "Sc2",
+     "scaling_level_2": "Sc1",
+     "scaling_level_3": "Sc3",
+     "time_result": "35:00"
+    },
+    {
+     "member": "Sonja",
+     "track": 2,
+     "scaling_level": "Sc2",
+     "scaling_level_2": "Sc2",
+     "scaling_level_3": "Sc3",
+     "time_result": "26:22"
+    },
+    {
+     "member": "Valerie",
+     "track": 2,
+     "scaling_level": "Sc1",
+     "scaling_level_2": "Sc1",
+     "scaling_level_3": "Rx",
+     "time_result": "21:43"
+    },
+    {
+     "member": "Chris Hiles",
+     "track": 1,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Rx",
+     "scaling_level_3": "Rx",
+     "time_result": "28:08"
+    },
+    {
+     "member": "Daniel",
+     "track": 2,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Rx",
+     "scaling_level_3": "Sc3",
+     "time_result": "27:00"
+    },
+    {
+     "member": "Lukas",
+     "track": 1,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Rx",
+     "scaling_level_3": "Sc1",
+     "time_result": "26:55",
+     "modified": true,
+     "modified_note": "Pistol: one leg Sc1, other leg Rx"
+    },
+    {
+     "member": "Michael Weber",
+     "track": 2,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Rx",
+     "scaling_level_3": "Rx",
+     "time_result": "22:40"
+    },
+    {
+     "member": "Sven",
+     "track": 1,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Sc1",
+     "scaling_level_3": "Sc2",
+     "time_result": "26:26"
+    },
+    {
+     "member": "Thomas Graf",
+     "track": 1,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Sc1",
+     "scaling_level_3": "Sc3",
+     "time_result": "35:30"
+    },
+    {
+     "member": "Wayne",
+     "track": 1,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Rx",
+     "scaling_level_3": "Sc1",
+     "time_result": "21:40",
+     "modified": true,
+     "modified_note": "Limited depth (Pistol)"
+    }
+   ]
+  }
+ ]
+}
