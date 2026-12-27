@@ -143,8 +143,9 @@ export function matchSectionExercises(
         const charBefore = idx > 0 ? lineLower[idx - 1] : ' ';
         const charAfter = idx + key.length < lineLower.length ? lineLower[idx + key.length] : ' ';
         if (!boundaryChar.test(charBefore) || !boundaryChar.test(charAfter)) continue;
+        // Keep every hit: the first may sit inside a longer name while a later one stands
+        // alone — "Pull-Up Strict - weighted (Sc1: Pull-Up Strict)". `seen` removes repeats.
         candidates.push({ idx, len: key.length, entry });
-        break;
       }
     }
     candidates.sort((a, b) => b.len - a.len); // longest (most specific) first
@@ -152,8 +153,9 @@ export function matchSectionExercises(
     for (const c of candidates) {
       const end = c.idx + c.len;
       if (claimed.some(([s, e]) => c.idx < e && end > s)) continue; // overlaps a longer match
-      if (seen.has(c.entry.name.toLowerCase())) continue;
+      // Claim before the duplicate check, so a repeat doesn't expose a shorter name inside it.
       claimed.push([c.idx, end]);
+      if (seen.has(c.entry.name.toLowerCase())) continue;
       seen.add(c.entry.name.toLowerCase());
       matched.push({
         exerciseName: c.entry.displayName,
@@ -178,15 +180,15 @@ export function matchAllSectionsExercises(
   if (!sections?.length || !exercises?.length) return [];
 
   // Combine all section content into one string for matching. Attached benchmarks / forge
-  // benchmarks keep their text and exercise list outside `content`, so add both — the
-  // same sources the Planner reads (S451).
+  // benchmarks keep theirs outside `content`. Use the exercise list (exact library names);
+  // the workout text only when there is no list — "DB Hang Clean to Overhead" in the text
+  // would otherwise surface the barbell Hang Clean (S451).
   const allContent = sections
     .flatMap(s => [
       s.content,
-      ...[...(s.benchmarks ?? []), ...(s.forge_benchmarks ?? [])].flatMap(b => [
-        b.description ?? '',
-        ...(b.exercises ?? []),
-      ]),
+      ...[...(s.benchmarks ?? []), ...(s.forge_benchmarks ?? [])].flatMap(b =>
+        b.exercises?.length ? b.exercises : [b.description ?? '']
+      ),
     ])
     .join('\n');
   return matchSectionExercises(allContent, exercises);
