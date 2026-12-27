@@ -12,8 +12,15 @@ export interface MatchedExerciseInfo {
   lineIndex: number;             // Which line in the content it was found on
 }
 
-interface SectionLike {
+interface BenchmarkLike {
+  description?: string;
+  exercises?: string[];
+}
+
+export interface SectionLike {
   content: string;
+  benchmarks?: BenchmarkLike[];
+  forge_benchmarks?: BenchmarkLike[];
 }
 
 interface ExerciseRecord {
@@ -170,7 +177,17 @@ export function matchAllSectionsExercises(
 ): MatchedExerciseInfo[] {
   if (!sections?.length || !exercises?.length) return [];
 
-  // Combine all section content into one string for matching
-  const allContent = sections.map(s => s.content).join('\n');
+  // Combine all section content into one string for matching. Attached benchmarks / forge
+  // benchmarks keep their text and exercise list outside `content`, so add both — the
+  // same sources the Planner reads (S451).
+  const allContent = sections
+    .flatMap(s => [
+      s.content,
+      ...[...(s.benchmarks ?? []), ...(s.forge_benchmarks ?? [])].flatMap(b => [
+        b.description ?? '',
+        ...(b.exercises ?? []),
+      ]),
+    ])
+    .join('\n');
   return matchSectionExercises(allContent, exercises);
 }

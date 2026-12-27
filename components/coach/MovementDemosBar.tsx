@@ -2,7 +2,7 @@
 
 import { ChevronDown, Info, Link, Play, Plus, Video, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { matchAllSectionsExercises, type MatchedExerciseInfo } from '@/utils/section-video-matcher';
+import { matchAllSectionsExercises, type MatchedExerciseInfo, type SectionLike } from '@/utils/section-video-matcher';
 import ExerciseVideoModal from '@/components/coach/ExerciseVideoModal';
 import MovementInfoModal from '@/components/coach/MovementInfoModal';
 
@@ -12,7 +12,7 @@ interface VideoClip {
 }
 
 interface MovementDemosBarProps {
-  sections: { content: string }[];
+  sections: SectionLike[];
   exercises: { name: string; display_name?: string; video_url: string | null; description: string | null }[];
   videoClips: VideoClip[];
   onVideoClipsChange: (clips: VideoClip[]) => void;
