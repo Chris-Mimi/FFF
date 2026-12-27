@@ -1,11 +1,11 @@
 'use client';
 
 import { supabase } from '@/lib/supabase';
-import { extractMovementsFromWod, type AcronymMap, type LiftExerciseMap } from '@/utils/movement-extraction';
+import { extractMovementsFromWod, type AcronymMap, type CodeToDisplayName, type LiftExerciseMap } from '@/utils/movement-extraction';
 import { fetchAcronymMap, fetchLiftExerciseMap } from '@/utils/movement-analytics';
 import { WODFormData } from '@/components/coach/WorkoutModal';
 import type { TrackedExercise } from '@/lib/exercise-storage';
-import { useEffect, useState, useRef, useCallback } from 'react';
+import { useEffect, useMemo, useState, useRef, useCallback } from 'react';
 
 export interface TrackingData {
   // member_id -> exercise_name -> count
@@ -24,12 +24,14 @@ interface UseMovementTrackingProps {
   selectedMembers: string[];
   trackedExercises: TrackedExercise[];
   exerciseNames: Set<string>;
+  codeToDisplayName: CodeToDisplayName;
 }
 
 export function useMovementTracking({
   selectedMembers,
   trackedExercises,
   exerciseNames,
+  codeToDisplayName,
 }: UseMovementTrackingProps) {
   const [trackingData, setTrackingData] = useState<TrackingData>({});
   const [lastPerformedData, setLastPerformedData] = useState<LastPerformedData>({});
@@ -37,28 +39,29 @@ export function useMovementTracking({
   const [loading, setLoading] = useState(false);
   const [acronymMap, setAcronymMap] = useState<AcronymMap>(new Map());
   const [liftExerciseMap, setLiftExerciseMap] = useState<LiftExerciseMap>(new Map());
-  const wodMovementCache = useRef<Map<string, Set<string>>>(new Map());
   const debounceRef = useRef<NodeJS.Timeout>(undefined);
 
-  // Load acronym + lift-link maps once; invalidate cache when either changes.
+  // Load acronym + lift-link maps once.
   useEffect(() => {
     Promise.all([fetchAcronymMap(), fetchLiftExerciseMap()]).then(([acr, links]) => {
       setAcronymMap(acr);
       setLiftExerciseMap(links);
-      wodMovementCache.current.clear();
     });
   }, []);
 
-  // Helper: extract movements per wod (memoized)
-  const getWodMovements = useCallback((wodId: string, wod: WODFormData): Set<string> => {
-    if (wodMovementCache.current.has(wodId)) {
-      return wodMovementCache.current.get(wodId)!;
-    }
+  // Helper: extract movements per wod (cached). A new cache starts whenever a lookup
+  // changes, so results from before the library had loaded are never reused.
+  const getWodMovements = useMemo(() => {
+    const cache = new Map<string, Set<string>>();
     const knownNames = exerciseNames.size > 0 ? exerciseNames : undefined;
-    const movs = extractMovementsFromWod(wod, knownNames, acronymMap, liftExerciseMap);
-    wodMovementCache.current.set(wodId, movs);
-    return movs;
-  }, [exerciseNames, acronymMap, liftExerciseMap]);
+    return (wodId: string, wod: WODFormData): Set<string> => {
+      const cached = cache.get(wodId);
+      if (cached) return cached;
+      const movs = extractMovementsFromWod(wod, knownNames, acronymMap, liftExerciseMap, undefined, codeToDisplayName);
+      cache.set(wodId, movs);
+      return movs;
+    };
+  }, [exerciseNames, acronymMap, liftExerciseMap, codeToDisplayName]);
 
   // Compute global last-programmed dates (independent of athlete selection)
   const computeGlobal = useCallback(async () => {

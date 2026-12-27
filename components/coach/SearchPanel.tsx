@@ -11,6 +11,7 @@ import { formatLift, formatBenchmark, formatForgeBenchmark } from '@/utils/logbo
 import { useTrackedExercises, useExerciseGroups } from '@/lib/exercise-storage';
 import { useSessionTypeGroups } from '@/lib/session-type-storage';
 import { useMovementTracking } from '@/hooks/coach/useMovementTracking';
+import { buildCodeToDisplayName } from '@/utils/movement-extraction';
 import MovementTrackingPanel from './MovementTrackingPanel';
 import type { ConfiguredLift, ConfiguredBenchmark, ConfiguredForgeBenchmark } from '@/types/movements';
 
@@ -213,6 +214,9 @@ export default function SearchPanel({
     return names;
   }, [exerciseList]);
 
+  // Benchmarks list exercises by code; the tracking grid matches display names (S451)
+  const codeToDisplayName = useMemo(() => buildCodeToDisplayName(exerciseList), [exerciseList]);
+
   // S333: display_name (lowercase) → curated acronym, fed to MovementTrackingPanel
   const acronymByName = useMemo(() => {
     const m = new Map<string, string>();
@@ -229,6 +233,7 @@ export default function SearchPanel({
     selectedMembers,
     trackedExercises: activeTrackedExercises,
     exerciseNames: exerciseNamesSet,
+    codeToDisplayName,
   });
 
   // Split members into kids (<16) and adults, with selected members sorted to top.

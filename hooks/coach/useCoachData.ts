@@ -5,10 +5,10 @@ import type { ConfiguredLift, ConfiguredBenchmark, ConfiguredForgeBenchmark } fr
 import { supabase } from '@/lib/supabase';
 import { authFetch } from '@/lib/auth-fetch';
 import { sessionStartInstant, sessionAutoLockInstant } from '@/lib/bookingRules';
-import { extractMovements, extractMovementsFromWod, type AcronymMap, type LiftExerciseMap } from '@/utils/movement-extraction';
+import { buildCodeToDisplayName, extractMovements, extractMovementsFromWod, type AcronymMap, type LiftExerciseMap } from '@/utils/movement-extraction';
 import { matchesSearch } from '@/utils/search-pattern';
 import { fetchLiftExerciseMap } from '@/utils/movement-analytics';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { fetchAllExercises } from '@/utils/fetch-all-exercises';
 
 interface UseCoachDataProps {
@@ -49,6 +49,8 @@ export const useCoachData = ({
   const [movements, setMovements] = useState<Map<string, number>>(new Map());
   const [exerciseNames, setExerciseNames] = useState<Set<string>>(new Set());
   const [exerciseList, setExerciseList] = useState<Array<{ id: string; name: string; display_name: string | null; category: string; acronym: string | null }>>([]);
+  // Benchmarks list exercises by code; filters and search use display names (S451)
+  const codeToDisplayName = useMemo(() => buildCodeToDisplayName(exerciseList), [exerciseList]);
   const [acronymMap, setAcronymMap] = useState<AcronymMap>(new Map());
   const [liftExerciseMap, setLiftExerciseMap] = useState<LiftExerciseMap>(new Map());
   const [displayNameToAcronyms, setDisplayNameToAcronyms] = useState<Map<string, string[]>>(new Map());
@@ -420,6 +422,7 @@ export const useCoachData = ({
                     if (acrs) acrs.forEach(a => movements.push(a));
                   }
                   if (benchmark.description) movements.push(benchmark.description);
+                  benchmark.exercises?.forEach(ex => movements.push(codeToDisplayName.get(ex.toLowerCase()) ?? ex));
                 });
 
                 // Extract forge benchmark name + description
@@ -430,6 +433,7 @@ export const useCoachData = ({
                     if (acrs) acrs.forEach(a => movements.push(a));
                   }
                   if (forge.description) movements.push(forge.description);
+                  forge.exercises?.forEach(ex => movements.push(codeToDisplayName.get(ex.toLowerCase()) ?? ex));
                 });
 
                 return movements;
@@ -487,7 +491,7 @@ export const useCoachData = ({
             // Private events are excluded from movement-based discovery — their
             // exercises must not be retrievable via the Movements filter. (S399)
             if (wod.is_private) return false;
-            const wodMovements = extractMovementsFromWod(wod, knownNames, acronymMap, liftExerciseMap);
+            const wodMovements = extractMovementsFromWod(wod, knownNames, acronymMap, liftExerciseMap, undefined, codeToDisplayName);
             return selectedMovements.every(movement =>
               wodMovements.has(movement)
             );
@@ -541,7 +545,7 @@ export const useCoachData = ({
 
         // Build the searchable Movements list from NON-private results only, so a
         // private event's exercises never appear as filter options. (S399)
-        const allMovements = extractMovements(filteredResults.filter(w => !w.is_private), exerciseNames.size > 0 ? exerciseNames : undefined, acronymMap, liftExerciseMap);
+        const allMovements = extractMovements(filteredResults.filter(w => !w.is_private), exerciseNames.size > 0 ? exerciseNames : undefined, acronymMap, liftExerciseMap, codeToDisplayName);
         setMovements(allMovements);
       } catch (error) {
         console.error('Error searching WODs:', error);
@@ -550,7 +554,7 @@ export const useCoachData = ({
 
     const timeoutId = setTimeout(searchWODs, 300);
     return () => clearTimeout(timeoutId);
-  }, [searchQuery, selectedMovements, selectedWorkoutTypes, selectedTracks, selectedSessionTypes, includedSectionTypes, selectedSectionTypeFilter, selectedMembers, notDoneBySelected, privateOnly, exerciseNames, acronymMap, liftExerciseMap, displayNameToAcronyms]);
+  }, [searchQuery, selectedMovements, selectedWorkoutTypes, selectedTracks, selectedSessionTypes, includedSectionTypes, selectedSectionTypeFilter, selectedMembers, notDoneBySelected, privateOnly, exerciseNames, acronymMap, liftExerciseMap, displayNameToAcronyms, codeToDisplayName]);
 
   const fetchExerciseNames = async () => {
     try {

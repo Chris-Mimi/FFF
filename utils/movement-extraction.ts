@@ -456,6 +456,17 @@ const impliedMovements = (names: string[], knownLower?: Set<string>): string[] =
     .map(n => IMPLIES[n])
     .filter((n): n is string => !!n && (!knownLower || knownLower.has(n.toLowerCase())));
 
+/** Exercise code (exercises.name, lowercase) → display name. */
+export type CodeToDisplayName = Map<string, string>;
+
+export const buildCodeToDisplayName = (
+  exercises: { name: string; display_name?: string | null }[]
+): CodeToDisplayName => {
+  const map: CodeToDisplayName = new Map();
+  exercises.forEach(ex => { if (ex.display_name) map.set(ex.name.toLowerCase(), ex.display_name); });
+  return map;
+};
+
 /**
  * Extract movement names from a single WOD's sections
  * Sources: structured data (lifts, benchmarks, forge_benchmarks) + content text parsing
@@ -468,9 +479,14 @@ export const extractMovementsFromWod = (
   liftExerciseMap?: LiftExerciseMap,
   // Optional: first source that credited each movement, e.g.
   // "WOD movements: Work up to … Snatch" or "Strength: Lift Back Squat" (S434).
-  evidence?: Map<string, string>
+  evidence?: Map<string, string>,
+  // Optional: exercise code → display name. Benchmarks list exercises by code
+  // ("db-thruster"); callers that look movements up by display name need this (S451).
+  codeToDisplayName?: CodeToDisplayName
 ): Set<string> => {
   let movements = new Set<string>();
+  const benchmarkExercise = (ex: string) =>
+    normalizeMovement(codeToDisplayName?.get(ex.toLowerCase()) ?? ex);
 
   // Pre-compute lowercase exercise names for matching
   const knownLower = knownExerciseNames && knownExerciseNames.size > 0
@@ -526,7 +542,7 @@ export const extractMovementsFromWod = (
     section.benchmarks?.forEach((benchmark: ConfiguredBenchmark) => note(`${section.type}: ${benchmark.name}`, 2, () => {
       if (benchmark.name) movements.add(normalizeMovement(benchmark.name));
       benchmark.exercises?.forEach((ex: string) => {
-        if (ex) movements.add(normalizeMovement(ex));
+        if (ex) movements.add(benchmarkExercise(ex));
       });
       if (benchmark.description) {
         extractMovementsFromText(benchmark.description, movements, knownLower, knownList);
@@ -537,7 +553,7 @@ export const extractMovementsFromWod = (
     section.forge_benchmarks?.forEach((forge: ConfiguredForgeBenchmark) => note(`${section.type}: ${forge.name}`, 2, () => {
       if (forge.name) movements.add(normalizeMovement(forge.name));
       forge.exercises?.forEach((ex: string) => {
-        if (ex) movements.add(normalizeMovement(ex));
+        if (ex) movements.add(benchmarkExercise(ex));
       });
       if (forge.description) {
         extractMovementsFromText(forge.description, movements, knownLower, knownList);
@@ -561,7 +577,8 @@ export const extractMovements = (
   wods: WODFormData[],
   knownExerciseNames?: Set<string>,
   acronymMap?: AcronymMap,
-  liftExerciseMap?: LiftExerciseMap
+  liftExerciseMap?: LiftExerciseMap,
+  codeToDisplayName?: CodeToDisplayName
 ): Map<string, number> => {
   const movementCounts = new Map<string, number>();
   // Track which movements have been counted for each unique workout (dedup by name + 2-week window)
@@ -583,7 +600,7 @@ export const extractMovements = (
       workoutKey = wod.date;
     }
 
-    const movementsInThisWod = extractMovementsFromWod(wod, knownExerciseNames, acronymMap, liftExerciseMap);
+    const movementsInThisWod = extractMovementsFromWod(wod, knownExerciseNames, acronymMap, liftExerciseMap, undefined, codeToDisplayName);
 
     // Only count each movement once per unique workout
     movementsInThisWod.forEach(movement => {
