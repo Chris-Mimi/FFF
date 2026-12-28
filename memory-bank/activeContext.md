@@ -1,7 +1,7 @@
 # Active Context
 
-**Version:** 316
-**Updated:** 2026-12-26 (Session 450 — Opus 5.6, Mac. **Publish window's Athlete Preview shows benchmark workout text.** Previous: S449 — Exercise descriptions complete, Wellpass 0 differences.)
+**Version:** 317
+**Updated:** 2026-12-28 (Session 451 — Opus 5.6, Mac. **Benchmark exercises show in Movement Info and count in Workouts; Xmas benchmarks cleaned up.** Previous: S450 — Publish window's Athlete Preview shows benchmark workout text.)
 
 ---
 
@@ -42,7 +42,12 @@ Synology Drive syncs files in the background and is **not git-aware**. When Chri
 
 _Updated at every session close. The "first 5 minutes of tomorrow" — read this immediately after the regular activeContext + latest project-history file._
 
-**S450 (2026-12-26, Mac) — Benchmark text in the publish preview (`8b413d2`, build clean, no SQL, confirmed by Chris).** First action: `git pull` + branch housekeeping, then ask Chris what's next — no carry-over task. Weekly Wellpass Excel sync due Sunday 27.12 → offer `scripts/compare-wellpass-excel.ts` afterwards. Offered at S450 start, not answered (don't re-ask every session): Foundations check (Magdalena / Bianca / tick-boxes), Planner Benchmarks numbers, paper 10-cards, password-reset test. **Rule for any screen showing a benchmark:** description first, `exercises[]` only when there is no description — keep PublishModal, CalendarGrid, WODSectionComponent and AthletePageWorkoutsTab the same.
+**S451 (2026-12-28, Mac) — Benchmark exercises in Movement Info + Workouts (`923380b`, `e68da9e`, `bd6de01`, build clean, no SQL).** First action: `git pull` + branch housekeeping, then **the benchmark check Chris said yes to:** read-only, all `benchmark_workouts` + `forge_benchmarks`, compare the ticked `exercises[]` with the text → (a) ticked but not in the text, (b) in the text but not ticked. Numbered list, change nothing until he OKs. **Scaling options that are ticked are fine — don't list them.** Double DB Hang Snatch in Xmas #3 is ticked on purpose. After an OK, change the benchmark AND its copy inside `wods.sections` (each workout holds its own copy).
+- **Landmine:** `benchmark.exercises[]` holds codes (`exercises.name`, "db-thruster"), Workouts matches display names → pass `buildCodeToDisplayName()` to `extractMovementsFromWod` / `extractMovements` in any new caller that looks up by display name. Planner matches both, needs nothing.
+- **Movement Info is the exception to the S450 rule below:** exercise list first, text only when there is no list (the text "DB Hang Clean to Overhead" brought up the barbell Hang Clean).
+- **Ask once:** Workouts grid shows Single Leg Squat (Pistol) last programmed 26 Dec? (tested by script, not seen on screen.) Wellpass Excel synced for 27.12? → `scripts/compare-wellpass-excel.ts`.
+
+**S450 (2026-12-26, Mac) — Benchmark text in the publish preview (`8b413d2`, build clean, no SQL, confirmed by Chris).** Offered at S450 start, not answered (don't re-ask every session): Foundations check (Magdalena / Bianca / tick-boxes), Planner Benchmarks numbers, paper 10-cards, password-reset test. **Rule for any screen showing a benchmark:** description first, `exercises[]` only when there is no description — keep PublishModal, CalendarGrid, WODSectionComponent and AthletePageWorkoutsTab the same.
 
 **S449 (2026-12-22, Mac) — Exercise descriptions DONE + review file; Wellpass check clean.** First action: `git pull` + branch housekeeping, then ask Chris what's next — no carry-over task. Whiteboard boards when he uploads. **Review file** `Chris Notes/Forge app documentation/Exercise descriptions review.md` is a snapshot → "refresh the review file" = re-run `npx tsx scripts/export-exercise-descriptions-review.ts`. `remaining` shows only Catalyst warm-up + Team: Zipline (both on purpose). **Anna Krautwald's app profile is "Anna Kr"** — search by "Anna Kr", not the full name. Torben's shared-card booking: closed (Chris OK).
 
@@ -212,6 +217,12 @@ Athlete Tools
 
 ## 📍 Current Status (Last 5 Sessions)
 
+**Session 451 (2026-12-28 — Opus 5.6, Mac) — BENCHMARK EXERCISES IN MOVEMENT INFO + WORKOUTS (pushed, build clean)**
+- Movement Info ignored attached benchmarks → now reads their exercise list; repeats no longer bring up shorter names ("Snatch" from "Hang Power Snatch").
+- Workouts (tracked grid, Movements filter, search) missed benchmark exercises stored as codes → fixed; 16 movements gained, 0 lost over 739 published workouts.
+- Library: DB Deadlift + DB Deficit Push-up added, both in their Planner patterns, descriptions OK'd by Chris.
+- Xmas #1/#2/#3 benchmarks: leftover ticks removed, 3 text lines in #3 reworded to library names; 26.12 and 28.12 10:00 workouts updated to match.
+
 **Session 450 (2026-12-26 — Opus 5.6, Mac) — BENCHMARK TEXT IN PUBLISH PREVIEW (pushed, build clean)**
 - Athlete Preview listed only a benchmark's exercises, never its workout text (since `e42d807`, Dec 2025) → now the text, exercise list as fallback (`8b413d2`). Preview only; published data was always right.
 
@@ -229,11 +240,7 @@ Athlete Tools
 - Contract types editable in Admin → Memberships, "6 months (paid upfront)" added (`56c2aa8`, SQL `gym_contract_types` run).
 - Ferdi Karaaslan: leftover link to Anna's Wellpass removed (own pass auto-linked by the 17.12 sync).
 
-**Session 446 (2026-12-18 — Opus 5.5, Mac) — EXERCISE DESCRIPTIONS: RECOVERY, CARDIO, STRENGTH (DB + docs only)**
-- 147 descriptions saved, 8 exercises left without one on purpose, 4 deleted on Chris's request (+2 by Chris).
-- One saved text was overwritten with the old one after an in-app edit → re-saved, no other case found.
-
-**Older sessions (57-445):** See `project-history/` folder (S445 has no file: commits `f0570a7`, `4c7b576`).
+**Older sessions (57-446):** See `project-history/` folder (S445 has no file: commits `f0570a7`, `4c7b576`).
 
 ---
 
@@ -241,6 +248,7 @@ Athlete Tools
 
 - **"Dead tabs" root cause found S419 (12.10) — NOT a login problem; the "stale-login" label below was wrong.** With the Workouts → Athletes filter **muted**, [app/coach/page.tsx](app/coach/page.tsx) passed a fresh `[]` to `useCoachData` every render → its search effect re-fired every render and set new empty state → endless re-render with no network traffic → `router.push` (a low-priority transition) never committed, so every header tab was dead while Workouts (plain state) worked. `coach_selected_athletes_muted` lives in localStorage, hence: survives hard refresh, cured by clearing site data, fine in Incognito. Introduced by the S397 mute feature (`8dce682`, 14.07); first freeze S398 (18.07). Evidence from Chris's broken tab: typed `/coach/members` loads fine (server accepts login), the tab click's request returns normally (304 + page script), console clean. Fix: shared `NO_MEMBERS` constant + the empty-filter branch keeps the same state object. **✅ Confirmed by Chris 12.10: filter was muted; clicking unmute instantly completed a queued tab click (landed on Schedule); after deploy (`108ae5f`) muting no longer kills the tabs.** Surfshark VPN was on throughout and played no part. The S398 "corrupted cookie" diagnosis and the S400 middleware self-heal were aimed at the wrong cause (self-heal is harmless, leave it).
 
+- **Movement Info can miss a movement in brackets at the end of a line (S451, minor)** — "Handstand Hold (Sc: Wall Walk)" shows only Handstand Hold (2 workouts). Left alone: the obvious fix could bring wrong names back. Planner not affected.
 - **Partial `track` columns silently demote athletes (S411)** — `leaderboard-utils.ts:380-382` compares track *before* scaling and treats a missing track as `4`. If a session has tracks on some athletes and not others, the unmarked ones rank below everyone marked. Convention: unmarked on a board that marks any `Trk2` = Track 1, so **fill the blanks**. Not a code bug — a data-entry hazard.
 - **Cancelling a pre-booked session after a renewal can show `-1/10` (S416)** — when the old card was filled by future bookings, the new card's offset is negative; an in-time cancel of one of those makes Sessions Used −1. Numbers are right (11 available), display odd. Offered to tidy, not asked for.
 - **`ten_card_purchase_date` missing on 19 of 75 card holders (S411, recount S416)** — any logic gated on "is this session inside the card's window" silently excludes a third of them. The 10-card chip now falls back to "today onwards", but new code touching card windows must handle the null. Root cause is the parked paper-card backlog (Next Steps 0e).
@@ -264,6 +272,7 @@ Athlete Tools
 
 ## 📋 Next Immediate Steps
 
+0000000. **Benchmark check (S451, Chris: yes) — do first:** ticked exercises vs text, all Benchmarks + Forge Benchmarks, numbered list only. Details in the S451 kickoff above.
 000000. **Exercise descriptions — ✅ COMPLETE (S445–S449).** Review file on request: `npx tsx scripts/export-exercise-descriptions-review.ts`. Detail: `memory-bank/exercise-descriptions-todo.md`.
 00000. **Split Times (S440):** Chris asks → I import (script above). Optional: MetCon erg start order per athlete if Chris provides it.
 000. **Historical benchmark scores (S437):** Chris dictates → `scripts/insert-benchmark-results.ts`. Cindy so far (28 rows). S436 log back-fill offered, optional.
