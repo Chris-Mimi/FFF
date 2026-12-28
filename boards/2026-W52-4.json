@@ -1,0 +1,403 @@
+{
+ "note": "2026 Week 52.4 (right half of the photo) = 27.12 09:00 Jingle Bells & Kettlebells. KB = Load 1 on every section ('Rx' = 16/24 W/M); scaling tier from load (Rx 16/24, Sc1 12/20, Sc2 8/16, below = Sc3) on Section 1 + Overall. AKBS / F8 B2F / Snatch / Goblet Squat reps -> Sections 1-4. Lunges = one total metres per athlete -> Overall only; its Rx/sc mark = Track (Rx = Trk1, sc = Trk2), set on every section so tracks stay consistent. Overall reps = sum of the 4 sections. All 11 booked athletes on board.",
+ "sessions": [
+  {
+   "date": "2026-12-27",
+   "time": "09:00",
+   "sectionId": "section-1766882447742",
+   "rows": [
+    {
+     "member": "Michael Städele",
+     "weight_result": 24,
+     "reps_result": 43,
+     "track": 1,
+     "scaling_level": "Rx"
+    },
+    {
+     "member": "Daniel Braatz",
+     "weight_result": 16,
+     "reps_result": 75,
+     "track": 1,
+     "scaling_level": "Sc2"
+    },
+    {
+     "member": "Lukas Simnacher",
+     "weight_result": 20,
+     "reps_result": 68,
+     "track": 1,
+     "scaling_level": "Sc1"
+    },
+    {
+     "member": "Sven Hujo",
+     "weight_result": 12,
+     "reps_result": 72,
+     "track": 1,
+     "scaling_level": "Sc3"
+    },
+    {
+     "member": "Torben Stoffer",
+     "weight_result": 8,
+     "reps_result": 66,
+     "track": 2,
+     "scaling_level": "Sc3"
+    },
+    {
+     "member": "Gloria Stoffer",
+     "weight_result": 6,
+     "reps_result": 55,
+     "track": 1,
+     "scaling_level": "Sc3"
+    },
+    {
+     "member": "Martina Fenster",
+     "weight_result": 8,
+     "reps_result": 68,
+     "track": 2,
+     "scaling_level": "Sc2"
+    },
+    {
+     "member": "Nikolina Vlasalija",
+     "weight_result": 12,
+     "reps_result": 53,
+     "track": 1,
+     "scaling_level": "Sc1"
+    },
+    {
+     "member": "Sonja Hujo",
+     "weight_result": 8,
+     "reps_result": 68,
+     "track": 1,
+     "scaling_level": "Sc2"
+    },
+    {
+     "member": "Kathrin Mühlen",
+     "weight_result": 16,
+     "reps_result": 68,
+     "track": 1,
+     "scaling_level": "Rx"
+    },
+    {
+     "member": "Mimi Hiles",
+     "weight_result": 16,
+     "reps_result": 77,
+     "track": 1,
+     "scaling_level": "Rx"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "09:00",
+   "sectionId": "section-1766882576756",
+   "rows": [
+    {
+     "member": "Michael Städele",
+     "weight_result": 24,
+     "reps_result": 45,
+     "track": 1
+    },
+    {
+     "member": "Daniel Braatz",
+     "weight_result": 16,
+     "reps_result": 45,
+     "track": 1
+    },
+    {
+     "member": "Lukas Simnacher",
+     "weight_result": 20,
+     "reps_result": 52,
+     "track": 1
+    },
+    {
+     "member": "Sven Hujo",
+     "weight_result": 12,
+     "reps_result": 50,
+     "track": 1
+    },
+    {
+     "member": "Torben Stoffer",
+     "weight_result": 8,
+     "reps_result": 52,
+     "track": 2
+    },
+    {
+     "member": "Gloria Stoffer",
+     "weight_result": 6,
+     "reps_result": 48,
+     "track": 1
+    },
+    {
+     "member": "Martina Fenster",
+     "weight_result": 8,
+     "reps_result": 52,
+     "track": 2
+    },
+    {
+     "member": "Nikolina Vlasalija",
+     "weight_result": 12,
+     "reps_result": 45,
+     "track": 1
+    },
+    {
+     "member": "Sonja Hujo",
+     "weight_result": 8,
+     "reps_result": 47,
+     "track": 1
+    },
+    {
+     "member": "Kathrin Mühlen",
+     "weight_result": 16,
+     "reps_result": 58,
+     "track": 1
+    },
+    {
+     "member": "Mimi Hiles",
+     "weight_result": 16,
+     "reps_result": 61,
+     "track": 1
+    }
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "09:00",
+   "sectionId": "section-1766882688695",
+   "rows": [
+    {
+     "member": "Michael Städele",
+     "weight_result": 24,
+     "reps_result": 28,
+     "track": 1
+    },
+    {
+     "member": "Daniel Braatz",
+     "weight_result": 16,
+     "reps_result": 36,
+     "track": 1
+    },
+    {
+     "member": "Lukas Simnacher",
+     "weight_result": 20,
+     "reps_result": 32,
+     "track": 1
+    },
+    {
+     "member": "Sven Hujo",
+     "weight_result": 12,
+     "reps_result": 38,
+     "track": 1
+    },
+    {
+     "member": "Torben Stoffer",
+     "weight_result": 8,
+     "reps_result": 28,
+     "track": 2
+    },
+    {
+     "member": "Gloria Stoffer",
+     "weight_result": 6,
+     "reps_result": 22,
+     "track": 1
+    },
+    {
+     "member": "Martina Fenster",
+     "weight_result": 8,
+     "reps_result": 38,
+     "track": 2
+    },
+    {
+     "member": "Nikolina Vlasalija",
+     "weight_result": 12,
+     "reps_result": 26,
+     "track": 1
+    },
+    {
+     "member": "Sonja Hujo",
+     "weight_result": 8,
+     "reps_result": 46,
+     "track": 1
+    },
+    {
+     "member": "Kathrin Mühlen",
+     "weight_result": 16,
+     "reps_result": 34,
+     "track": 1
+    },
+    {
+     "member": "Mimi Hiles",
+     "weight_result": 16,
+     "reps_result": 38,
+     "track": 1
+    }
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "09:00",
+   "sectionId": "section-1766882757137",
+   "rows": [
+    {
+     "member": "Michael Städele",
+     "weight_result": 24,
+     "reps_result": 45,
+     "track": 1
+    },
+    {
+     "member": "Daniel Braatz",
+     "weight_result": 16,
+     "reps_result": 60,
+     "track": 1
+    },
+    {
+     "member": "Lukas Simnacher",
+     "weight_result": 20,
+     "reps_result": 41,
+     "track": 1
+    },
+    {
+     "member": "Sven Hujo",
+     "weight_result": 12,
+     "reps_result": 64,
+     "track": 1
+    },
+    {
+     "member": "Torben Stoffer",
+     "weight_result": 8,
+     "reps_result": 55,
+     "track": 2
+    },
+    {
+     "member": "Gloria Stoffer",
+     "weight_result": 6,
+     "reps_result": 22,
+     "track": 1
+    },
+    {
+     "member": "Martina Fenster",
+     "weight_result": 8,
+     "reps_result": 45,
+     "track": 2
+    },
+    {
+     "member": "Nikolina Vlasalija",
+     "weight_result": 12,
+     "reps_result": 35,
+     "track": 1
+    },
+    {
+     "member": "Sonja Hujo",
+     "weight_result": 8,
+     "reps_result": 58,
+     "track": 1
+    },
+    {
+     "member": "Kathrin Mühlen",
+     "weight_result": 16,
+     "reps_result": 60,
+     "track": 1
+    },
+    {
+     "member": "Mimi Hiles",
+     "weight_result": 16,
+     "reps_result": 61,
+     "track": 1
+    }
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "time": "09:00",
+   "sectionId": "section-1798287226488",
+   "rows": [
+    {
+     "member": "Michael Städele",
+     "weight_result": 24,
+     "reps_result": 161,
+     "metres_result": 120,
+     "track": 1,
+     "scaling_level": "Rx"
+    },
+    {
+     "member": "Daniel Braatz",
+     "weight_result": 16,
+     "reps_result": 216,
+     "metres_result": 120,
+     "track": 1,
+     "scaling_level": "Sc2"
+    },
+    {
+     "member": "Lukas Simnacher",
+     "weight_result": 20,
+     "reps_result": 193,
+     "metres_result": 130,
+     "track": 1,
+     "scaling_level": "Sc1"
+    },
+    {
+     "member": "Sven Hujo",
+     "weight_result": 12,
+     "reps_result": 224,
+     "metres_result": 165,
+     "track": 1,
+     "scaling_level": "Sc3"
+    },
+    {
+     "member": "Torben Stoffer",
+     "weight_result": 8,
+     "reps_result": 201,
+     "metres_result": 208,
+     "track": 2,
+     "scaling_level": "Sc3"
+    },
+    {
+     "member": "Gloria Stoffer",
+     "weight_result": 6,
+     "reps_result": 147,
+     "metres_result": 75,
+     "track": 1,
+     "scaling_level": "Sc3"
+    },
+    {
+     "member": "Martina Fenster",
+     "weight_result": 8,
+     "reps_result": 203,
+     "metres_result": 150,
+     "track": 2,
+     "scaling_level": "Sc2"
+    },
+    {
+     "member": "Nikolina Vlasalija",
+     "weight_result": 12,
+     "reps_result": 159,
+     "metres_result": 120,
+     "track": 1,
+     "scaling_level": "Sc1"
+    },
+    {
+     "member": "Sonja Hujo",
+     "weight_result": 8,
+     "reps_result": 219,
+     "metres_result": 160,
+     "track": 1,
+     "scaling_level": "Sc2"
+    },
+    {
+     "member": "Kathrin Mühlen",
+     "weight_result": 16,
+     "reps_result": 220,
+     "metres_result": 120,
+     "track": 1,
+     "scaling_level": "Rx"
+    },
+    {
+     "member": "Mimi Hiles",
+     "weight_result": 16,
+     "reps_result": 237,
+     "metres_result": 180,
+     "track": 1,
+     "scaling_level": "Rx"
+    }
+   ]
+  }
+ ]
+}
