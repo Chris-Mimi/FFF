@@ -1,0 +1,9 @@
+{
+ "note": "2026 Week 53.1 addition (Chris): Cody did a 5km SkiErg instead of the WOD -> 28.12 18:00 row with time 61:08 + 355 cals, modified. Booked per board. His auto-written benchmark_results row removed afterwards (not the benchmark). Senol (booked) didn't do the WOD -> no row.",
+ "sessions": [
+  { "date": "2026-12-28", "time": "18:00", "sectionId": "section-1797777753411-6",
+   "rows": [
+    { "member": "Cody Sky Hiles", "time_result": "61:08", "calories_result": 355, "modified": true, "modified_note": "5km SkiErg instead of WOD (355 cals)", "book": true }
+   ]}
+ ]
+}

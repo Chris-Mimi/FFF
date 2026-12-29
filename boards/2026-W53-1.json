@@ -1,0 +1,136 @@
+{
+ "note": "2026 Week 53.1 (left half of the 52.4 photo) = 28.12 12 Days of Xmas #2 (compound DB). DB = Load 1; Pull-up band -> Scaling 1 (Purple/Black = Sc1, Green = Sc2, Blue (+Green/+Purple) = Sc3, 'Sc P+Bk' two Sc1 bands -> Sc2 flagged); Jumps -> Scaling 2 ('sc' = Sc1); Push-up -> Scaling 3 ('Sc' = Sc1). '10R' (Thomas G, Justine) = capped at round 10 -> no time + modified. Thomas G push-up dashed. No track marks -> track empty. Board split: Michi S..Mimi = 10:00, Kathrin..Neo = 18:00. Chris + Neo not booked -> booked 18:00. Cody (5km SkiErg 61:08, 355 cals) did a different workout -> no row. Senol booked 18:00, not on board.",
+ "sessions": [
+  {
+   "date": "2026-12-28",
+   "time": "10:00",
+   "sectionId": "section-1797777753411-6",
+   "rows": [
+    {
+     "member": "Michael Städele",
+     "weight_result": 17.5,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Rx",
+     "scaling_level_3": "Rx",
+     "time_result": "35:22"
+    },
+    {
+     "member": "Wayne",
+     "weight_result": 17.5,
+     "scaling_level": "Sc1",
+     "scaling_level_2": "Rx",
+     "scaling_level_3": "Rx",
+     "time_result": "32:55"
+    },
+    {
+     "member": "Thomas Graf",
+     "weight_result": 15,
+     "scaling_level": "Sc2",
+     "scaling_level_2": "Rx",
+     "modified": true,
+     "modified_note": "Time cap: 10 rounds (10R); push-up did not score"
+    },
+    {
+     "member": "Anna Kr",
+     "weight_result": 5,
+     "scaling_level": "Sc3",
+     "scaling_level_2": "Rx",
+     "scaling_level_3": "Sc2",
+     "time_result": "31:30"
+    },
+    {
+     "member": "Justine",
+     "weight_result": 5,
+     "scaling_level": "Sc3",
+     "scaling_level_2": "Sc1",
+     "scaling_level_3": "Sc2",
+     "modified": true,
+     "modified_note": "Time cap: 10 rounds (10R)"
+    },
+    {
+     "member": "Mimi Hiles",
+     "weight_result": 10,
+     "scaling_level": "Sc1",
+     "scaling_level_2": "Rx",
+     "scaling_level_3": "Rx",
+     "time_result": "27:27"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "time": "18:00",
+   "sectionId": "section-1797777753411-6",
+   "rows": [
+    {
+     "member": "Kathrin",
+     "weight_result": 10,
+     "scaling_level": "Sc1",
+     "scaling_level_2": "Rx",
+     "scaling_level_3": "Rx",
+     "time_result": "26:49"
+    },
+    {
+     "member": "Lena",
+     "weight_result": 10,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Rx",
+     "scaling_level_3": "Sc2",
+     "time_result": "25:05"
+    },
+    {
+     "member": "Valerie",
+     "weight_result": 10,
+     "scaling_level": "Sc2",
+     "scaling_level_2": "Rx",
+     "scaling_level_3": "Sc2",
+     "time_result": "30:25",
+     "modified": true,
+     "modified_note": "Pull-up: Purple + Black bands"
+    },
+    {
+     "member": "Christian Tanner",
+     "weight_result": 12.5,
+     "scaling_level": "Sc2",
+     "scaling_level_2": "Rx",
+     "scaling_level_3": "Sc1",
+     "time_result": "40:13"
+    },
+    {
+     "member": "Lukas",
+     "weight_result": 17.5,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Rx",
+     "scaling_level_3": "Rx",
+     "time_result": "30:45"
+    },
+    {
+     "member": "Michael Weber",
+     "weight_result": 15,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Rx",
+     "scaling_level_3": "Rx",
+     "time_result": "35:01"
+    },
+    {
+     "member": "Chris Hiles",
+     "weight_result": 17.5,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Rx",
+     "scaling_level_3": "Rx",
+     "time_result": "45:19",
+     "book": true
+    },
+    {
+     "member": "Neo Blue Hiles",
+     "weight_result": 7.5,
+     "scaling_level": "Sc1",
+     "scaling_level_2": "Sc1",
+     "scaling_level_3": "Sc1",
+     "time_result": "40:00",
+     "book": true
+    }
+   ]
+  }
+ ]
+}
