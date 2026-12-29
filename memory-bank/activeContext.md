@@ -1,7 +1,7 @@
 # Active Context
 
-**Version:** 317
-**Updated:** 2026-12-28 (Session 451 — Opus 5.6, Mac. **Benchmark exercises show in Movement Info and count in Workouts; Xmas benchmarks cleaned up.** Previous: S450 — Publish window's Athlete Preview shows benchmark workout text.)
+**Version:** 318
+**Updated:** 2026-12-29 (Session 452 — Opus 5.6, Mac. **Workouts → Custom Movements groups now mirror the Planner; benchmark check done.** Previous: S451 — Benchmark exercises show in Movement Info and count in Workouts.)
 
 ---
 
@@ -42,10 +42,15 @@ Synology Drive syncs files in the background and is **not git-aware**. When Chri
 
 _Updated at every session close. The "first 5 minutes of tomorrow" — read this immediately after the regular activeContext + latest project-history file._
 
-**S451 (2026-12-28, Mac) — Benchmark exercises in Movement Info + Workouts (`923380b`, `e68da9e`, `bd6de01`, build clean, no SQL).** First action: `git pull` + branch housekeeping, then **the benchmark check Chris said yes to:** read-only, all `benchmark_workouts` + `forge_benchmarks`, compare the ticked `exercises[]` with the text → (a) ticked but not in the text, (b) in the text but not ticked. Numbered list, change nothing until he OKs. **Scaling options that are ticked are fine — don't list them.** Double DB Hang Snatch in Xmas #3 is ticked on purpose. After an OK, change the benchmark AND its copy inside `wods.sections` (each workout holds its own copy).
+**S452 (2026-12-29, Mac) — Custom Movements mirror the Planner (`e134968`, build clean, no SQL).** First action: `git pull` + branch housekeeping (merged `ccr-f32f7783-ra6i81` is waiting to be deleted), then ask Chris what's next — no carry-over task. **Ask once:** do the groups in Workouts → Custom Movements switch on/off properly, and do the Planner groups look the same as before? (Checked by script, not on screen.)
+- **Groups are edited ONLY in the Planner** (`movement_patterns` + `movement_pattern_exercises`); `usePlannerGroups` in `lib/exercise-storage.ts` reads them. On/off is per browser (localStorage `coach_active_planner_groups`). Pre-Workout + Games & Team Challenges are hidden **by name** (`HIDDEN_PLANNER_GROUPS`) → renaming one in the Planner makes it appear.
+- **`exercise_groups` table is unused but kept** (the 12 old groups, for going back). Don't delete without asking.
+- **New library exercise → also put it in a Planner group**, otherwise it is missing from both the Planner and Workouts.
+
+**S451 (2026-12-28, Mac) — Benchmark exercises in Movement Info + Workouts (`923380b`, `e68da9e`, `bd6de01`, build clean, no SQL).** Each workout holds its own copy of a benchmark in `wods.sections` → changing a benchmark means changing its copies too. Ticked scaling options are fine; Double DB Hang Snatch in Xmas #3 is ticked on purpose.
 - **Landmine:** `benchmark.exercises[]` holds codes (`exercises.name`, "db-thruster"), Workouts matches display names → pass `buildCodeToDisplayName()` to `extractMovementsFromWod` / `extractMovements` in any new caller that looks up by display name. Planner matches both, needs nothing.
 - **Movement Info is the exception to the S450 rule below:** exercise list first, text only when there is no list (the text "DB Hang Clean to Overhead" brought up the barbell Hang Clean).
-- **Ask once:** Workouts grid shows Single Leg Squat (Pistol) last programmed 26 Dec? (tested by script, not seen on screen.) Wellpass Excel synced for 27.12? → `scripts/compare-wellpass-excel.ts`.
+- **✅ All closed S452 (28.12):** benchmark check done, 4 benchmarks' ticks fixed (see Next Steps); Pistol 26 Dec confirmed by Chris; Wellpass W1–W52 = 0 differences.
 
 **S450 (2026-12-26, Mac) — Benchmark text in the publish preview (`8b413d2`, build clean, no SQL, confirmed by Chris).** Offered at S450 start, not answered (don't re-ask every session): Foundations check (Magdalena / Bianca / tick-boxes), Planner Benchmarks numbers, paper 10-cards, password-reset test. **Rule for any screen showing a benchmark:** description first, `exercises[]` only when there is no description — keep PublishModal, CalendarGrid, WODSectionComponent and AthletePageWorkoutsTab the same.
 
@@ -129,7 +134,7 @@ _Updated at every session close. The "first 5 minutes of tomorrow" — read this
 - **Don't widen a guard rail nobody asked about** — ship the ask.
 - **Exercise rename:** `scripts/rename-exercise.ts "<old>" "<new>" [--also "<alias>"] [--commit]` (refuses unless the Planner diff is exactly the swap).
 - **Booking rules per-day maps:** `morning_lock_time_by_day` (key = getDay of the LOCK EVENING), `workout_reveal_minutes_by_day` (key = getDay of the CLASS day). **New `booking_rules` columns: SQL first, then push** — a missing column silently falls back to defaults (morning lock OFF).
-- **Custom Movements gotcha:** `exercise_groups.exercise_ids` only render if each id is also in `coach_tracked_exercises` (add with `active:false`).
+- **Custom Movements (S452):** groups come from the Planner and need no `coach_tracked_exercises` rows; that table now only holds singly tracked movements.
 - **Split Times:** stats + time cap from Rx only, cap built on the fastest, members only (5 "(ex)" legacy rows until Chris deletes them).
 
 **S432 — Reject deletes history:** Chris Unapproved then Rejected Lena Rothe (12.11) → Reject hard-deletes member + login + bookings + scores (cascade), no history check. Restored from the 3.11 backup as **blocked**, no login (3 bookings 3.5/27.9/1.11 + 1.11 score) via `scripts/restore-rejected-member-history.ts`; `scripts/probe-backup-member.ts` finds a member's rows in a backup vs live. **Fixed:** Reject now refuses any member with bookings (any status) or scores → "Use Block instead" (Chris OK'd).
@@ -217,6 +222,13 @@ Athlete Tools
 
 ## 📍 Current Status (Last 5 Sessions)
 
+**Session 452 (2026-12-28/29 — Opus 5.6, Mac) — CUSTOM MOVEMENTS MIRROR THE PLANNER + BENCHMARK CHECK (pushed, build clean)**
+- Custom Movements shows 28 of the 30 Planner groups (same names, order, exercises); group editing removed from Workouts (`e134968`).
+- Planner group list now loads in pages (727 rows, silent limit 1,000).
+- Planner: DB Double Hang Clean to Overhead → DB Compound, SOTS Press → Olympic Lift Drills.
+- Benchmark check, 32 + 17: ticks changed on 4 benchmarks, no workout copies affected.
+- Wellpass W1–W52: 0 differences. Phone whiteboard 52.4 + 53.1 merged in.
+
 **Session 451 (2026-12-28 — Opus 5.6, Mac) — BENCHMARK EXERCISES IN MOVEMENT INFO + WORKOUTS (pushed, build clean)**
 - Movement Info ignored attached benchmarks → now reads their exercise list; repeats no longer bring up shorter names ("Snatch" from "Hang Power Snatch").
 - Workouts (tracked grid, Movements filter, search) missed benchmark exercises stored as codes → fixed; 16 movements gained, 0 lost over 739 published workouts.
@@ -235,12 +247,7 @@ Athlete Tools
 - Core 88 saved (Chris wrote 4, deleted 3); Gymnastics 110 saved. Only Pre-Workout (128) left.
 - Chris asked for a single review file of all descriptions → after Pre-Workout.
 
-**Session 447 (2026-12-21 — Opus 5.5, Mac) — SHARED CARD BOOKING + CONTRACT TYPES + FERDI (all pushed, build clean)**
-- Torben (shares Gloria's card via Share a card) got "10-card holder not found" → holder now read with the service role, before and after booking (`2c0272f`). Only 1 of 40 sharers was affected.
-- Contract types editable in Admin → Memberships, "6 months (paid upfront)" added (`56c2aa8`, SQL `gym_contract_types` run).
-- Ferdi Karaaslan: leftover link to Anna's Wellpass removed (own pass auto-linked by the 17.12 sync).
-
-**Older sessions (57-446):** See `project-history/` folder (S445 has no file: commits `f0570a7`, `4c7b576`).
+**Older sessions (57-447):** See `project-history/` folder (S445 has no file: commits `f0570a7`, `4c7b576`).
 
 ---
 
@@ -272,12 +279,12 @@ Athlete Tools
 
 ## 📋 Next Immediate Steps
 
-0000000. **Benchmark check (S451, Chris: yes) — do first:** ticked exercises vs text, all Benchmarks + Forge Benchmarks, numbered list only. Details in the S451 kickoff above.
+0000000. **Benchmark check — ✅ DONE (S452):** all 32 Benchmarks + 17 Forge Benchmarks. Ticks changed (no workout holds a copy): Xmas #2 barbell + Bar Hanging Knees to Elbows + Bar Hanging Knee Raise with Kip (BMU Drill kept, Chris: "just add"); Forge Fight Gone Bad GHD Hip Extension → GHD Hip Extension DB Row; Parallettes L-Sit Hold + Parallettes Tuck Hold; Max Freestanding Handstand Hold + Freestanding Handstand.
 000000. **Exercise descriptions — ✅ COMPLETE (S445–S449).** Review file on request: `npx tsx scripts/export-exercise-descriptions-review.ts`. Detail: `memory-bank/exercise-descriptions-todo.md`.
 00000. **Split Times (S440):** Chris asks → I import (script above). Optional: MetCon erg start order per athlete if Chris provides it.
 000. **Historical benchmark scores (S437):** Chris dictates → `scripts/insert-benchmark-results.ts`. Cindy so far (28 rows). S436 log back-fill offered, optional.
-00. **Wellpass re-sync — ✅ checked S449:** `scripts/compare-wellpass-excel.ts` = 0 differences, W1–W51. Anna Mavrommatis-Karaaslan not blocked; Anna Krautwald = member **"Anna Kr"** in the app (Chris) — linked to her Wellpass, not blocked, W51 = 3. **Torben's self-booking on Gloria's card: Chris says OK (S449)** — closed.
-1. **Whiteboard — entered from the phone through 26.12 (52.3).** Next boards when Chris uploads. At Mac session start: `git pull` + branch housekeeping (claude-rules).
+00. **Wellpass re-sync — ✅ checked S452:** `scripts/compare-wellpass-excel.ts` = 0 differences, W1–W52. Anna Mavrommatis-Karaaslan not blocked; Anna Krautwald = member **"Anna Kr"** in the app (Chris) — linked to her Wellpass, not blocked, W51 = 3. **Torben's self-booking on Gloria's card: Chris says OK (S449)** — closed.
+1. **Whiteboard — entered from the phone through 28.12 (53.1).** Next boards when Chris uploads. At Mac session start: `git pull` + branch housekeeping (claude-rules).
 1a. **Foundations clearance — live (S430), kids <16 exempt + kids-only booking (S431).** Check with Chris: works for Magdalena? Bianca to unclear? Booking Rules tick-boxes right? (Lena Rothe left the gym — restored as blocked, S432.)
 1b. **Release-window 10-card block (S431)** — first live run Sunday 8.11 15:00; ask Chris if anyone hit it. Optional: align the two older refused messages ("schreib uns") to "sprich mit Chris oder Mimi".
 2. **S425 checks still open (Chris):** pages faster after fra1? (not sure yet) · Planner Benchmarks panel numbers (he'll check). Everything else from S424/S425 confirmed (S426).

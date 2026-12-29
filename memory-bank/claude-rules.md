@@ -64,7 +64,7 @@ Counted every public table, then hand-checked every read of the 10 largest.
 | `lift_records` | 2,346 | Safe — all reads `.eq('user_id')`. |
 | `wellpass_weekly_checkins` | 1,579 | Safe — `.in()` + `.range()` loops already in place. |
 | `exercises` | 716 | **Fixed S409** — all 11 reads now via `fetchAllExercises()`. |
-| `movement_pattern_exercises` | 687 | Safe — `.in('pattern_id')`. |
+| `movement_pattern_exercises` | 687 | ~~Safe~~ **Wrong, fixed S452** (727 rows): `.in('pattern_id', <all patterns>)` is the whole table, not a slice. Planner + Workouts now paginate. An `.in()` only counts as a filter if its list is a real subset. |
 | `weekly_sessions` | 531 | Safe — date-sliced or `.range()` paginated. |
 | `wods` | 529 | Safe — date-sliced; `searchWODs` has a deliberate 2000 cap + `[search-limit-tripwire]` warn at 90%. |
 | `benchmark_results` | 362 | Safe. |
