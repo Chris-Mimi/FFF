@@ -1,0 +1,68 @@
+{
+ "note": "2026 Week 53.1 update: 29.12 18:00 15 min AMRAP (DB Devil's Press etc.). DBs = Load 1, R+R = rounds+reps, Pull-up band -> Scaling 1: P = Sc1, G = Sc2, B or two bands (G+P, G+B) = Sc3 (flagged). Natalia = listed trial. Neo + Cody not booked -> booked. Cody did a 2km Row (27:00) instead -> modified row only + Forge Benchmark 'Concept 2 Rower: 2km' 27:00.",
+ "sessions": [
+  {
+   "date": "2026-12-29",
+   "time": "18:00",
+   "sectionId": "section-1797777753411-6",
+   "rows": [
+    {
+     "member": "Marion",
+     "weight_result": 7.5,
+     "scaling_level": "Sc3",
+     "rounds_result": 7,
+     "reps_result": 0
+    },
+    {
+     "member": "Martina",
+     "weight_result": 10,
+     "scaling_level": "Sc3",
+     "rounds_result": 6,
+     "reps_result": 3
+    },
+    {
+     "whiteboard": "Natalia",
+     "weight_result": 7.5,
+     "scaling_level": "Sc3",
+     "rounds_result": 6,
+     "reps_result": 0
+    },
+    {
+     "member": "Nikolina",
+     "weight_result": 10,
+     "scaling_level": "Sc3",
+     "rounds_result": 5,
+     "reps_result": 15
+    },
+    {
+     "member": "Bodo",
+     "weight_result": 12.5,
+     "scaling_level": "Sc2",
+     "rounds_result": 6,
+     "reps_result": 0
+    },
+    {
+     "member": "Senol",
+     "weight_result": 15,
+     "scaling_level": "Sc3",
+     "rounds_result": 5,
+     "reps_result": 6
+    },
+    {
+     "member": "Neo Blue Hiles",
+     "weight_result": 7.5,
+     "scaling_level": "Sc1",
+     "rounds_result": 6,
+     "reps_result": 0,
+     "book": true
+    },
+    {
+     "member": "Cody Sky Hiles",
+     "modified": true,
+     "modified_note": "2km Row 27:00 instead of WOD",
+     "book": true
+    }
+   ]
+  }
+ ]
+}

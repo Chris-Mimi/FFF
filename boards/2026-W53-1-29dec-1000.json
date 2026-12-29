@@ -1,0 +1,211 @@
+{
+ "note": "2026 Week 52.4 update: second KB block (Anja..Wayne) = 29.12 10:00 (same Jingle Bells & Kettlebells WOD, W53). Same mapping as 27.12: KB = Load 1 ('Rx' = 16/24), tier from load on Section 1 + Overall, reps per section, lunge metres + Rx/sc track on Overall, track on all sections. Bia (= Bianca Bosky): '94 RKBS' + Snatch '74 KB Row' -> modified on Sections 1, 3 and Overall.",
+ "sessions": [
+  {
+   "date": "2026-12-29",
+   "time": "10:00",
+   "sectionId": "section-1766882447742",
+   "rows": [
+    {
+     "member": "Anja Götte",
+     "weight_result": 12,
+     "track": 1,
+     "reps_result": 71,
+     "scaling_level": "Sc1"
+    },
+    {
+     "member": "Julia Weihe",
+     "weight_result": 8,
+     "track": 1,
+     "reps_result": 77,
+     "scaling_level": "Sc2"
+    },
+    {
+     "member": "Bianca Bosky",
+     "weight_result": 12,
+     "track": 2,
+     "reps_result": 94,
+     "scaling_level": "Sc1",
+     "modified": true,
+     "modified_note": "RKBS instead of AKBS"
+    },
+    {
+     "member": "Tobias Götte",
+     "weight_result": 24,
+     "track": 1,
+     "reps_result": 50,
+     "scaling_level": "Rx"
+    },
+    {
+     "member": "Wayne Lucas",
+     "weight_result": 24,
+     "track": 1,
+     "reps_result": 63,
+     "scaling_level": "Rx"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "time": "10:00",
+   "sectionId": "section-1766882576756",
+   "rows": [
+    {
+     "member": "Anja Götte",
+     "weight_result": 12,
+     "track": 1,
+     "reps_result": 45
+    },
+    {
+     "member": "Julia Weihe",
+     "weight_result": 8,
+     "track": 1,
+     "reps_result": 56
+    },
+    {
+     "member": "Bianca Bosky",
+     "weight_result": 12,
+     "track": 2,
+     "reps_result": 58
+    },
+    {
+     "member": "Tobias Götte",
+     "weight_result": 24,
+     "track": 1,
+     "reps_result": 45
+    },
+    {
+     "member": "Wayne Lucas",
+     "weight_result": 24,
+     "track": 1,
+     "reps_result": 50
+    }
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "time": "10:00",
+   "sectionId": "section-1766882688695",
+   "rows": [
+    {
+     "member": "Anja Götte",
+     "weight_result": 12,
+     "track": 1,
+     "reps_result": 30
+    },
+    {
+     "member": "Julia Weihe",
+     "weight_result": 8,
+     "track": 1,
+     "reps_result": 38
+    },
+    {
+     "member": "Bianca Bosky",
+     "weight_result": 12,
+     "track": 2,
+     "reps_result": 74,
+     "modified": true,
+     "modified_note": "KB Row instead of Snatch"
+    },
+    {
+     "member": "Tobias Götte",
+     "weight_result": 24,
+     "track": 1,
+     "reps_result": 9
+    },
+    {
+     "member": "Wayne Lucas",
+     "weight_result": 24,
+     "track": 1,
+     "reps_result": 24
+    }
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "time": "10:00",
+   "sectionId": "section-1766882757137",
+   "rows": [
+    {
+     "member": "Anja Götte",
+     "weight_result": 12,
+     "track": 1,
+     "reps_result": 30
+    },
+    {
+     "member": "Julia Weihe",
+     "weight_result": 8,
+     "track": 1,
+     "reps_result": 30
+    },
+    {
+     "member": "Bianca Bosky",
+     "weight_result": 12,
+     "track": 2,
+     "reps_result": 61
+    },
+    {
+     "member": "Tobias Götte",
+     "weight_result": 24,
+     "track": 1,
+     "reps_result": 40
+    },
+    {
+     "member": "Wayne Lucas",
+     "weight_result": 24,
+     "track": 1,
+     "reps_result": 47
+    }
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "time": "10:00",
+   "sectionId": "section-1798287226488",
+   "rows": [
+    {
+     "member": "Anja Götte",
+     "weight_result": 12,
+     "track": 1,
+     "reps_result": 176,
+     "metres_result": 120,
+     "scaling_level": "Sc1"
+    },
+    {
+     "member": "Julia Weihe",
+     "weight_result": 8,
+     "track": 1,
+     "reps_result": 201,
+     "metres_result": 120,
+     "scaling_level": "Sc2"
+    },
+    {
+     "member": "Bianca Bosky",
+     "weight_result": 12,
+     "track": 2,
+     "reps_result": 287,
+     "metres_result": 225,
+     "scaling_level": "Sc1",
+     "modified": true,
+     "modified_note": "AKBS -> RKBS; Snatch -> KB Row"
+    },
+    {
+     "member": "Tobias Götte",
+     "weight_result": 24,
+     "track": 1,
+     "reps_result": 144,
+     "metres_result": 110,
+     "scaling_level": "Rx"
+    },
+    {
+     "member": "Wayne Lucas",
+     "weight_result": 24,
+     "track": 1,
+     "reps_result": 184,
+     "metres_result": 170,
+     "scaling_level": "Rx"
+    }
+   ]
+  }
+ ]
+}
