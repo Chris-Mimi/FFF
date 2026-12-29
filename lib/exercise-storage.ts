@@ -105,7 +105,8 @@ export function removeRecentExercise(exerciseId: string): void {
 // --- Custom Tracked Movements (Supabase-backed, syncs across profiles/devices) ---
 
 import { supabase } from '@/lib/supabase';
-import { useEffect, useState, useCallback } from 'react';
+import { usePersistedState } from '@/hooks/usePersistedState';
+import { useEffect, useMemo, useState, useCallback } from 'react';
 
 export interface TrackedExercise {
   id: string;
@@ -258,29 +259,6 @@ export function useTrackedExercises() {
     }
   }, [loadTracked]);
 
-  const batchSetActive = useCallback(async (exerciseIds: string[], active: boolean) => {
-    if (exerciseIds.length === 0) return;
-
-    // Optimistic update
-    setTrackedExercises(prev => prev.map(ex =>
-      exerciseIds.includes(ex.id) ? { ...ex, active } : ex
-    ));
-
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return;
-
-    const { error } = await supabase
-      .from('coach_tracked_exercises')
-      .update({ active })
-      .eq('user_id', user.id)
-      .in('exercise_id', exerciseIds);
-
-    if (error) {
-      console.error('Error batch updating tracked exercises:', error);
-      loadTracked();
-    }
-  }, [loadTracked]);
-
   const deactivateAll = useCallback(async () => {
     // Optimistic update
     setTrackedExercises(prev => prev.map(ex => ({ ...ex, active: false })));
@@ -299,188 +277,102 @@ export function useTrackedExercises() {
     }
   }, [loadTracked]);
 
-  return { trackedExercises, addTracked, removeTracked, toggleTracked, batchSetActive, deactivateAll };
+  return { trackedExercises, addTracked, removeTracked, toggleTracked, deactivateAll };
 }
 
-// --- Exercise Groups (Supabase-backed, named presets of tracked exercises) ---
+// --- Movement groups, mirrored from the Planner (S452) ---
+// Read-only: names, order and exercises come from the Planner's movement_patterns,
+// so a change there shows up here the next time Workouts opens. Only the on/off
+// state is ours, saved per browser. The old exercise_groups table is unused but kept.
 
-export interface ExerciseGroup {
+export interface PlannerGroup {
   id: string;
   name: string;
-  exercise_ids: string[];
-  active: boolean;
-  display_order: number;
+  exercises: TrackedExercise[];
 }
 
-export function useExerciseGroups() {
-  const [groups, setGroups] = useState<ExerciseGroup[]>([]);
+/** Planner groups that would only clutter Workouts (Chris, S452). Matched by name. */
+const HIDDEN_PLANNER_GROUPS = new Set(['pre-workout', 'games & team challenges']);
 
-  const loadGroups = useCallback(async () => {
-    const { data, error } = await supabase
-      .from('exercise_groups')
-      .select('id, name, exercise_ids, active, display_order')
-      .order('display_order', { ascending: true })
-      .order('created_at', { ascending: true });
-
-    if (error) {
-      console.error('Error loading exercise groups:', error);
-      return;
-    }
-
-    setGroups(data || []);
-  }, []);
+export function usePlannerGroups() {
+  const [allGroups, setAllGroups] = useState<PlannerGroup[]>([]);
+  const [activeGroupIds, setActiveGroupIds] = usePersistedState<string[]>('coach_active_planner_groups', []);
 
   useEffect(() => {
-    loadGroups();
-  }, [loadGroups]);
+    let cancelled = false;
 
-  const createGroup = useCallback(async (name: string, exerciseIds: string[]) => {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return;
+    const load = async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return;
 
-    const newGroup: ExerciseGroup = {
-      id: crypto.randomUUID(),
-      name,
-      exercise_ids: exerciseIds,
-      active: false,
-      display_order: groups.length,
+      const { data: patterns, error } = await supabase
+        .from('movement_patterns')
+        .select('id, name')
+        .eq('user_id', user.id)
+        .order('sort_order');
+      if (error) {
+        console.error('Error loading Planner groups:', error);
+        return;
+      }
+      if (!patterns || patterns.length === 0) return;
+
+      // Paginated: one row per exercise per group, already 700+ (PostgREST caps at 1000)
+      const PAGE = 1000;
+      const byPattern = new Map<string, TrackedExercise[]>();
+      for (let from = 0; ; from += PAGE) {
+        const { data, error: linkError } = await supabase
+          .from('movement_pattern_exercises')
+          .select('pattern_id, exercises(id, name, display_name, category)')
+          .in('pattern_id', patterns.map(p => p.id))
+          .order('sort_order', { nullsFirst: false })
+          .order('id')
+          .range(from, from + PAGE - 1);
+        if (linkError) {
+          console.error('Error loading Planner group exercises:', linkError);
+          return;
+        }
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        (data || []).forEach((row: any) => {
+          if (!row.exercises) return;
+          const list = byPattern.get(row.pattern_id) ?? [];
+          list.push(row.exercises);
+          byPattern.set(row.pattern_id, list);
+        });
+        if (!data || data.length < PAGE) break;
+      }
+
+      if (!cancelled) {
+        setAllGroups(patterns.map(p => ({ id: p.id, name: p.name, exercises: byPattern.get(p.id) ?? [] })));
+      }
     };
 
-    // Optimistic update
-    setGroups(prev => [...prev, newGroup]);
+    load();
+    return () => { cancelled = true; };
+  }, []);
 
-    const { error } = await supabase
-      .from('exercise_groups')
-      .insert({
-        user_id: user.id,
-        name,
-        exercise_ids: exerciseIds,
-        active: false,
-        display_order: groups.length,
-      });
+  const groups = useMemo(
+    () => allGroups.filter(g => !HIDDEN_PLANNER_GROUPS.has(g.name.trim().toLowerCase())),
+    [allGroups]
+  );
+  const activeGroups = useMemo(
+    () => groups.filter(g => activeGroupIds.includes(g.id)),
+    [groups, activeGroupIds]
+  );
 
-    if (error) {
-      console.error('Error creating exercise group:', error);
-      loadGroups();
-    }
-  }, [groups.length, loadGroups]);
-
-  const deleteGroup = useCallback(async (groupId: string) => {
-    // Optimistic update
-    setGroups(prev => prev.filter(g => g.id !== groupId));
-
-    const { error } = await supabase
-      .from('exercise_groups')
-      .delete()
-      .eq('id', groupId);
-
-    if (error) {
-      console.error('Error deleting exercise group:', error);
-      loadGroups();
-    }
-  }, [loadGroups]);
-
-  const renameGroup = useCallback(async (groupId: string, name: string) => {
-    // Optimistic update
-    setGroups(prev => prev.map(g => g.id === groupId ? { ...g, name } : g));
-
-    const { error } = await supabase
-      .from('exercise_groups')
-      .update({ name })
-      .eq('id', groupId);
-
-    if (error) {
-      console.error('Error renaming exercise group:', error);
-      loadGroups();
-    }
-  }, [loadGroups]);
-
-  const updateGroupExercises = useCallback(async (groupId: string, exerciseIds: string[]) => {
-    // Optimistic update
-    setGroups(prev => prev.map(g => g.id === groupId ? { ...g, exercise_ids: exerciseIds } : g));
-
-    const { error } = await supabase
-      .from('exercise_groups')
-      .update({ exercise_ids: exerciseIds })
-      .eq('id', groupId);
-
-    if (error) {
-      console.error('Error updating exercise group:', error);
-      loadGroups();
-    }
-  }, [loadGroups]);
-
-  const toggleGroupActive = useCallback(async (groupId: string) => {
-    let newActive = true;
-    setGroups(prev => prev.map(g => {
-      if (g.id === groupId) {
-        newActive = !g.active;
-        return { ...g, active: newActive };
-      }
-      return g;
+  // Includes the hidden groups, so "no group" means missing from the Planner too
+  const groupNamesByExercise = useMemo(() => {
+    const names = new Map<string, string[]>();
+    allGroups.forEach(g => g.exercises.forEach(ex => {
+      names.set(ex.id, [...(names.get(ex.id) ?? []), g.name]);
     }));
+    return names;
+  }, [allGroups]);
 
-    const { error } = await supabase
-      .from('exercise_groups')
-      .update({ active: newActive })
-      .eq('id', groupId);
+  const toggleGroup = useCallback((groupId: string) => {
+    setActiveGroupIds(prev => prev.includes(groupId) ? prev.filter(id => id !== groupId) : [...prev, groupId]);
+  }, [setActiveGroupIds]);
 
-    if (error) {
-      console.error('Error toggling exercise group:', error);
-      loadGroups();
-    }
+  const deactivateAllGroups = useCallback(() => setActiveGroupIds([]), [setActiveGroupIds]);
 
-    // Return the group info so caller can batch-activate/deactivate exercises
-    const group = groups.find(g => g.id === groupId);
-    return { exerciseIds: group?.exercise_ids || [], active: newActive };
-  }, [groups, loadGroups]);
-
-  const deactivateAllGroups = useCallback(async () => {
-    // Optimistic update
-    setGroups(prev => prev.map(g => ({ ...g, active: false })));
-
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return;
-
-    const { error } = await supabase
-      .from('exercise_groups')
-      .update({ active: false })
-      .eq('user_id', user.id);
-
-    if (error) {
-      console.error('Error deactivating all groups:', error);
-      loadGroups();
-    }
-  }, [loadGroups]);
-
-  const removeExerciseFromAllGroups = useCallback(async (exerciseId: string) => {
-    const affectedGroups = groups.filter(g => g.exercise_ids.includes(exerciseId));
-    if (affectedGroups.length === 0) return;
-
-    // Optimistic update
-    setGroups(prev => prev.map(g => ({
-      ...g,
-      exercise_ids: g.exercise_ids.filter(id => id !== exerciseId),
-    })));
-
-    // Update each affected group in DB
-    for (const group of affectedGroups) {
-      const updatedIds = group.exercise_ids.filter(id => id !== exerciseId);
-      await supabase
-        .from('exercise_groups')
-        .update({ exercise_ids: updatedIds })
-        .eq('id', group.id);
-    }
-  }, [groups]);
-
-  return {
-    groups,
-    createGroup,
-    deleteGroup,
-    renameGroup,
-    updateGroupExercises,
-    toggleGroupActive,
-    deactivateAllGroups,
-    removeExerciseFromAllGroups,
-  };
+  return { groups, activeGroups, activeGroupIds, groupNamesByExercise, toggleGroup, deactivateAllGroups };
 }

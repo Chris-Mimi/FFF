@@ -185,16 +185,30 @@ export default function PlannerSection({ exercises }: PlannerSectionProps) {
       return;
     }
 
-    // Fetch exercises for all patterns
-    const { data: peData } = await supabase
-      .from('movement_pattern_exercises')
-      .select('pattern_id, exercise_id, sort_order, exercises(id, name, display_name)')
-      .in('pattern_id', patternData.map(p => p.id))
-      .order('sort_order', { nullsFirst: false });
+    // Fetch exercises for all patterns. Paginated: one row per exercise per group,
+    // already 700+, and PostgREST silently caps a response at 1000 (S452).
+    const PAGE = 1000;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const peData: any[] = [];
+    for (let from = 0; ; from += PAGE) {
+      const { data, error: peError } = await supabase
+        .from('movement_pattern_exercises')
+        .select('pattern_id, exercise_id, sort_order, exercises(id, name, display_name)')
+        .in('pattern_id', patternData.map(p => p.id))
+        .order('sort_order', { nullsFirst: false })
+        .order('id')
+        .range(from, from + PAGE - 1);
+      if (peError) {
+        console.error('Error fetching pattern exercises:', peError);
+        break;
+      }
+      peData.push(...(data || []));
+      if (!data || data.length < PAGE) break;
+    }
 
     const patternsWithExercises: PatternWithExercises[] = patternData.map(p => ({
       ...p,
-      exercises: (peData || [])
+      exercises: peData
         .filter(pe => pe.pattern_id === p.id)
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         .map((pe: any) => ({

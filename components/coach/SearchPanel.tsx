@@ -8,7 +8,7 @@ import rehypeRaw from 'rehype-raw';
 import remarkBreaks from 'remark-breaks';
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { formatLift, formatBenchmark, formatForgeBenchmark } from '@/utils/logbook/formatters';
-import { useTrackedExercises, useExerciseGroups } from '@/lib/exercise-storage';
+import { useTrackedExercises, usePlannerGroups, type TrackedExercise } from '@/lib/exercise-storage';
 import { useSessionTypeGroups } from '@/lib/session-type-storage';
 import { useMovementTracking } from '@/hooks/coach/useMovementTracking';
 import { buildCodeToDisplayName } from '@/utils/movement-extraction';
@@ -158,23 +158,16 @@ export default function SearchPanel({
   const [exerciseSearch, setExerciseSearch] = useState('');
   const [exerciseDropdownOpen, setExerciseDropdownOpen] = useState(false);
   const exerciseSearchRef = useRef<HTMLDivElement>(null);
-  const { trackedExercises, addTracked, removeTracked, toggleTracked, batchSetActive, deactivateAll } = useTrackedExercises();
+  const { trackedExercises, addTracked, removeTracked, toggleTracked, deactivateAll } = useTrackedExercises();
+  // Groups are the Planner's own groups (S452): edited there, only switched on/off here.
   const {
     groups: exerciseGroups,
-    createGroup,
-    deleteGroup,
-    renameGroup,
-    updateGroupExercises,
-    toggleGroupActive,
+    activeGroups,
+    activeGroupIds,
+    groupNamesByExercise,
+    toggleGroup,
     deactivateAllGroups,
-    removeExerciseFromAllGroups: _removeExerciseFromAllGroups,
-  } = useExerciseGroups();
-  const [showGroupNameInput, setShowGroupNameInput] = useState(false);
-  const [newGroupName, setNewGroupName] = useState('');
-  const [editingGroupId, setEditingGroupId] = useState<string | null>(null);
-  const [editingGroupExercises, setEditingGroupExercises] = useState<string | null>(null);
-  // S333: after adding from the search dropdown, prompt to drop the new exercise into a group.
-  const [pendingGroupAdd, setPendingGroupAdd] = useState<{ exerciseId: string; displayName: string } | null>(null);
+  } = usePlannerGroups();
 
   // Session Type groups (named bundles e.g. Adults / Kids)
   const {
@@ -227,7 +220,20 @@ export default function SearchPanel({
     return m;
   }, [exerciseList]);
 
-  const activeTrackedExercises = useMemo(() => trackedExercises.filter(ex => ex.active !== false), [trackedExercises]);
+  const activeGroupExerciseIds = useMemo(
+    () => new Set(activeGroups.flatMap(g => g.exercises.map(ex => ex.id))),
+    [activeGroups]
+  );
+
+  // Everything the grid tracks: single movements switched on + all movements in active groups
+  const activeTrackedExercises = useMemo(() => {
+    const byId = new Map<string, TrackedExercise>();
+    trackedExercises.forEach(ex => { if (ex.active !== false) byId.set(ex.id, ex); });
+    activeGroups.forEach(g => g.exercises.forEach(ex => { if (!byId.has(ex.id)) byId.set(ex.id, ex); }));
+    return [...byId.values()].sort((a, b) =>
+      (a.display_name || a.name).localeCompare(b.display_name || b.name)
+    );
+  }, [trackedExercises, activeGroups]);
 
   const { trackingData, lastPerformedData, globalLastProgrammed, loading: trackingLoading } = useMovementTracking({
     selectedMembers,
@@ -890,7 +896,7 @@ export default function SearchPanel({
           {/* Custom Movements Section */}
           <details className='border-b'>
             <summary className='px-3 py-2 font-semibold text-sm text-gray-900 cursor-pointer hover:bg-gray-100 flex items-center justify-between'>
-              <span>Custom Movements{trackedExercises.length > 0 && <span className='ml-1 text-xs text-gray-500'>({activeTrackedExercises.length}/{trackedExercises.length})</span>}</span>
+              <span>Custom Movements{activeTrackedExercises.length > 0 && <span className='ml-1 text-xs text-gray-500'>({activeTrackedExercises.length} active)</span>}</span>
               {activeTrackedExercises.length > 0 && (
                 <button
                   onClick={e => { e.preventDefault(); deactivateAll(); deactivateAllGroups(); }}
@@ -917,40 +923,6 @@ export default function SearchPanel({
                   placeholder='Add exercise...'
                   className='w-full px-2 py-1 text-xs border border-gray-300 rounded bg-white text-gray-900 placeholder:text-gray-400 focus:ring-1 focus:ring-[#178da6] focus:border-transparent'
                 />
-                {/* S333: post-add group assignment popover */}
-                {pendingGroupAdd && (
-                  <div className='absolute top-full left-0 right-0 mt-0.5 bg-white border border-amber-300 rounded shadow-lg z-30 p-2'>
-                    <div className='text-[10px] text-gray-600 mb-1.5 truncate'>
-                      Add <span className='font-semibold text-gray-900'>{pendingGroupAdd.displayName}</span> to a group?
-                    </div>
-                    <div className='flex flex-wrap gap-1'>
-                      {exerciseGroups.map(g => (
-                        <button
-                          key={g.id}
-                          onClick={() => {
-                            updateGroupExercises(g.id, [...g.exercise_ids, pendingGroupAdd.exerciseId]);
-                            setPendingGroupAdd(null);
-                            // S384: re-open the filtered list so the next match can be added
-                            if (exerciseSearch.trim()) setExerciseDropdownOpen(true);
-                          }}
-                          className='inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-100 text-amber-900 hover:bg-amber-200 transition-colors'
-                        >
-                          <span className='w-1.5 h-1.5 rounded-full bg-amber-600' />
-                          {g.name}
-                        </button>
-                      ))}
-                      <button
-                        onClick={() => {
-                          setPendingGroupAdd(null);
-                          if (exerciseSearch.trim()) setExerciseDropdownOpen(true);
-                        }}
-                        className='px-2 py-0.5 rounded-full text-[10px] font-medium text-gray-500 hover:bg-gray-100'
-                      >
-                        Skip
-                      </button>
-                    </div>
-                  </div>
-                )}
                 {exerciseDropdownOpen && filteredExercises.length > 0 && (
                   <div className='absolute top-full left-0 right-0 mt-0.5 bg-white border border-gray-200 rounded shadow-lg max-h-40 overflow-y-auto z-20'>
                     {filteredExercises.map(ex => {
@@ -969,11 +941,6 @@ export default function SearchPanel({
                           // S384: keep the search query so the coach can add several
                           // matches in a row (e.g. all "drill" movements). The added
                           // item stays in the list, greyed out as "✓ tracked".
-                          // S333: surface group-assignment prompt if any groups exist
-                          if (exerciseGroups.length > 0) {
-                            setExerciseDropdownOpen(false);
-                            setPendingGroupAdd({ exerciseId: ex.id, displayName: ex.display_name || ex.name });
-                          }
                         }}
                         className={`w-full text-left px-2 py-1 text-xs truncate flex items-center gap-1.5 ${isTracked ? 'text-gray-400 cursor-default bg-gray-50' : 'text-gray-900 hover:bg-gray-100'}`}
                         title={isTracked ? 'Already tracked' : undefined}
@@ -992,254 +959,92 @@ export default function SearchPanel({
                 )}
               </div>
 
-              {/* Exercise Groups */}
-              {(exerciseGroups.length > 0 || activeTrackedExercises.length > 0) && (
+              {/* Groups — mirrored from the Planner (S452). Edit them there; here they only switch on/off. */}
+              {exerciseGroups.length > 0 && (
                 <div className='space-y-1 py-1'>
                   <div className='flex flex-wrap items-center gap-1'>
-                    {exerciseGroups.map(group => (
-                      <div key={group.id} className='relative group/chip'>
+                    {exerciseGroups.map(group => {
+                      const isActive = activeGroupIds.includes(group.id);
+                      return (
                         <button
-                          onClick={async () => {
-                            const { exerciseIds, active } = await toggleGroupActive(group.id);
-                            const trackedIds = new Set(trackedExercises.map(e => e.id));
-                            const validIds = exerciseIds.filter(id => trackedIds.has(id));
-                            if (validIds.length > 0) {
-                              batchSetActive(validIds, active);
-                            }
-                          }}
-                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium transition-colors ${
-                            group.active
+                          key={group.id}
+                          onClick={() => toggleGroup(group.id)}
+                          className={`inline-flex items-center gap-1 max-w-full px-2 py-0.5 rounded-full text-[10px] font-medium transition-colors ${
+                            isActive
                               ? 'bg-amber-200 text-amber-900 hover:bg-amber-300'
                               : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
                           }`}
-                          title={`${group.exercise_ids.filter(id => trackedExercises.some(e => e.id === id)).length} exercises — click to ${group.active ? 'deactivate' : 'activate'}`}
+                          title={`${group.name} — ${group.exercises.length} exercises, click to ${isActive ? 'deactivate' : 'activate'}. Edit groups in the Planner.`}
                         >
-                          <span className={`w-1.5 h-1.5 rounded-full ${group.active ? 'bg-amber-600' : 'bg-gray-400'}`} />
-                          {group.name}
+                          <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${isActive ? 'bg-amber-600' : 'bg-gray-400'}`} />
+                          <span className='truncate'>{group.name}</span>
                         </button>
-                        {/* Edit/delete on hover */}
-                        {editingGroupId === group.id ? (
-                          <div className='absolute top-full left-0 mt-1 bg-white border border-gray-200 rounded shadow-lg z-30 p-2 min-w-[140px]'>
-                            <input
-                              type='text'
-                              defaultValue={group.name}
-                              autoFocus
-                              className='w-full px-1.5 py-0.5 text-[10px] border border-gray-300 rounded mb-1'
-                              onKeyDown={e => {
-                                if (e.key === 'Enter') {
-                                  const val = (e.target as HTMLInputElement).value.trim();
-                                  if (val && val !== group.name) renameGroup(group.id, val);
-                                  setEditingGroupId(null);
-                                }
-                                if (e.key === 'Escape') setEditingGroupId(null);
-                              }}
-                              onBlur={e => {
-                                const related = e.relatedTarget as HTMLElement;
-                                if (related?.closest('[data-group-menu]')) return;
-                                const val = e.target.value.trim();
-                                if (val && val !== group.name) renameGroup(group.id, val);
-                                setEditingGroupId(null);
-                              }}
-                            />
-                            <button
-                              data-group-menu
-                              onClick={() => {
-                                setEditingGroupExercises(group.id);
-                                setEditingGroupId(null);
-                              }}
-                              className='w-full text-left px-1.5 py-0.5 text-[10px] text-gray-700 hover:bg-gray-100 rounded'
-                            >
-                              Edit exercises
-                            </button>
-                            <button
-                              data-group-menu
-                              onClick={() => { deleteGroup(group.id); setEditingGroupId(null); }}
-                              className='w-full text-left px-1.5 py-0.5 text-[10px] text-red-600 hover:bg-red-50 rounded'
-                            >
-                              Delete group
-                            </button>
-                          </div>
-                        ) : (
-                          <button
-                            onClick={e => { e.stopPropagation(); setEditingGroupId(group.id); }}
-                            className='absolute -top-1 -right-1 hidden group-hover/chip:flex w-3.5 h-3.5 items-center justify-center rounded-full bg-gray-200 hover:bg-gray-300 text-gray-500'
-                            title='Edit group'
-                          >
-                            <span className='text-[8px] leading-none'>✎</span>
-                          </button>
-                        )}
-                      </div>
-                    ))}
-                    {/* Save as Group button */}
-                    {activeTrackedExercises.length > 0 && !showGroupNameInput && (
-                      <button
-                        onClick={() => setShowGroupNameInput(true)}
-                        className='inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10px] font-medium bg-gray-50 text-gray-400 hover:bg-gray-100 hover:text-gray-600 border border-dashed border-gray-300'
-                      >
-                        + Save as Group
-                      </button>
-                    )}
-                    {showGroupNameInput && (
-                      <input
-                        type='text'
-                        value={newGroupName}
-                        onChange={e => setNewGroupName(e.target.value)}
-                        onKeyDown={e => {
-                          if (e.key === 'Enter' && newGroupName.trim()) {
-                            createGroup(newGroupName.trim(), activeTrackedExercises.map(ex => ex.id));
-                            setNewGroupName('');
-                            setShowGroupNameInput(false);
-                          }
-                          if (e.key === 'Escape') {
-                            setNewGroupName('');
-                            setShowGroupNameInput(false);
-                          }
-                        }}
-                        onBlur={() => {
-                          if (newGroupName.trim()) {
-                            createGroup(newGroupName.trim(), activeTrackedExercises.map(ex => ex.id));
-                          }
-                          setNewGroupName('');
-                          setShowGroupNameInput(false);
-                        }}
-                        autoFocus
-                        placeholder='Group name...'
-                        className='px-2 py-0.5 text-[10px] border border-gray-300 rounded-full w-24 focus:ring-1 focus:ring-[#178da6] focus:border-transparent'
-                      />
-                    )}
+                      );
+                    })}
                   </div>
 
                   {/* Active group exercise lists — nested under chips */}
-                  {exerciseGroups.filter(g => g.active).map(group => {
-                    const groupExercises = trackedExercises.filter(ex => group.exercise_ids.includes(ex.id));
-                    if (groupExercises.length === 0) return null;
-                    return (
-                      <div key={group.id} className='ml-2 border-l-2 border-amber-300 pl-2 space-y-0.5'>
-                        <div className='text-[9px] font-medium text-amber-700'>{group.name}</div>
-                        {groupExercises.map(ex => (
-                          <div
-                            key={ex.id}
-                            className='px-2 py-0.5 rounded text-xs bg-amber-50 text-gray-900 truncate hover:bg-amber-200'
-                            onMouseEnter={() => setHighlightedMovement(ex.display_name || ex.name)}
-                            onMouseLeave={() => setHighlightedMovement(null)}
-                          >
-                            {ex.display_name || ex.name}
-                          </div>
-                        ))}
-                      </div>
-                    );
-                  })}
+                  {activeGroups.map(group => (
+                    <div key={group.id} className='ml-2 border-l-2 border-amber-300 pl-2 space-y-0.5'>
+                      <div className='text-[9px] font-medium text-amber-700'>{group.name}</div>
+                      {group.exercises.map(ex => (
+                        <div
+                          key={ex.id}
+                          className='px-2 py-0.5 rounded text-xs bg-amber-50 text-gray-900 truncate hover:bg-amber-200'
+                          onMouseEnter={() => setHighlightedMovement(ex.display_name || ex.name)}
+                          onMouseLeave={() => setHighlightedMovement(null)}
+                        >
+                          {ex.display_name || ex.name}
+                        </div>
+                      ))}
+                    </div>
+                  ))}
                 </div>
               )}
 
-              {/* Edit group exercises header */}
-              {editingGroupExercises && (() => {
-                const editGroup = exerciseGroups.find(g => g.id === editingGroupExercises);
-                if (!editGroup) return null;
-                const trackedIds = new Set(trackedExercises.map(e => e.id));
-                const validCount = editGroup.exercise_ids.filter(id => trackedIds.has(id)).length;
+              {/* Singly tracked exercises — hide those already shown in an active group */}
+              {trackedExercises.filter(ex => !activeGroupExerciseIds.has(ex.id)).map(ex => {
+                const memberOfGroups = groupNamesByExercise.get(ex.id) ?? [];
                 return (
-                  <div className='flex items-center justify-between px-2 py-1 bg-amber-100 rounded text-[10px] font-medium text-amber-800'>
-                    <span>Editing: {editGroup.name} ({validCount})</span>
+                  <div
+                    key={ex.id}
+                    className={`flex items-center justify-between px-2 py-1 rounded text-xs cursor-pointer ${
+                      ex.active !== false
+                        ? 'bg-amber-50 text-gray-900'
+                        : 'bg-gray-100 text-gray-400 line-through'
+                    }`}
+                    onMouseEnter={() => setHighlightedMovement(ex.display_name || ex.name)}
+                    onMouseLeave={() => setHighlightedMovement(null)}
+                    onClick={() => toggleTracked(ex.id)}
+                    title={ex.active !== false ? 'Click to deactivate' : 'Click to activate'}
+                  >
+                    <span className='truncate'>{ex.display_name || ex.name}</span>
+                    {/* inline-block stops the row's line-through reaching the label */}
+                    {memberOfGroups.length > 0 ? (
+                      <span
+                        className='inline-block ml-1 px-1 rounded bg-gray-200 text-gray-600 text-[10px] leading-4 flex-shrink-0'
+                        title={`In: ${memberOfGroups.join(', ')}`}
+                      >
+                        {memberOfGroups.length === 1 ? '1 group' : `${memberOfGroups.length} groups`}
+                      </span>
+                    ) : (
+                      <span
+                        className='inline-block ml-1 px-1 rounded bg-red-50 text-red-600 text-[10px] leading-4 flex-shrink-0'
+                        title='Not in any Planner group'
+                      >
+                        no group
+                      </span>
+                    )}
                     <button
-                      onClick={() => {
-                        const validIds = editGroup.exercise_ids.filter(id => trackedIds.has(id));
-                        if (validIds.length !== editGroup.exercise_ids.length) {
-                          updateGroupExercises(editGroup.id, validIds);
-                        }
-                        setEditingGroupExercises(null);
-                      }}
-                      className='px-1.5 py-0.5 bg-amber-200 hover:bg-amber-300 rounded text-amber-900'
+                      onClick={e => { e.stopPropagation(); removeTracked(ex.id); }}
+                      className='ml-1 text-gray-400 hover:text-red-500 p-0.5 flex-shrink-0'
+                      title='Remove permanently'
                     >
-                      Done
+                      <X size={12} />
                     </button>
                   </div>
                 );
-              })()}
-
-              {/* Tracked exercises list — hide exercises shown in active groups */}
-              {(() => {
-                const activeGroupExerciseIds = new Set(
-                  exerciseGroups.filter(g => g.active).flatMap(g => g.exercise_ids)
-                );
-                const _anyGroupActive = exerciseGroups.some(g => g.active);
-                const displayExercises = editingGroupExercises
-                  ? trackedExercises // Edit mode: show all
-                  : trackedExercises.filter(ex => !activeGroupExerciseIds.has(ex.id));
-
-                return displayExercises.map(ex => {
-                  const editGroup = editingGroupExercises ? exerciseGroups.find(g => g.id === editingGroupExercises) : null;
-                  const isInEditGroup = editGroup ? editGroup.exercise_ids.includes(ex.id) : false;
-                  const memberOfGroups = exerciseGroups.filter(g => g.exercise_ids.includes(ex.id)).map(g => g.name);
-
-                  return (
-                    <div
-                      key={ex.id}
-                      className={`flex items-center justify-between px-2 py-1 rounded text-xs cursor-pointer ${
-                        editingGroupExercises
-                          ? isInEditGroup ? 'bg-amber-100 text-gray-900' : 'bg-gray-50 text-gray-500'
-                          : ex.active !== false
-                            ? 'bg-amber-50 text-gray-900'
-                            : 'bg-gray-100 text-gray-400 line-through'
-                      }`}
-                      onMouseEnter={() => setHighlightedMovement(ex.display_name || ex.name)}
-                      onMouseLeave={() => setHighlightedMovement(null)}
-                      onClick={() => {
-                        if (editingGroupExercises && editGroup) {
-                          const newIds = isInEditGroup
-                            ? editGroup.exercise_ids.filter(id => id !== ex.id)
-                            : [...editGroup.exercise_ids, ex.id];
-                          updateGroupExercises(editingGroupExercises, newIds);
-                        } else {
-                          toggleTracked(ex.id);
-                        }
-                      }}
-                      title={editingGroupExercises
-                        ? isInEditGroup ? 'Click to remove from group' : 'Click to add to group'
-                        : ex.active !== false ? 'Click to deactivate' : 'Click to activate'
-                      }
-                    >
-                      <div className='flex items-center gap-1.5 truncate'>
-                        {editingGroupExercises && (
-                          <span className={`w-3 h-3 rounded border flex items-center justify-center flex-shrink-0 ${
-                            isInEditGroup ? 'bg-amber-500 border-amber-500 text-white' : 'border-gray-300'
-                          }`}>
-                            {isInEditGroup && <span className='text-[8px]'>✓</span>}
-                          </span>
-                        )}
-                        <span className='truncate'>{ex.display_name || ex.name}</span>
-                      </div>
-                      {!editingGroupExercises && (
-                        // inline-block stops the row's line-through reaching the label
-                        memberOfGroups.length > 0 ? (
-                          <span
-                            className='inline-block ml-1 px-1 rounded bg-gray-200 text-gray-600 text-[10px] leading-4 flex-shrink-0'
-                            title={`In: ${memberOfGroups.join(', ')}`}
-                          >
-                            {memberOfGroups.length === 1 ? '1 group' : `${memberOfGroups.length} groups`}
-                          </span>
-                        ) : (
-                          <span
-                            className='inline-block ml-1 px-1 rounded bg-red-50 text-red-600 text-[10px] leading-4 flex-shrink-0'
-                            title='Not in any group'
-                          >
-                            no group
-                          </span>
-                        )
-                      )}
-                      {!editingGroupExercises && (
-                        <button
-                          onClick={e => { e.stopPropagation(); removeTracked(ex.id); }}
-                          className='ml-1 text-gray-400 hover:text-red-500 p-0.5 flex-shrink-0'
-                          title='Remove permanently'
-                        >
-                          <X size={12} />
-                        </button>
-                      )}
-                    </div>
-                  );
-                });
-              })()}
+              })}
               {trackedExercises.length === 0 && (
                 <p className='text-xs text-gray-500 px-2 py-1'>Search to add movements</p>
               )}
