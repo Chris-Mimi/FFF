@@ -1,6 +1,6 @@
 # Active Context
 
-**Version:** 319
+**Version:** 320
 **Updated:** 2026-12-29 (Session 453 — Opus 5.6, Mac. This file trimmed; feature rules moved to `memory-bank/feature-rules.md`.)
 
 **Keep this file under ~120 lines:** only what is true and needed NOW. How a feature behaves / landmines → `feature-rules.md`. What a session did → `project-history/`. Hard rules → `claude-rules.md`.
@@ -29,14 +29,15 @@
 _Rewritten (not added to) at every close._
 
 First action: `git pull` + branch housekeeping, then ask Chris what's next — no carry-over task.
-- **Asked at S453 start, no answer yet:** do the groups in Workouts → Custom Movements switch on/off properly, and do the Planner groups look the same as before? (S452, checked by script only.)
+- **First session on the trimmed layout (S453):** this file no longer holds the landmines → open the matching section of `feature-rules.md` before touching a feature.
+- **Asked at S453 start, not answered (don't re-ask every session):** do the groups in Workouts → Custom Movements switch on/off properly, and do the Planner groups look the same as before? (S452, checked by script only.)
 - **Offered in S453, not picked up:** a plain-language `FEATURES.md` like the piano project's · checking `utils/video-helpers.ts` for the start-time bugs the piano project fixed in its copy (e.g. `t=2m`).
 
 ---
 
 ## 📍 Last 5 Sessions
 
-- **S453 (29.12, Mac)** — activeContext trimmed, `feature-rules.md` created. Docs only.
+- **S453 (29.12, Mac)** — activeContext trimmed 324 → ~100 lines, `feature-rules.md` created (`1f45283`); advice for the piano project given as a paste-in message. Docs only.
 - **S452 (28/29.12, Mac)** — Workouts → Custom Movements mirrors the Planner groups (`e134968`); all 49 benchmarks checked, ticks fixed on 4; Wellpass W1–W52 = 0 differences.
 - **S451 (28.12, Mac)** — Benchmark exercises show in Movement Info and count in Workouts (`923380b`, `e68da9e`, `bd6de01`).
 - **S450 (26.12, Mac)** — Benchmark text in the publish preview (`8b413d2`).
