@@ -42,7 +42,8 @@ Claude reads these files at session start to know the state of the project. **Ch
 
 | File | What it is |
 |:---|:---|
-| [activeContext.md](memory-bank/activeContext.md) | The last 5 sessions, current open issues, next steps, landmines. The "what's going on right now" doc. |
+| [activeContext.md](memory-bank/activeContext.md) | The last 5 sessions, current open issues, next steps. The "what's going on right now" doc. Kept under ~120 lines. |
+| [feature-rules.md](memory-bank/feature-rules.md) | How each part of the app behaves (bookings, 10-cards, Wellpass, whiteboard, Planner…), its landmines, and the data model. Claude reads the matching section before working on a feature. |
 | [claude-rules.md](memory-bank/claude-rules.md) | Durable hard rules promoted from past incidents (e.g. "never `.from(big_table).select()` without a filter"). What Claude *must* follow. |
 | [planner-false-flags-todo.md](memory-bank/planner-false-flags-todo.md) | Numbered list of workout lines the Planner counts wrongly (or stopped counting) — to correct with Chris. From the S419 audit. |
 | [database-and-growth.md](memory-bank/database-and-growth.md) | Reference playbook for how the app scales as data grows. Kitchen/dining-room analogy, decision tree, 7-category scaling map. Read on demand when a scaling question comes up. |

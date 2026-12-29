@@ -33,7 +33,8 @@
   - Remove the 6th-oldest session entry (detailed history lives in `project-history/`).
   - Update "Next Immediate Steps" list.
   - Update "Known Open Issues" if new bugs discovered.
-- [ ] **Keep it concise** — if an entry runs > 15 lines, move detail to `project-history/` and summarize.
+- [ ] **Keep `activeContext.md` under ~120 lines** — replace the old Kickoff, never stack a new one on top. One or two lines per session; detail → `project-history/`.
+- [ ] **New landmine or "how this feature behaves" rule** → the matching section of `memory-bank/feature-rules.md`, not activeContext.
 - [ ] **Do NOT edit `Chris Notes/AA frequently used files/Notes for next session.md`** — that's Chris's personal notes file. (Changed in S321; was previously step #3.) **But DO include it in the commit if `git status` shows it modified** — both machines sync it through git (S324).
 - [ ] **Auto-memory → claude-rules:** scan auto-memories saved this session; promote any that came from an incident or will matter on the other machine to `memory-bank/claude-rules.md` (auto-memory doesn't sync between machines).
 - [ ] **Leftover working files:** decide on purpose — delete or keep — e.g. drafts files in `memory-bank/`, one-off scripts. Scratchpad files can be ignored. Don't leave untracked files piling up.
