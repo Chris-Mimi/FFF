@@ -123,6 +123,7 @@
 ## Notifications
 
 - **`notification_log` is incomplete as a booking record (S410):** only 4 of 12 bookings of a deleted session left a trace, unexplained — don't rely on it for recovery without saying so.
+- **Password-reset email (S454):** the text lives in Supabase (Authentication → Emails → Reset password), not in the repo. Its link = `https://app.the-forge-functional-fitness.de/auth/reset?token_hash={{ .TokenHash }}` → `app/auth/reset/page.tsx` redeems the token only on click (scanner-safe, any device) → `/reset-password`. Never delete or move that page without changing the template first.
 - **Test endpoint doesn't clean up 410s (S292):** `app/api/notifications/test/route.ts` bypasses `sendToSubscription`. Production flows do. Low priority.
 - **Mac push (S292):** pushes don't arrive while Chrome is half-dead (`chrome://gcm-internals/` = "Connecting"). System issue, not Forge; Android unaffected.
 - Not translated yet: `components/ui/NotificationPrompt.tsx` preference labels + non-10-card booking messages.

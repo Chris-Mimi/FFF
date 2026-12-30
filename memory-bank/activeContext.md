@@ -57,7 +57,7 @@ First action: `git pull` + branch housekeeping, then ask Chris what's next — n
 
 **Backlog**
 
-5. **Password-reset emails land in spam (S454).** Tested end to end with info@ (Gmail): arrives in 1 s, SPF/DKIM/DMARC all PASS, reset + login work, but it went to spam. Domain settings are fine. Hotmail: spam too (English text). Spam hint added to the "Check your email" page. Open: German email text in Supabase (Authentication → Emails → Templates), then retest with hotmail. info@ is marked "not spam", so no longer a valid test inbox.
+5. **Password-reset emails land in spam (S454).** Tested end to end with info@ (Gmail): arrives in 1 s, SPF/DKIM/DMARC all PASS, reset + login work, but it went to spam. Domain settings are fine. Hotmail: Junk with the English text, the German text, and the link on our own domain. Reset via phone works. Members see a spam hint after requesting. Likely sender reputation (unproven); nothing more planned. Setup: feature-rules → Notifications. info@ is marked "not spam", so no longer a valid test inbox.
 6. **Paper-card sync remainders (~12 holders)** — parked pending parent contact. `npx tsx scripts/list-ten-card-no-purchase-date.ts`.
 7. **Retroactive 10-card bookings for 8 athletes (S336)** — `npx tsx scripts/probe-unbooked-whiteboard-athletes.ts`; book via Session Management, check the chip (⚠ = mismatch → TenCardModal → Recalc → Save).
 8. **Old live checks (S338–S372): code + data checked S454, all four in place.** Not viewed on screen. Tabata This has 3 scales but no loads (Load is off on that section).

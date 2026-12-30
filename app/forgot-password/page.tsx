@@ -50,10 +50,7 @@ export default function ForgotPasswordPage() {
             </p>
             <div className='bg-amber-50 border border-amber-200 rounded-lg p-4 mb-6 text-sm text-amber-900'>
               <p className='font-semibold mb-1'>Keine E-Mail erhalten?</p>
-              <p>
-                Bitte schau auch im Spam-Ordner nach. Öffne den Link im selben Browser, in dem du ihn
-                angefordert hast.
-              </p>
+              <p>Bitte schau auch im Spam-Ordner nach.</p>
             </div>
             <Link
               href='/login'
