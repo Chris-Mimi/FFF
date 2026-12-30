@@ -1,13 +1,14 @@
 /**
  * Read-only: exercises whose video can't play inside the app (opens in a new
- * tab instead), grouped by site. Uses the app's own getEmbedUrl check.
+ * tab instead), grouped by site, plus YouTube links that YouTube itself refuses
+ * (deleted, private, embedding off). Uses the app's own getEmbedUrl check.
  *
  * Usage: npx tsx scripts/list-unplayable-videos.ts
  */
 
 import { createClient } from '@supabase/supabase-js';
 import * as dotenv from 'dotenv';
-import { getEmbedUrl } from '../utils/video-helpers';
+import { extractYouTubeId, getEmbedUrl } from '../utils/video-helpers';
 
 dotenv.config({ path: '.env.local' });
 
@@ -44,11 +45,32 @@ async function main() {
   }
 
   const bySite = new Map<string, Row[]>();
+  const add = (site: string, row: Row) => bySite.set(site, [...(bySite.get(site) ?? []), row]);
   for (const row of rows) {
-    if (getEmbedUrl(row.video_url).type !== 'unknown') continue;
-    const site = siteOf(row.video_url);
-    bySite.set(site, [...(bySite.get(site) ?? []), row]);
+    if (getEmbedUrl(row.video_url).type === 'unknown') add(siteOf(row.video_url), row);
   }
+
+  // YouTube links the app understands, but YouTube itself won't play
+  const youtube = rows.filter(r => getEmbedUrl(r.video_url).type === 'youtube');
+  const unchecked: string[] = [];
+  const BATCH = 10;
+  for (let i = 0; i < youtube.length; i += BATCH) {
+    await Promise.all(youtube.slice(i, i + BATCH).map(async row => {
+      const watchUrl = `https://www.youtube.com/watch?v=${extractYouTubeId(row.video_url)}`;
+      try {
+        const res = await fetch(
+          `https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(watchUrl)}`,
+          { signal: AbortSignal.timeout(10000) }
+        );
+        if ([400, 401, 403, 404].includes(res.status)) add(`YouTube refuses to play it, ${res.status}`, row);
+        else if (!res.ok) unchecked.push(`${row.name} (${res.status})`);
+      } catch {
+        unchecked.push(`${row.name} (no answer)`);
+      }
+    }));
+  }
+  console.log(`YouTube links checked: ${youtube.length - unchecked.length} of ${youtube.length}`);
+  if (unchecked.length) console.log(`Not checked: ${unchecked.join(', ')}`);
 
   const shorts = rows.filter(r => getEmbedUrl(r.video_url).isPortrait);
   const total = [...bySite.values()].reduce((sum, list) => sum + list.length, 0);

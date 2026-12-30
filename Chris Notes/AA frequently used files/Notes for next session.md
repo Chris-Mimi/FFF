@@ -37,16 +37,13 @@ Ask Mimi Silvia Maritati (Diapers & Dumbbells?)
 * Ask Claude how good would he be at reading the Planner, Workouts page and planning a workout based on movements we haven't done for a while.
 * Clicking on 10-card should open the 10-card modal in Members
 * Ask Claude about Ionos web hosting etc
-* Start work on security cam video to replace video clips in the app (Devil's press etc)
+* Start work on security cam video to replace video clips in the app (Devil's press etc) - Ask CLaude to give me a list (he already made a script) of clips which won't play in the app without opening in a new page so I can do those first. 
 * Is there a way of republishing all the Workouts in teh app so that the Google Cal entries match exactly? - yes, Claude wrote a script to just change the titles in Google Cal
 * CHECK today's 30.12 workouts to see how they will be ranked
 * Note to self: Courses I paid for to check out: Rick Beato, Ashlee Young, Kononov (stretching, hips etc)
 * Next do a sweep to make sure that any exercises which appear in any WOD/Strength/Skill etc section also appear in the Workout Name. This does NOT mean that the exercise appears in full, I just want to be sure that any movements we did show in the title so I can scan it easily. FOr example, this week we did this workout Name: "Bench Press Negatives, DB Snatch, BJ, WB Shot" then I can see at a glance which main exercises we did when planning or reviewing. I don't need Warm-ups & Cool Downs
 
-<h2>Reset Password</h2>
 
-<p>Follow this link to reset the password for your user:</p>
-<p><a href="{{ .ConfirmationURL }}">Reset Password</a></p>
 
 * At-Risk put the list in order from most recent to least recent attendance
 * 
