@@ -1,0 +1,382 @@
+{
+ "note": "2026 Week 53.1 update: 30.12 10:00 + 18:00 Buy-in + AMRAP x3. Stations: (1) Ski buy-in + GHDHE/Bear Crawl, (2) Row buy-in + T2R/DUs, (3) Bike buy-in + OHS/MC. Buy-in tick = task complete, a number = calories (not completed). Station score = total reps; station 3 converted to rounds+reps (10 OHS + 30 MC = 40/round). St2 'A + B' = T2R scaling + DU scaling ('Rx' alone = both Rx). St3 'load + X' = OHS load (Rx = 25/35) + MC scaling. Rows read in order (board text drifts upward toward the bottom). Neo '30cals' on all three buy-ins = kids target -> complete + note. Chris + Neo not booked -> booked 18:00. Martina 'HR' and Senol 'HPFS' kept as notes.",
+ "sessions": [
+  {
+   "date": "2026-12-30",
+   "time": "10:00",
+   "sectionId": "section-1783856937312-4",
+   "rows": [
+    {
+     "member": "Anja",
+     "reps_result": 90,
+     "task_completed": true
+    },
+    {
+     "member": "Anna Kr",
+     "reps_result": 80,
+     "task_completed": true
+    },
+    {
+     "member": "Julia",
+     "reps_result": 70,
+     "task_completed": true
+    },
+    {
+     "member": "Mimi Hiles",
+     "reps_result": 100,
+     "task_completed": true
+    },
+    {
+     "member": "Wayne",
+     "reps_result": 120,
+     "task_completed": true
+    },
+    {
+     "member": "Lukas",
+     "reps_result": 150,
+     "task_completed": true
+    },
+    {
+     "member": "Thomas Graf",
+     "reps_result": 70,
+     "task_completed": true
+    }
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "time": "10:00",
+   "sectionId": "section-1784124148715",
+   "rows": [
+    {
+     "member": "Anja",
+     "reps_result": 130,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Sc2",
+     "task_completed": true
+    },
+    {
+     "member": "Anna Kr",
+     "reps_result": 80,
+     "scaling_level": "Sc1",
+     "scaling_level_2": "Sc2",
+     "task_completed": true
+    },
+    {
+     "member": "Julia",
+     "reps_result": 120,
+     "scaling_level": "Sc1",
+     "scaling_level_2": "Sc2",
+     "task_completed": true
+    },
+    {
+     "member": "Mimi Hiles",
+     "reps_result": 130,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Rx",
+     "task_completed": true
+    },
+    {
+     "member": "Wayne",
+     "reps_result": 160,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Rx",
+     "task_completed": true
+    },
+    {
+     "member": "Lukas",
+     "reps_result": 126,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Rx",
+     "task_completed": true
+    },
+    {
+     "member": "Thomas Graf",
+     "reps_result": 100,
+     "scaling_level": "Sc1",
+     "scaling_level_2": "Sc2",
+     "task_completed": true
+    }
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "time": "10:00",
+   "sectionId": "section-1784124188874",
+   "rows": [
+    {
+     "member": "Anja",
+     "weight_result": 10,
+     "rounds_result": 2,
+     "reps_result": 0,
+     "scaling_level": "Rx",
+     "calories_result": 32
+    },
+    {
+     "member": "Anna Kr",
+     "weight_result": 7.5,
+     "rounds_result": 2,
+     "reps_result": 5,
+     "scaling_level": "Sc1",
+     "task_completed": true
+    },
+    {
+     "member": "Julia",
+     "weight_result": 10,
+     "rounds_result": 1,
+     "reps_result": 0,
+     "scaling_level": "Rx",
+     "calories_result": 27
+    },
+    {
+     "member": "Mimi Hiles",
+     "weight_result": 25,
+     "rounds_result": 1,
+     "reps_result": 22,
+     "scaling_level": "Rx",
+     "task_completed": true
+    },
+    {
+     "member": "Wayne",
+     "weight_result": 35,
+     "rounds_result": 1,
+     "reps_result": 30,
+     "scaling_level": "Rx",
+     "task_completed": true
+    },
+    {
+     "member": "Lukas",
+     "weight_result": 35,
+     "rounds_result": 1,
+     "reps_result": 10,
+     "scaling_level": "Rx",
+     "task_completed": true
+    },
+    {
+     "member": "Thomas Graf",
+     "weight_result": 30,
+     "rounds_result": 1,
+     "reps_result": 0,
+     "scaling_level": "Rx",
+     "task_completed": true
+    }
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "time": "18:00",
+   "sectionId": "section-1783856937312-4",
+   "rows": [
+    {
+     "member": "Justine",
+     "reps_result": 40,
+     "calories_result": 32
+    },
+    {
+     "member": "Kathrin",
+     "reps_result": 130,
+     "task_completed": true
+    },
+    {
+     "member": "Martina",
+     "reps_result": 80,
+     "task_completed": true
+    },
+    {
+     "member": "Soledad",
+     "reps_result": 80,
+     "task_completed": true
+    },
+    {
+     "member": "Christian Tanner",
+     "reps_result": 80,
+     "task_completed": true
+    },
+    {
+     "member": "Chris Hiles",
+     "reps_result": 80,
+     "task_completed": true,
+     "book": true
+    },
+    {
+     "member": "Neo Blue Hiles",
+     "reps_result": 80,
+     "task_completed": true,
+     "modified": true,
+     "modified_note": "Kids buy-in: 30 cals",
+     "book": true
+    },
+    {
+     "member": "Paul",
+     "reps_result": 90,
+     "task_completed": true
+    },
+    {
+     "member": "Senol",
+     "reps_result": 90,
+     "task_completed": true
+    }
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "time": "18:00",
+   "sectionId": "section-1784124148715",
+   "rows": [
+    {
+     "member": "Justine",
+     "reps_result": 80,
+     "scaling_level": "Sc2",
+     "scaling_level_2": "Sc2",
+     "task_completed": true
+    },
+    {
+     "member": "Kathrin",
+     "reps_result": 80,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Rx",
+     "task_completed": true
+    },
+    {
+     "member": "Martina",
+     "reps_result": 70,
+     "scaling_level": "Sc2",
+     "scaling_level_2": "Sc3",
+     "task_completed": true
+    },
+    {
+     "member": "Soledad",
+     "reps_result": 83,
+     "scaling_level": "Sc1",
+     "scaling_level_2": "Sc2",
+     "task_completed": true
+    },
+    {
+     "member": "Christian Tanner",
+     "reps_result": 60,
+     "scaling_level": "Sc1",
+     "scaling_level_2": "Sc2",
+     "task_completed": true
+    },
+    {
+     "member": "Chris Hiles",
+     "reps_result": 67,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Rx",
+     "task_completed": true,
+     "book": true
+    },
+    {
+     "member": "Neo Blue Hiles",
+     "reps_result": 50,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Sc1",
+     "task_completed": true,
+     "modified": true,
+     "modified_note": "Kids buy-in: 30 cals",
+     "book": true
+    },
+    {
+     "member": "Paul",
+     "reps_result": 90,
+     "scaling_level": "Rx",
+     "scaling_level_2": "Sc2",
+     "task_completed": true
+    },
+    {
+     "member": "Senol",
+     "reps_result": 160,
+     "scaling_level": "Sc2",
+     "scaling_level_2": "Sc2",
+     "task_completed": true
+    }
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "time": "18:00",
+   "sectionId": "section-1784124188874",
+   "rows": [
+    {
+     "member": "Justine",
+     "weight_result": 15,
+     "rounds_result": 1,
+     "reps_result": 0,
+     "scaling_level": "Rx",
+     "task_completed": true
+    },
+    {
+     "member": "Kathrin",
+     "weight_result": 25,
+     "rounds_result": 3,
+     "reps_result": 0,
+     "scaling_level": "Rx",
+     "task_completed": true
+    },
+    {
+     "member": "Martina",
+     "weight_result": 12.5,
+     "rounds_result": 1,
+     "reps_result": 5,
+     "task_completed": true,
+     "modified": true,
+     "modified_note": "12.5kg HR + MC (as written)"
+    },
+    {
+     "member": "Soledad",
+     "weight_result": 7.5,
+     "rounds_result": 1,
+     "reps_result": 23,
+     "scaling_level": "Rx",
+     "calories_result": 29
+    },
+    {
+     "member": "Christian Tanner",
+     "weight_result": 25,
+     "rounds_result": 1,
+     "reps_result": 10,
+     "scaling_level": "Rx",
+     "task_completed": true
+    },
+    {
+     "member": "Chris Hiles",
+     "weight_result": 35,
+     "rounds_result": 1,
+     "reps_result": 28,
+     "scaling_level": "Rx",
+     "task_completed": true,
+     "book": true
+    },
+    {
+     "member": "Neo Blue Hiles",
+     "weight_result": 12.5,
+     "rounds_result": 1,
+     "reps_result": 10,
+     "scaling_level": "Rx",
+     "task_completed": true,
+     "modified": true,
+     "modified_note": "Kids buy-in: 30 cals",
+     "book": true
+    },
+    {
+     "member": "Paul",
+     "weight_result": 35,
+     "rounds_result": 1,
+     "reps_result": 10,
+     "scaling_level": "Rx",
+     "task_completed": true
+    },
+    {
+     "member": "Senol",
+     "weight_result": 30,
+     "rounds_result": 1,
+     "reps_result": 0,
+     "scaling_level": "Sc1",
+     "calories_result": 43,
+     "modified": true,
+     "modified_note": "30kg HPFS (as written)"
+    }
+   ]
+  }
+ ]
+}
