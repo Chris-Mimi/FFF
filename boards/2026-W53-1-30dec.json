@@ -1,5 +1,5 @@
 {
- "note": "2026 Week 53.1 update: 30.12 10:00 + 18:00 Buy-in + AMRAP x3. Stations: (1) Ski buy-in + GHDHE/Bear Crawl, (2) Row buy-in + T2R/DUs, (3) Bike buy-in + OHS/MC. Buy-in tick = task complete, a number = calories (not completed). Station score = total reps; station 3 converted to rounds+reps (10 OHS + 30 MC = 40/round). St2 'A + B' = T2R scaling + DU scaling ('Rx' alone = both Rx). St3 'load + X' = OHS load (Rx = 25/35) + MC scaling. Rows read in order (board text drifts upward toward the bottom). Neo '30cals' on all three buy-ins = kids target -> complete + note. Chris + Neo not booked -> booked 18:00. Martina 'HR' and Senol 'HPFS' kept as notes. Chris corrections: Martina = Heels Raised; Senol = Heels Raised Front Squat. Cody: Forge Benchmark SkiErg 2km 27:20 (estimated from 3km 41:00). Chris (later): Task -> Track on all three sections of both 30.12 wods (checkbox off, track on). Track 1 = buy-in finished under the 4:30 cap, Track 2 = not finished (calories recorded). Existing rows converted in place: 43 x Track 1, 5 x Track 2. (A Task checkbox kept the sections off the athlete leaderboard.) Chris station 2 = 61 (misread as 67).",
+ "note": "2026 Week 53.1 update: 30.12 10:00 + 18:00 Buy-in + AMRAP x3. Stations: (1) Ski buy-in + GHDHE/Bear Crawl, (2) Row buy-in + T2R/DUs, (3) Bike buy-in + OHS/MC. Buy-in tick = task complete, a number = calories (not completed). Station score = total reps; station 3 converted to rounds+reps (10 OHS + 30 MC = 40/round). St2 'A + B' = T2R scaling + DU scaling ('Rx' alone = both Rx). St3 'load + X' = OHS load (Rx = 25/35) + MC scaling. Rows read in order (board text drifts upward toward the bottom). Neo '30cals' on all three buy-ins = kids target -> complete + note. Chris + Neo not booked -> booked 18:00. Martina 'HR' and Senol 'HPFS' kept as notes. Chris corrections: Martina = Heels Raised; Senol = Heels Raised Front Squat. Cody: Forge Benchmark SkiErg 2km 27:20 (estimated from 3km 41:00). Chris (later): Task -> Track on all three sections of both 30.12 wods (checkbox off, track on). Track 1 = buy-in finished under the 4:30 cap, Track 2 = not finished (calories recorded). Existing rows converted in place: 43 x Track 1, 5 x Track 2. (A Task checkbox kept the sections off the athlete leaderboard.) Chris station 2 = 61 (misread as 67). Chris (later): station 3 converted to total reps like stations 1+2 (section Rounds+Reps -> Reps).",
  "sessions": [
   {
    "date": "2026-12-30",
@@ -107,56 +107,49 @@
     {
      "member": "Anja",
      "weight_result": 10,
-     "rounds_result": 2,
-     "reps_result": 0,
+     "reps_result": 80,
      "scaling_level": "Rx",
      "calories_result": 32
     },
     {
      "member": "Anna Kr",
      "weight_result": 7.5,
-     "rounds_result": 2,
-     "reps_result": 5,
+     "reps_result": 85,
      "scaling_level": "Sc1",
      "task_completed": true
     },
     {
      "member": "Julia",
      "weight_result": 10,
-     "rounds_result": 1,
-     "reps_result": 0,
+     "reps_result": 40,
      "scaling_level": "Rx",
      "calories_result": 27
     },
     {
      "member": "Mimi Hiles",
      "weight_result": 25,
-     "rounds_result": 1,
-     "reps_result": 22,
+     "reps_result": 62,
      "scaling_level": "Rx",
      "task_completed": true
     },
     {
      "member": "Wayne",
      "weight_result": 35,
-     "rounds_result": 1,
-     "reps_result": 30,
+     "reps_result": 70,
      "scaling_level": "Rx",
      "task_completed": true
     },
     {
      "member": "Lukas",
      "weight_result": 35,
-     "rounds_result": 1,
-     "reps_result": 10,
+     "reps_result": 50,
      "scaling_level": "Rx",
      "task_completed": true
     },
     {
      "member": "Thomas Graf",
      "weight_result": 30,
-     "rounds_result": 1,
-     "reps_result": 0,
+     "reps_result": 40,
      "scaling_level": "Rx",
      "task_completed": true
     }
@@ -300,24 +293,21 @@
     {
      "member": "Justine",
      "weight_result": 15,
-     "rounds_result": 1,
-     "reps_result": 0,
+     "reps_result": 40,
      "scaling_level": "Rx",
      "task_completed": true
     },
     {
      "member": "Kathrin",
      "weight_result": 25,
-     "rounds_result": 3,
-     "reps_result": 0,
+     "reps_result": 120,
      "scaling_level": "Rx",
      "task_completed": true
     },
     {
      "member": "Martina",
      "weight_result": 12.5,
-     "rounds_result": 1,
-     "reps_result": 5,
+     "reps_result": 45,
      "task_completed": true,
      "modified": true,
      "modified_note": "Heels Raised"
@@ -325,24 +315,21 @@
     {
      "member": "Soledad",
      "weight_result": 7.5,
-     "rounds_result": 1,
-     "reps_result": 23,
+     "reps_result": 63,
      "scaling_level": "Rx",
      "calories_result": 29
     },
     {
      "member": "Christian Tanner",
      "weight_result": 25,
-     "rounds_result": 1,
-     "reps_result": 10,
+     "reps_result": 50,
      "scaling_level": "Rx",
      "task_completed": true
     },
     {
      "member": "Chris Hiles",
      "weight_result": 35,
-     "rounds_result": 1,
-     "reps_result": 28,
+     "reps_result": 68,
      "scaling_level": "Rx",
      "task_completed": true,
      "book": true
@@ -350,8 +337,7 @@
     {
      "member": "Neo Blue Hiles",
      "weight_result": 12.5,
-     "rounds_result": 1,
-     "reps_result": 10,
+     "reps_result": 50,
      "scaling_level": "Rx",
      "task_completed": true,
      "modified": true,
@@ -361,16 +347,14 @@
     {
      "member": "Paul",
      "weight_result": 35,
-     "rounds_result": 1,
-     "reps_result": 10,
+     "reps_result": 50,
      "scaling_level": "Rx",
      "task_completed": true
     },
     {
      "member": "Senol",
      "weight_result": 30,
-     "rounds_result": 1,
-     "reps_result": 0,
+     "reps_result": 40,
      "scaling_level": "Sc1",
      "calories_result": 43,
      "modified": true,
