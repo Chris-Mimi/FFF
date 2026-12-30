@@ -1,0 +1,7 @@
+{
+ "note": "30.12: Cody 3km SkiErg 41:00 instead of WOD -> modified row on the 18:00 station-1 section (Ski buy-in), booked per board. No 3km SkiErg Forge Benchmark exists (1/2/5km only).",
+ "sessions": [
+  { "date": "2026-12-30", "time": "18:00", "sectionId": "section-1783856937312-4",
+   "rows": [ { "member": "Cody Sky Hiles", "modified": true, "modified_note": "3km SkiErg 41:00 instead of WOD", "book": true } ]}
+ ]
+}
