@@ -50,17 +50,17 @@ First action: `git pull` + branch housekeeping, then ask Chris what's next — n
 ## 📋 Next Steps
 
 **Recurring**
-1. **Whiteboard** — entered through 28.12 (53.1). Next boards when Chris uploads.
+1. **Whiteboard** — entered through 29.12 (53.1), checked in the database S454. Next boards when Chris uploads.
 2. **Sunday Wellpass sync (Chris):** `/coach/members` → Wellpass → Sync from Excel before sessions go live. Skim `blocks_applied`/`blocks_cleared`.
 3. **3-monthly Planner + workout-name audit — next due end of Jan 2027**, then end Apr, Jul, Oct. Remind Chris at the first session after that date. Commands: feature-rules → "Workouts, names & calendar". Last done: Oct 2026 (Planner S426–S428, workout names S429, RM-testing names S432) → first run `--since 2026-10-30`.
 4. **Split Times / historical benchmark scores:** Chris asks or dictates → I run the import.
 
 **Backlog**
 
-5. **SPF/DKIM/DMARC + password-reset test (S297)** — Resend → Domains should be all ✅, then test a reset end to end.
+5. **Password-reset emails land in spam (S454).** Tested end to end with info@ (Gmail): arrives in 1 s, SPF/DKIM/DMARC all PASS, reset + login work, but it went to spam. Domain settings are fine. Hotmail: spam too (English text). Spam hint added to the "Check your email" page. Open: German email text in Supabase (Authentication → Emails → Templates), then retest with hotmail. info@ is marked "not spam", so no longer a valid test inbox.
 6. **Paper-card sync remainders (~12 holders)** — parked pending parent contact. `npx tsx scripts/list-ten-card-no-purchase-date.ts`.
 7. **Retroactive 10-card bookings for 8 athletes (S336)** — `npx tsx scripts/probe-unbooked-whiteboard-athletes.ts`; book via Session Management, check the chip (⚠ = mismatch → TenCardModal → Recalc → Save).
-8. **Old live checks — ask once whether to check or drop:** S372 Logbook multi-scale (20.02.26 17:15 "Tabata This" shows 3 scales + loads) · S371 athlete Benchmarks leaderboard (Best + Last, default Last) · S341 Planner `[ All | RM Testing only ]` · S338 AKBS Deadlift "WOD Pt.3" (Chris 47/20 above Madeleine 48/12).
+8. **Old live checks (S338–S372): code + data checked S454, all four in place.** Not viewed on screen. Tabata This has 3 scales but no loads (Load is off on that section).
 9. **i18n DE/EN (next-intl)** — for commercialization, ~1 day. Stop adding inline German until then.
 10. **Low-priority code:** score-entry API ignores `members.status` (S289) · test-push endpoint doesn't clean 410s (S292) · `fetchWODs` error logging shows `{}` (S322) · anon-key diagnostic scripts (S323) · iPhone `readOnly` search hack in `components/coach/SearchPanel.tsx` (S282) · countdown (amber 2h / red 30m) and Statistics chip dimming (10%/30%) if anyone complains.
 11. **Only if Chris asks:** delete the 5 "(ex)" Split Times scores · X-on-grouped-exercise warning · tidy Box Jump + Squat Box Jump (no group) · confirm/undo guard for copy-over of a published single-session WOD · deeper pale palette picks (`#C2DFFF`,`#F4CDE0`,`#E8F86D`) · chip noise from naming variants ("Pull-up"/"Pull-ups"): fix names, not code · back-fill the S436 history file.
