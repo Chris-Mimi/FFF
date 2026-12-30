@@ -116,14 +116,8 @@ function extractLeaderboardItems(wod: WodData): LeaderboardItem[] {
   const items: LeaderboardItem[] = [];
 
   wod.sections.forEach((section, sectionIndex) => {
-    // Skip Task-checkbox-only sections — personal tracking, nothing to rank. A section that
-    // also scores something (e.g. a Buy-in Task + AMRAP reps) still gets its leaderboard entry.
-    const sfAll = section.scoring_fields;
-    if (sfAll?.checkbox) {
-      const scoreKeys = ['time', 'max_time', 'rounds_reps', 'reps', 'load', 'calories', 'metres'] as const;
-      const rankable = scoreKeys.some(k => (sfAll as Record<string, boolean | undefined>)[k]);
-      if (!rankable) return;
-    }
+    // Skip sections with Task checkbox — these are for personal tracking, not leaderboard
+    if (section.scoring_fields?.checkbox) return;
 
     // Lifts
     if (section.lifts?.length) {
