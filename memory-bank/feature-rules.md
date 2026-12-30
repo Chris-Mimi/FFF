@@ -37,6 +37,7 @@
 - **Full card in the release window (S431):** release time to midnight on release day, card with `remaining − open waitlist ≤ 0` → 402 "buy a card or talk to Chris or Mimi". One-over allowance applies the rest of the week.
 - **Messages (S431):** "Weitere Buchungen sind erst mit einer neuen 10er-Karte möglich." belongs on the LAST-session message; the over-1 message = buy a card or talk to Chris or Mimi. ("schreib uns" wording aligned in S436, `5331f61`.)
 - **Kids 10-Card (S435):** `create-checkout` picks 10card / 10card_kids server-side (household card's `buyProduct`, else holder `isMinor`). Payment tab offers the Kids card FOR each own child <18 (`memberId` = child). Webhook notes say "Bought in app — …". The Book-page buy link only appears inside a full/expired/≤2-left warning → a child's first card can only be bought on the Payment tab.
+- **Football sessions (E Jugend, Thursday 17:25/17:35) never count on 10-cards (Chris, S455).** They are only his record of the drills; names on them need no bookings. `probe-unbooked-whiteboard-athletes.ts` still lists them — ignore those hits.
 - **"Share a card…"** lists paper-card holders too (no purchase date).
 - **`ten_card_purchase_date` can be null (S411, 19 of 75 holders)** — new code touching card windows must handle it. The chip falls back to "today onwards".
 - **−1/10 after a renewal (S416):** old card filled by future bookings → negative offset; an in-time cancel shows −1. Numbers right, display odd. Tidy offered, not asked for.

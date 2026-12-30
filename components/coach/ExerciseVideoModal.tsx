@@ -23,7 +23,11 @@ export default function ExerciseVideoModal({
   const [isMobile, setIsMobile] = useState(false);
 
   // Modal size and position state
-  const [modalSize, setModalSize] = useState({ width: 800, height: 600 });
+  // Upright (Shorts) and landscape videos each keep their own window size
+  const { type, embedUrl, isPortrait } = getEmbedUrl(videoUrl);
+  const [landscapeSize, setLandscapeSize] = useState({ width: 800, height: 600 });
+  const [portraitSize, setPortraitSize] = useState({ width: 412, height: 760 });
+  const modalSize = isPortrait ? portraitSize : landscapeSize;
   const [modalPos, setModalPos] = useState({ top: 100, left: 400 });
   const [isDragging, setIsDragging] = useState(false);
   const [isResizing, setIsResizing] = useState(false);
@@ -41,14 +45,19 @@ export default function ExerciseVideoModal({
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  // Process video URL
-  const { type, embedUrl } = getEmbedUrl(videoUrl);
-
   // Center modal on first open
   useEffect(() => {
     if (isOpen) {
-      const centerX = Math.max(0, (window.innerWidth - modalSize.width) / 2);
-      const centerY = Math.max(0, (window.innerHeight - modalSize.height) / 2);
+      let { width, height } = modalSize;
+      // Shrink an upright window that is taller than the screen, keeping 9:16
+      // for the video itself (84px = header + padding, 32px = side padding)
+      if (isPortrait && height > window.innerHeight - 40) {
+        height = Math.max(400, window.innerHeight - 40);
+        width = Math.max(300, Math.round(((height - 84) * 9) / 16) + 32);
+        setPortraitSize({ width, height });
+      }
+      const centerX = Math.max(0, (window.innerWidth - width) / 2);
+      const centerY = Math.max(0, (window.innerHeight - height) / 2);
       setModalPos({ top: centerY, left: centerX });
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -141,10 +150,11 @@ export default function ExerciseVideoModal({
         const deltaX = e.clientX - resizeStart.x;
         const deltaY = e.clientY - resizeStart.y;
 
-        const newWidth = Math.max(600, Math.min(1400, resizeStart.width + deltaX));
+        const newWidth = Math.max(isPortrait ? 300 : 600, Math.min(1400, resizeStart.width + deltaX));
         const newHeight = Math.max(400, Math.min(900, resizeStart.height + deltaY));
 
-        setModalSize({ width: newWidth, height: newHeight });
+        const setSize = isPortrait ? setPortraitSize : setLandscapeSize;
+        setSize({ width: newWidth, height: newHeight });
       };
       const handleMouseUp = () => setIsResizing(false);
       document.addEventListener('mousemove', handleMouseMove);
@@ -154,7 +164,7 @@ export default function ExerciseVideoModal({
         document.removeEventListener('mouseup', handleMouseUp);
       };
     }
-  }, [isDragging, isResizing, dragStart, resizeStart]);
+  }, [isDragging, isResizing, dragStart, resizeStart, isPortrait]);
 
   if (!isOpen) return null;
   if (typeof document === 'undefined') return null;

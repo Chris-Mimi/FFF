@@ -8,6 +8,8 @@ export type VideoType = 'youtube' | 'video' | 'unknown';
 export interface VideoInfo {
   type: VideoType;
   embedUrl: string;
+  /** Upright 9:16 video (YouTube Shorts) */
+  isPortrait?: boolean;
 }
 
 /**
@@ -37,15 +39,13 @@ export function getEmbedUrl(url: string): VideoInfo {
     try {
       const urlObj = new URL(urlString);
 
-      // Check for 't' parameter (e.g., t=77s, t=1m30s, t=77)
+      // Check for 't' parameter (e.g., t=77s, t=1m30s, t=2m, t=1h2m, t=77)
       const tParam = urlObj.searchParams.get('t');
       if (tParam) {
-        // Parse formats: 77s, 1m30s, 77 (plain seconds)
-        const match = tParam.match(/(?:(\d+)m)?(?:(\d+)s?)?/);
+        const match = tParam.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/);
         if (match) {
-          const minutes = parseInt(match[1] || '0');
-          const seconds = parseInt(match[2] || tParam); // Fallback to plain number
-          return minutes * 60 + seconds;
+          const [hours, minutes, seconds] = match.slice(1).map(part => parseInt(part || '0'));
+          return hours * 3600 + minutes * 60 + seconds;
         }
       }
 
@@ -61,11 +61,12 @@ export function getEmbedUrl(url: string): VideoInfo {
   };
 
   // YouTube detection - supports multiple URL formats
-  // Formats: youtube.com/watch?v=ID, youtu.be/ID, youtube.com/embed/ID
+  // Formats: youtube.com/watch?v=ID, youtu.be/ID, youtube.com/embed/ID, youtube.com/shorts/ID
   const youtubePatterns = [
     /(?:youtube\.com\/watch\?v=)([^&\n?#]+)/,
     /(?:youtu\.be\/)([^&\n?#]+)/,
     /(?:youtube\.com\/embed\/)([^&\n?#]+)/,
+    /(?:youtube\.com\/shorts\/)([^&\n?#/]+)/,
   ];
 
   for (const pattern of youtubePatterns) {
@@ -83,6 +84,7 @@ export function getEmbedUrl(url: string): VideoInfo {
       return {
         type: 'youtube',
         embedUrl,
+        isPortrait: /youtube\.com\/shorts\//.test(url),
       };
     }
   }
@@ -116,6 +118,7 @@ export function extractYouTubeId(url: string): string | null {
     /(?:youtube\.com\/watch\?v=)([^&\n?#]+)/,
     /(?:youtu\.be\/)([^&\n?#]+)/,
     /(?:youtube\.com\/embed\/)([^&\n?#]+)/,
+    /(?:youtube\.com\/shorts\/)([^&\n?#/]+)/,
   ];
 
   for (const pattern of patterns) {

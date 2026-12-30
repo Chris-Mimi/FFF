@@ -28,10 +28,10 @@
 
 _Rewritten (not added to) at every close._
 
-First action: `git pull` + branch housekeeping, then **make YouTube Shorts play inside the app (Chris said yes, S454).**
-- **Shorts:** 30 exercises use `youtube.com/shorts/ID` (one with `?si=`). `getEmbedUrl` in `utils/video-helpers.ts` doesn't know that form → `components/coach/ExerciseVideoModal.tsx` (its only user) shows "Unable to load video". Add `/shorts/` to both pattern lists there; Shorts are upright, so check how they fit the window. The other 45 unsupported links (Facebook, Catalyst, Drive, TikTok, camera) stay "open in new tab".
-- Same file, small: `t=2m` is read as 122 s, `1h…` is ignored. No current exercise uses either.
-- **Ask Chris once:** (1) do the Thursday 17:25/17:35 sessions count against 10-cards? (2) is "Robert" (26.12.25, 02.10.26) Robert Miff, and does either count on a card? (3) does Edit Benchmark scroll on the phone? (4) line 5 of the reset email replaced in Supabase?
+First action: `git pull` + branch housekeeping.
+- **Shorts play in the app (S455)**, upright window on desktop; `t=2m` / `1h2m` start times fixed. Not yet seen on screen by Chris. Two fail on YouTube's side: Deficit Pendlay Row (404), Pallof Press 5 Overhead (403).
+- **Chris is replacing the 45 videos that can't play in the app** (Facebook, Catalyst, gym camera, Drive, TikTok) with his own clips. Current list: `npx tsx scripts/list-unplayable-videos.ts`. Burpee Lateral over KB/DB is a Google search link to YouTube video AQ9APLXYOV4 — swap offered, not confirmed.
+- **Answered by Chris (S455):** football sessions never count on 10-cards (feature-rules → 10-cards) · "Robert" = Robert Miff, paid cash, nothing to do until he returns · Edit Benchmark scrolls on the phone · reset email line 5 replaced.
 - **Asked in S453, not answered (don't re-ask):** Custom Movements groups switch on/off properly, Planner groups unchanged? (S452, checked by script only.)
 
 ---
@@ -60,7 +60,7 @@ First action: `git pull` + branch housekeeping, then **make YouTube Shorts play 
 
 5. **Password-reset emails land in spam (S454).** Tested end to end with info@ (Gmail): arrives in 1 s, SPF/DKIM/DMARC all PASS, reset + login work, but it went to spam. Domain settings are fine. Hotmail: Junk with the English text, the German text, and the link on our own domain. Reset via phone works. Members see a spam hint after requesting. Likely sender reputation (unproven); nothing more planned. Setup: feature-rules → Notifications. info@ is marked "not spam", so no longer a valid test inbox.
 6. **Paper-card sync remainders (~12 holders)** — parked pending parent contact. `npx tsx scripts/list-ten-card-no-purchase-date.ts`.
-7. **Retroactive 10-card bookings (S336)** — checked S454: 28 hits, probably none real (the script matches first names only; party, trials, unbooked Thursday sessions). Close it once Chris answers Kickoff questions 1 + 2.
+7. **Retroactive 10-card bookings (S336)** — checked S454: **closed S455**, nothing to book: 16 football, 2 Robert Miff (cash), 10 party/trials. Drop at the next close.
 8. **Old live checks (S338–S372): done S454** (code + data, not viewed on screen). Drop at the next close.
 9. **i18n DE/EN (next-intl)** — for commercialization, ~1 day. Stop adding inline German until then.
 10. **Low-priority code:** score-entry API ignores `members.status` (S289) · test-push endpoint doesn't clean 410s (S292) · `fetchWODs` error logging shows `{}` (S322) · anon-key diagnostic scripts (S323) · iPhone `readOnly` search hack in `components/coach/SearchPanel.tsx` (S282) · countdown (amber 2h / red 30m) and Statistics chip dimming (10%/30%) if anyone complains.
