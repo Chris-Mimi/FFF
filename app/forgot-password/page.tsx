@@ -45,9 +45,16 @@ export default function ForgotPasswordPage() {
               <Mail size={24} className='text-[#178da6]' />
             </div>
             <h2 className='text-xl font-semibold text-gray-900 mb-2'>Check your email</h2>
-            <p className='text-gray-600 mb-6'>
+            <p className='text-gray-600 mb-4'>
               We sent a password reset link to <span className='font-medium'>{email}</span>
             </p>
+            <div className='bg-amber-50 border border-amber-200 rounded-lg p-4 mb-6 text-sm text-amber-900'>
+              <p className='font-semibold mb-1'>Keine E-Mail erhalten?</p>
+              <p>
+                Bitte schau auch im Spam-Ordner nach. Öffne den Link im selben Browser, in dem du ihn
+                angefordert hast.
+              </p>
+            </div>
             <Link
               href='/login'
               className='inline-flex items-center gap-2 text-[#178da6] hover:text-[#14758c] font-medium'
