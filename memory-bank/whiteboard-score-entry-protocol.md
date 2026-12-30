@@ -74,6 +74,7 @@ So when replicating it by script, **always write BOTH tables together, as one un
    - **Zoom per cell.** For the values actually written, read a cropped/zoomed region of each number, not the whole-board image — digit accuracy is much higher.
    - **Flag confusable tails.** Any last digit that could be 0-or-5 gets a ⚠️ even when I think I know it — these are the silent failures.
    - **Chris's `7` is ALWAYS crossed (European crossbar).** An angular top-stroke digit *without* a crossbar is a **`1`**, not a 7 (S396: read Leah "6+1" as "6+7", AnneS "7+1" as "7+7" — the leading 7s had crossbars, the trailing 1s did not). **Never list a 1-vs-7 as uncertain in the report** (S423, Chris: "there's no reason to mistake a 1 for a 7") — no crossbar = 1, decide and move on.
+     **Repeat offence (W53.1, 30.12):** read Chris's "61" as "67" on a small, low-res board photo. On a blurry or tiny digit, zoom the cell and look for the crossbar *before* deciding; if you can't see a crossbar, it is a `1`. Never default to 7.
    - **Cross-check vs history.** Compare each registered athlete's new lift to their existing `lift_records` range; flag anything out of range. (Note: the 1RM ≥ 3RM check is necessary but NOT sufficient — 45 ≥ 37.5 looked valid.)
    - Ask Chris to verify the ⚠️ cells **against the photo**, not just by reading my table (a plausible number rubber-stamps too easily).
    - **Decimals are dots** (Chris writes `37.5`, never a comma). Board-writing tips Chris follows: `Chris Notes/Forge app documentation/Whiteboard writing tips.md`.

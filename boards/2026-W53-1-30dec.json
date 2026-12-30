@@ -1,5 +1,5 @@
 {
- "note": "2026 Week 53.1 update: 30.12 10:00 + 18:00 Buy-in + AMRAP x3. Stations: (1) Ski buy-in + GHDHE/Bear Crawl, (2) Row buy-in + T2R/DUs, (3) Bike buy-in + OHS/MC. Buy-in tick = task complete, a number = calories (not completed). Station score = total reps; station 3 converted to rounds+reps (10 OHS + 30 MC = 40/round). St2 'A + B' = T2R scaling + DU scaling ('Rx' alone = both Rx). St3 'load + X' = OHS load (Rx = 25/35) + MC scaling. Rows read in order (board text drifts upward toward the bottom). Neo '30cals' on all three buy-ins = kids target -> complete + note. Chris + Neo not booked -> booked 18:00. Martina 'HR' and Senol 'HPFS' kept as notes. Chris corrections: Martina = Heels Raised; Senol = Heels Raised Front Squat. Cody: Forge Benchmark SkiErg 2km 27:20 (estimated from 3km 41:00). Chris (later): Task -> Track on all three sections of both 30.12 wods (checkbox off, track on). Track 1 = buy-in finished under the 4:30 cap, Track 2 = not finished (calories recorded). Existing rows converted in place: 43 x Track 1, 5 x Track 2. (A Task checkbox kept the sections off the athlete leaderboard.)",
+ "note": "2026 Week 53.1 update: 30.12 10:00 + 18:00 Buy-in + AMRAP x3. Stations: (1) Ski buy-in + GHDHE/Bear Crawl, (2) Row buy-in + T2R/DUs, (3) Bike buy-in + OHS/MC. Buy-in tick = task complete, a number = calories (not completed). Station score = total reps; station 3 converted to rounds+reps (10 OHS + 30 MC = 40/round). St2 'A + B' = T2R scaling + DU scaling ('Rx' alone = both Rx). St3 'load + X' = OHS load (Rx = 25/35) + MC scaling. Rows read in order (board text drifts upward toward the bottom). Neo '30cals' on all three buy-ins = kids target -> complete + note. Chris + Neo not booked -> booked 18:00. Martina 'HR' and Senol 'HPFS' kept as notes. Chris corrections: Martina = Heels Raised; Senol = Heels Raised Front Squat. Cody: Forge Benchmark SkiErg 2km 27:20 (estimated from 3km 41:00). Chris (later): Task -> Track on all three sections of both 30.12 wods (checkbox off, track on). Track 1 = buy-in finished under the 4:30 cap, Track 2 = not finished (calories recorded). Existing rows converted in place: 43 x Track 1, 5 x Track 2. (A Task checkbox kept the sections off the athlete leaderboard.) Chris station 2 = 61 (misread as 67).",
  "sessions": [
   {
    "date": "2026-12-30",
@@ -260,7 +260,7 @@
     },
     {
      "member": "Chris Hiles",
-     "reps_result": 67,
+     "reps_result": 61,
      "scaling_level": "Rx",
      "scaling_level_2": "Rx",
      "task_completed": true,
