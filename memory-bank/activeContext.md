@@ -1,7 +1,7 @@
 # Active Context
 
-**Version:** 320
-**Updated:** 2026-12-29 (Session 453 — Opus 5.6, Mac. This file trimmed; feature rules moved to `memory-bank/feature-rules.md`.)
+**Version:** 321
+**Updated:** 2026-12-30 (Session 454 — Opus 5.6, Mac. Password-reset emails, Edit Benchmark scrolling.)
 
 **Keep this file under ~120 lines:** only what is true and needed NOW. How a feature behaves / landmines → `feature-rules.md`. What a session did → `project-history/`. Hard rules → `claude-rules.md`.
 
@@ -28,20 +28,21 @@
 
 _Rewritten (not added to) at every close._
 
-First action: `git pull` + branch housekeeping, then ask Chris what's next — no carry-over task.
-- **First session on the trimmed layout (S453):** this file no longer holds the landmines → open the matching section of `feature-rules.md` before touching a feature.
-- **Asked at S453 start, not answered (don't re-ask every session):** do the groups in Workouts → Custom Movements switch on/off properly, and do the Planner groups look the same as before? (S452, checked by script only.)
-- **Offered in S453, not picked up:** a plain-language `FEATURES.md` like the piano project's · checking `utils/video-helpers.ts` for the start-time bugs the piano project fixed in its copy (e.g. `t=2m`).
+First action: `git pull` + branch housekeeping, then **make YouTube Shorts play inside the app (Chris said yes, S454).**
+- **Shorts:** 30 exercises use `youtube.com/shorts/ID` (one with `?si=`). `getEmbedUrl` in `utils/video-helpers.ts` doesn't know that form → `components/coach/ExerciseVideoModal.tsx` (its only user) shows "Unable to load video". Add `/shorts/` to both pattern lists there; Shorts are upright, so check how they fit the window. The other 45 unsupported links (Facebook, Catalyst, Drive, TikTok, camera) stay "open in new tab".
+- Same file, small: `t=2m` is read as 122 s, `1h…` is ignored. No current exercise uses either.
+- **Ask Chris once:** (1) do the Thursday 17:25/17:35 sessions count against 10-cards? (2) is "Robert" (26.12.25, 02.10.26) Robert Miff, and does either count on a card? (3) does Edit Benchmark scroll on the phone? (4) line 5 of the reset email replaced in Supabase?
+- **Asked in S453, not answered (don't re-ask):** Custom Movements groups switch on/off properly, Planner groups unchanged? (S452, checked by script only.)
 
 ---
 
 ## 📍 Last 5 Sessions
 
+- **S454 (30.12, Mac)** — Reset emails: new `/auth/reset` page works on any device (`254ed7a`), German text, spam hint; still land in Junk. Edit Benchmark scrolls on phones (`71a979a`). 29.12 scores + old checks verified.
 - **S453 (29.12, Mac)** — activeContext trimmed 324 → ~100 lines, `feature-rules.md` created (`1f45283`); advice for the piano project given as a paste-in message. Docs only.
 - **S452 (28/29.12, Mac)** — Workouts → Custom Movements mirrors the Planner groups (`e134968`); all 49 benchmarks checked, ticks fixed on 4; Wellpass W1–W52 = 0 differences.
 - **S451 (28.12, Mac)** — Benchmark exercises show in Movement Info and count in Workouts (`923380b`, `e68da9e`, `bd6de01`).
 - **S450 (26.12, Mac)** — Benchmark text in the publish preview (`8b413d2`).
-- **S449 (22.12, Mac)** — Exercise descriptions complete + review file.
 
 **Older:** `project-history/`. No file exists for S436 (`5331f61`…`6df3caf`), S442 (phone: whiteboard 50.1–51.1) and S445 (`f0570a7`, `4c7b576`).
 
@@ -59,8 +60,8 @@ First action: `git pull` + branch housekeeping, then ask Chris what's next — n
 
 5. **Password-reset emails land in spam (S454).** Tested end to end with info@ (Gmail): arrives in 1 s, SPF/DKIM/DMARC all PASS, reset + login work, but it went to spam. Domain settings are fine. Hotmail: Junk with the English text, the German text, and the link on our own domain. Reset via phone works. Members see a spam hint after requesting. Likely sender reputation (unproven); nothing more planned. Setup: feature-rules → Notifications. info@ is marked "not spam", so no longer a valid test inbox.
 6. **Paper-card sync remainders (~12 holders)** — parked pending parent contact. `npx tsx scripts/list-ten-card-no-purchase-date.ts`.
-7. **Retroactive 10-card bookings for 8 athletes (S336)** — `npx tsx scripts/probe-unbooked-whiteboard-athletes.ts`; book via Session Management, check the chip (⚠ = mismatch → TenCardModal → Recalc → Save).
-8. **Old live checks (S338–S372): code + data checked S454, all four in place.** Not viewed on screen. Tabata This has 3 scales but no loads (Load is off on that section).
+7. **Retroactive 10-card bookings (S336)** — checked S454: 28 hits, probably none real (the script matches first names only; party, trials, unbooked Thursday sessions). Close it once Chris answers Kickoff questions 1 + 2.
+8. **Old live checks (S338–S372): done S454** (code + data, not viewed on screen). Drop at the next close.
 9. **i18n DE/EN (next-intl)** — for commercialization, ~1 day. Stop adding inline German until then.
 10. **Low-priority code:** score-entry API ignores `members.status` (S289) · test-push endpoint doesn't clean 410s (S292) · `fetchWODs` error logging shows `{}` (S322) · anon-key diagnostic scripts (S323) · iPhone `readOnly` search hack in `components/coach/SearchPanel.tsx` (S282) · countdown (amber 2h / red 30m) and Statistics chip dimming (10%/30%) if anyone complains.
 11. **Only if Chris asks:** delete the 5 "(ex)" Split Times scores · X-on-grouped-exercise warning · tidy Box Jump + Squat Box Jump (no group) · confirm/undo guard for copy-over of a published single-session WOD · deeper pale palette picks (`#C2DFFF`,`#F4CDE0`,`#E8F86D`) · chip noise from naming variants ("Pull-up"/"Pull-ups"): fix names, not code · back-fill the S436 history file.
