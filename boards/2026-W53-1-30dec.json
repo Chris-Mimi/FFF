@@ -1,5 +1,5 @@
 {
- "note": "2026 Week 53.1 update: 30.12 10:00 + 18:00 Buy-in + AMRAP x3. Stations: (1) Ski buy-in + GHDHE/Bear Crawl, (2) Row buy-in + T2R/DUs, (3) Bike buy-in + OHS/MC. Buy-in tick = task complete, a number = calories (not completed). Station score = total reps; station 3 converted to rounds+reps (10 OHS + 30 MC = 40/round). St2 'A + B' = T2R scaling + DU scaling ('Rx' alone = both Rx). St3 'load + X' = OHS load (Rx = 25/35) + MC scaling. Rows read in order (board text drifts upward toward the bottom). Neo '30cals' on all three buy-ins = kids target -> complete + note. Chris + Neo not booked -> booked 18:00. Martina 'HR' and Senol 'HPFS' kept as notes. Chris corrections: Neo OHS 7.5kg; Martina = Heels Raised; Senol = Heels Raised Front Squat. Cody: Forge Benchmark SkiErg 2km 27:20 (estimated from 3km 41:00).",
+ "note": "2026 Week 53.1 update: 30.12 10:00 + 18:00 Buy-in + AMRAP x3. Stations: (1) Ski buy-in + GHDHE/Bear Crawl, (2) Row buy-in + T2R/DUs, (3) Bike buy-in + OHS/MC. Buy-in tick = task complete, a number = calories (not completed). Station score = total reps; station 3 converted to rounds+reps (10 OHS + 30 MC = 40/round). St2 'A + B' = T2R scaling + DU scaling ('Rx' alone = both Rx). St3 'load + X' = OHS load (Rx = 25/35) + MC scaling. Rows read in order (board text drifts upward toward the bottom). Neo '30cals' on all three buy-ins = kids target -> complete + note. Chris + Neo not booked -> booked 18:00. Martina 'HR' and Senol 'HPFS' kept as notes. Chris corrections: Martina = Heels Raised; Senol = Heels Raised Front Squat. Cody: Forge Benchmark SkiErg 2km 27:20 (estimated from 3km 41:00).",
  "sessions": [
   {
    "date": "2026-12-30",
@@ -349,7 +349,7 @@
     },
     {
      "member": "Neo Blue Hiles",
-     "weight_result": 7.5,
+     "weight_result": 12.5,
      "rounds_result": 1,
      "reps_result": 10,
      "scaling_level": "Rx",
