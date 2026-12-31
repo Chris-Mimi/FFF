@@ -145,6 +145,7 @@ Writing a "for time" workout means guessing how long it will take — and a time
 
 - **Exercise library management** — add, edit, and organise exercises across 8 categories with equipment, body parts, and difficulty tagging
 - **Exercise video links** — attach demonstration and form videos (YouTube or direct) to exercises in the library. Linked videos are automatically surfaced in the workout builder's Movement Info bar whenever those exercises appear in a workout
+- **My Videos** — a coach-only section on the Refs page listing every exercise clip the gym filmed itself: polished showcase videos and quick gym-camera clips, kept apart. Each entry opens the video at exactly the right moment, inside the app, and the tutorial it replaced is still one click away
 - **Programming notes** — markdown-based coaching journal with folder organisation
 - **Resource library** — store links to form videos, articles, and equipment guides for quick reference
 - **Naming conventions** — define your gym's terminology and abbreviations

@@ -1,7 +1,7 @@
 # Active Context
 
-**Version:** 322
-**Updated:** 2026-12-31 (Session 455 — Opus 5.6, Mac. YouTube Shorts in the app, first 10 own exercise clips.)
+**Version:** 323
+**Updated:** 2027-01-01 (Session 456 — Opus 5.6, Mac. Own showcase videos linked, My Videos on the Refs page.)
 
 **Keep this file under ~120 lines:** only what is true and needed NOW. How a feature behaves / landmines → `feature-rules.md`. What a session did → `project-history/`. Hard rules → `claude-rules.md`.
 
@@ -28,21 +28,22 @@
 
 _Rewritten (not added to) at every close._
 
-First action: `git pull` + branch housekeeping (`ccr-f32f7783-ra6i81` is back from the 30.12 phone session; nothing unmerged on 31.12).
-1. **Exercise clips, batch 2** when Chris has clips on the timeline. Follow feature-rules → "Exercise videos (own clips)". Batch 1 (10 dumbbell clips) is live; 46 of 47 left on the tick list.
-- **Confirmed by Chris (S456, 31.12):** a new own clip and a Shorts video both play fine in the app.
-- **Showcase videos (S456, in progress):** Chris sends Canon videos with start times, I link them. 10 videos listed so far. Replaced links go into that list BEFORE overwriting (hard rule in feature-rules). Rows marked "not linked yet" wait for Chris's OK (replace or create); next video when Chris sends it.
+First action: `git pull` + branch housekeeping. Then read feature-rules → "Exercise videos (own clips)" before any video work.
+1. **Showcase videos (ongoing):** Chris sends a Canon video with start times, I link them. 10 videos done, all rows linked. Scripts in `scripts/video-clips/` (`titles`, `dates`, `match`, `link-empty`, `replace`, `create-many`). Per video: old link into the list BEFORE overwriting → write → `node scripts/build-video-list-page.mjs` → commit + push, otherwise My Videos in the app stays old.
+2. **Security-cam clips, batch 2** when Chris has clips on the timeline. 46 of 47 left on the tick list.
+- **Ask once:** does My Videos on the Refs page work for him (live since 01.01., clicks not yet confirmed)?
+- **Landmine:** the list has 23 replaced links that exist nowhere else. Never rebuild it from the database.
 - **Asked in S453, not answered (don't re-ask):** Custom Movements groups switch on/off properly, Planner groups unchanged? (S452, checked by script only.)
 
 ---
 
 ## 📍 Last 5 Sessions
 
+- **S456 (31.12/01.01, Mac)** — 10 own showcase videos linked by start time, 18 new exercises, AKA names in 9 descriptions; list of own + replaced videos, also as My Videos on the Refs page (`6962730`).
 - **S455 (30/31.12, Mac)** — Shorts play in the app (`2fac066`); list of 47 videos to replace; first 10 own clips live, DB Reverse Lunge added; 30.12 scores verified.
 - **S454 (30.12, Mac)** — Reset emails: new `/auth/reset` page works on any device (`254ed7a`), German text, spam hint; still land in Junk. Edit Benchmark scrolls on phones (`71a979a`). 29.12 scores + old checks verified.
 - **S453 (29.12, Mac)** — activeContext trimmed 324 → ~100 lines, `feature-rules.md` created (`1f45283`); advice for the piano project given as a paste-in message. Docs only.
 - **S452 (28/29.12, Mac)** — Workouts → Custom Movements mirrors the Planner groups (`e134968`); all 49 benchmarks checked, ticks fixed on 4; Wellpass W1–W52 = 0 differences.
-- **S451 (28.12, Mac)** — Benchmark exercises show in Movement Info and count in Workouts (`923380b`, `e68da9e`, `bd6de01`).
 
 **Older:** `project-history/`. No file exists for S436 (`5331f61`…`6df3caf`), S442 (phone: whiteboard 50.1–51.1) and S445 (`f0570a7`, `4c7b576`).
 
