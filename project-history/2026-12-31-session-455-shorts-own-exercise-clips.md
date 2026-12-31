@@ -18,7 +18,7 @@ Chris is replacing the 47 videos that can't play in the app, and later all YouTu
 
 ## Database changes (all approved by Chris, backup first)
 - Renamed to "DB Double Hang **Power** Clean to Overhead" (code `db-double-hang-clean-to-oh` unchanged; no workout used the name).
-- New exercise "DB Reverse Lunge" with description. **Missed: not in a Planner group yet.**
+- New exercise "DB Reverse Lunge" with description. Added to the Planner group "Lunges & Carries" after the close (missed at first).
 - `video_url` written for 10 exercises, read back 10/10. All 10 clips accepted by YouTube for embedding. Playback in the app not checked by me.
 
 | Exercise | Old link | New clip |

@@ -29,8 +29,7 @@
 _Rewritten (not added to) at every close._
 
 First action: `git pull` + branch housekeeping (`ccr-f32f7783-ra6i81` is back from the 30.12 phone session; nothing unmerged on 31.12).
-1. **Ask Chris (if not answered at the S455 close):** put DB Reverse Lunge in a Planner group? I missed it when adding the exercise. Suggested: "Lunges & Carries".
-2. **Exercise clips, batch 2** when Chris has clips on the timeline. Follow feature-rules → "Exercise videos (own clips)". Batch 1 (10 dumbbell clips) is live; 46 of 47 left on the tick list.
+1. **Exercise clips, batch 2** when Chris has clips on the timeline. Follow feature-rules → "Exercise videos (own clips)". Batch 1 (10 dumbbell clips) is live; 46 of 47 left on the tick list.
 - **Not seen on screen yet:** the new clips and a Shorts video playing in the app (Chris was asked to open one or two).
 - **Asked in S453, not answered (don't re-ask):** Custom Movements groups switch on/off properly, Planner groups unchanged? (S452, checked by script only.)
 
