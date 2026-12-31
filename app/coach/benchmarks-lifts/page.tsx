@@ -323,6 +323,7 @@ export default function BenchmarksLiftsManagementPage() {
             form={referencesCrud.referenceForm}
             onFormChange={referencesCrud.handleReferenceFormChange}
             onSave={referencesCrud.handleSaveReference}
+            onOpenVideoModal={exercisesCrud.openVideoModal}
           />
         )}
 

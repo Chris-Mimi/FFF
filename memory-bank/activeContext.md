@@ -30,7 +30,8 @@ _Rewritten (not added to) at every close._
 
 First action: `git pull` + branch housekeeping (`ccr-f32f7783-ra6i81` is back from the 30.12 phone session; nothing unmerged on 31.12).
 1. **Exercise clips, batch 2** when Chris has clips on the timeline. Follow feature-rules → "Exercise videos (own clips)". Batch 1 (10 dumbbell clips) is live; 46 of 47 left on the tick list.
-- **Not seen on screen yet:** the new clips and a Shorts video playing in the app (Chris was asked to open one or two).
+- **Confirmed by Chris (S456, 31.12):** a new own clip and a Shorts video both play fine in the app.
+- **Showcase videos (S456, in progress):** Chris sends Canon videos with start times, I link them. 10 videos listed so far. Replaced links go into that list BEFORE overwriting (hard rule in feature-rules). Rows marked "not linked yet" wait for Chris's OK (replace or create); next video when Chris sends it.
 - **Asked in S453, not answered (don't re-ask):** Custom Movements groups switch on/off properly, Planner groups unchanged? (S452, checked by script only.)
 
 ---
@@ -50,7 +51,7 @@ First action: `git pull` + branch housekeeping (`ccr-f32f7783-ra6i81` is back fr
 ## 📋 Next Steps
 
 **Recurring**
-1. **Whiteboard** — entered through 30.12 (53.1), checked in the database S455. Next boards when Chris uploads.
+1. **Whiteboard** — entered through 30.12 (53.1), checked in the database S455. That was the last board of 2026 (Chris, S456); next ones in January.
 2. **Sunday Wellpass sync (Chris):** `/coach/members` → Wellpass → Sync from Excel before sessions go live. Skim `blocks_applied`/`blocks_cleared`.
 3. **3-monthly Planner + workout-name audit — next due end of Jan 2027**, then end Apr, Jul, Oct. Remind Chris at the first session after that date. Commands: feature-rules → "Workouts, names & calendar". Last done: Oct 2026 (Planner S426–S428, workout names S429, RM-testing names S432) → first run `--since 2026-10-30`.
 4. **Split Times / historical benchmark scores:** Chris asks or dictates → I run the import.

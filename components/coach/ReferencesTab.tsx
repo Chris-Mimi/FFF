@@ -2,6 +2,7 @@
 
 import { ChevronDown, ChevronRight, Edit2, Plus, Save, Trash2, X } from 'lucide-react';
 import { FocusTrap } from '@/components/ui/FocusTrap';
+import OwnVideosSection from '@/components/coach/OwnVideosSection';
 
 interface NamingConvention {
   id?: string;
@@ -51,6 +52,7 @@ interface ReferencesTabProps {
   };
   onFormChange: (field: string, value: string) => void;
   onSave: () => void;
+  onOpenVideoModal: (videoUrl: string, name: string) => void;
 }
 
 export default function ReferencesTab({
@@ -67,6 +69,7 @@ export default function ReferencesTab({
   form,
   onFormChange,
   onSave,
+  onOpenVideoModal,
 }: ReferencesTabProps) {
   if (!references) {
     return (
@@ -332,6 +335,12 @@ export default function ReferencesTab({
               </div>
             )}
           </div>
+
+          <OwnVideosSection
+            collapsed={collapsedSections.myVideos}
+            onToggle={() => onToggleSection('myVideos')}
+            onOpenVideo={onOpenVideoModal}
+          />
         </div>
       </div>
 

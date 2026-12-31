@@ -35,7 +35,8 @@ export function useReferencesCrud() {
     movementTypes: false,
     anatomicalTerms: true,
     movementPatterns: true,
-    resources: false
+    resources: false,
+    myVideos: true
   });
   const [showReferenceModal, setShowReferenceModal] = useState(false);
   const [editingReference, setEditingReference] = useState<((NamingConvention | Resource) & { index: number; category?: string }) | null>(null);

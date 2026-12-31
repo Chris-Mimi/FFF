@@ -17,6 +17,7 @@ A map of the documentation in this repository. If you're trying to find somethin
 | How the app handles data growth + the kitchen/dining-room analogy | [memory-bank/database-and-growth.md](memory-bank/database-and-growth.md) |
 | Hard rules Claude follows across sessions | [memory-bank/claude-rules.md](memory-bank/claude-rules.md) |
 | Database backup / restore commands | [Chris Notes/AA frequently used files/DATABASE-BACKUP-GUIDE.md](Chris%20Notes/AA%20frequently%20used%20files/DATABASE-BACKUP-GUIDE.md) |
+| Own exercise videos (showcase + security-cam) with timestamps, and the YouTube links they replaced | [Chris Notes/AA frequently used files/Showcase videos with timestamps.html](Chris%20Notes/AA%20frequently%20used%20files/Showcase%20videos%20with%20timestamps.html) (coloured page, open in the browser; made from the [.md](Chris%20Notes/AA%20frequently%20used%20files/Showcase%20videos%20with%20timestamps.md)) |
 | Git commands and workflow help | [Chris Notes/Workflow & Git/](Chris%20Notes/Workflow%20%26%20Git/) |
 | Deployment plans / cost estimates | [Chris Notes/Deployment/](Chris%20Notes/Deployment/) |
 | Older one-shot docs / handoff notes from 2025 | [Chris Notes/Archive/](Chris%20Notes/Archive/) |
