@@ -72,6 +72,6 @@ These videos don't play inside the app. As of 30.12.2026.
 
 ## Other (3)
 
-- [ ] Burpee Lateral over KB/DB – [old video](https://www.youtube.com/watch?v=AQ9APLXYOV4)
+- [x] Burpee Lateral over KB/DB – [old video](https://www.youtube.com/watch?v=AQ9APLXYOV4)
 - [ ] Pallof Press 5 Overhead – old video blocked by YouTube
 - [ ] Run 400m – [old video](https://drive.google.com/file/d/1arRp6TEUDrDd_duWPUcTwLDbg4tE-obL/view?usp=drive_link)

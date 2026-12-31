@@ -105,8 +105,17 @@
 - **`\b` in a search pattern breaks on a non-word first char** (`#`, `(`, umlauts) — use `utils/search-pattern.ts`.
 - **Exercise rename:** `scripts/rename-exercise.ts "<old>" "<new>" [--also "<alias>"] [--commit]` (refuses unless the Planner diff is exactly the swap).
 - **Naming (S149):** "Lunge Walking" (not "Walking Lunge") · "Jump Rope Double-Unders (DUs)" · KB Swing default = American (AKBS) · generic "Row" in benchmarks = C2 Rower.
+- **New exercise = always with a description (Chris, S455)**, in the style file below, plus category, equipment and body parts.
 - **Descriptions (complete S449):** `npx tsx scripts/exercise-descriptions.ts remaining` shows only Catalyst warm-up + Team: Zipline (on purpose). An edit window opened before a save can write old text back. Review file `Chris Notes/Forge app documentation/Exercise descriptions review.md` is a snapshot → "refresh" = `npx tsx scripts/export-exercise-descriptions-review.ts`. Style: `memory-bank/exercise-descriptions-todo.md`.
 - **Workout search cap 2000 (S349):** `useCoachData.ts:searchWODs`; `[search-limit-tripwire]` warns at 90% → pick an option in `memory-bank/database-and-growth.md`.
+
+## Exercise videos (own clips)
+
+- **Goal (S455):** Chris replaces the videos that can't play in the app (tick list `Chris Notes/AA frequently used files/Exercise videos to replace.md`; live list `npx tsx scripts/list-unplayable-videos.ts`), later ALL YouTube links (336), with clips from the own channel. Low picture quality is accepted, others in the picture are fine: don't raise either, no tighter zoom.
+- **Per batch:** 1) Chris edits in DaVinci Resolve (project "Security cam YT clips") and lists the exercises left to right in chat, shorthand OK. 2) I match them to app names and export one muted file each: `scripts/video-clips/export_clips.py` → `~/Movies/Forge Security Cam clips Low qual`. 3) Chris uploads to YouTube Studio as **Unlisted** + playlist `PLZHGN5dPOiKQ`. 4) `/opt/homebrew/bin/python3 -I scripts/video-clips/read_playlist.py PLZHGN5dPOiKQ` gives the links. 5) `npm run backup`, show old vs new, write `exercises.video_url` only after Chris's OK, put the old links in the session's history file, tick the list.
+- **"N unavailable videos are hidden"** = the clips themselves are still Private/Draft (the playlist has its own setting).
+- "261208 Warm up Mimi" in the playlist belongs to Spiderman Lunge, leave it.
+- Shorts links open in an upright window (`VideoInfo.isPortrait`); start times `t=90`, `2m`, `1h2m3s` all work.
 
 ## Split Times
 
