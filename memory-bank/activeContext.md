@@ -29,6 +29,11 @@
 _Rewritten (not added to) at every close._
 
 First action: `git pull` + branch housekeeping. Then read feature-rules → "Exercise videos (own clips)" before any video work.
+0. **START HERE, asked by Chris (S457): which missing clips matter most.** Sweep ALL exercises without a video and make ONE numbered list, most important first, of the clips Chris should film or find in his archive.
+   - **Top:** movements a clip is needed to understand, above all ones Chris put together himself, and used often. His example: 10-Count Squat Warm-up, his own sequence, in 28 unique WODs → a clip is vital.
+   - **Bottom:** standard names everyone knows (Pull-up Strict explains itself) and exercises that appeared only a few times.
+   - **Usage:** `uniqueCount` from `getExerciseFrequency()` in `utils/movement-analytics.ts` (unique workouts, same figure as on the Exercises tab). Show it next to each name. Check first that 10-Count Squat Warm-up comes out at about 28. Scripts use the service-role key.
+   - Whether a name explains itself is my judgement: show the list to Chris for correction. Read-only, no database changes.
 1. **Showcase videos (ongoing):** 12 videos done, all rows linked; 14 open. **Numbered to-do list** = last section of `Chris Notes/AA frequently used files/Showcase videos with timestamps.md`. Chris replies with a number + exercise names and start times, no link needed. Tick it off there when done. The other 38 videos on the channel are not suitable (Chris, S457): don't offer them again.
    Per video: `npm run backup` → `match` → old link into the list BEFORE overwriting → write → `node scripts/build-video-list-page.mjs` → build, commit + push, otherwise My Videos in the app stays old. Scripts: `scripts/video-clips/`.
 2. **Security-cam clips, batch 2** when Chris has clips on the timeline. 46 of 47 left on the tick list.

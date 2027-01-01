@@ -30,5 +30,6 @@
 
 ## Also
 - Chris confirmed that My Videos on the Refs page works.
+- **Asked at the close, for the next session:** a ranked list of all exercises without a video, by how much a clip is needed and how often the exercise is used (details in activeContext → Next Session Kickoff).
 - **Not checked:** the renamed column live on the Refs page.
 - No branches to clean up at session start.
