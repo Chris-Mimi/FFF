@@ -29,10 +29,10 @@
 _Rewritten (not added to) at every close._
 
 First action: `git pull` + branch housekeeping. Then read feature-rules → "Exercise videos (own clips)" before any video work.
-1. **Showcase videos (ongoing):** Chris sends a Canon video with start times, I link them. 10 videos done, all rows linked. Scripts in `scripts/video-clips/` (`titles`, `dates`, `match`, `link-empty`, `replace`, `create-many`). Per video: old link into the list BEFORE overwriting → write → `node scripts/build-video-list-page.mjs` → commit + push, otherwise My Videos in the app stays old.
+1. **Showcase videos (ongoing):** Chris sends a Canon video with start times, I link them. 11 videos done, all rows linked. Scripts in `scripts/video-clips/` (`titles`, `dates`, `match`, `link-empty`, `replace`, `create-many`). Per video: old link into the list BEFORE overwriting → write → `node scripts/build-video-list-page.mjs` → commit + push, otherwise My Videos in the app stays old.
 2. **Security-cam clips, batch 2** when Chris has clips on the timeline. 46 of 47 left on the tick list.
-- **Ask once:** does My Videos on the Refs page work for him (live since 01.01., clicks not yet confirmed)?
-- **Landmine:** the list has 23 replaced links that exist nowhere else. Never rebuild it from the database.
+- My Videos on the Refs page works (Chris, S457).
+- **Landmine:** the list has 25 replaced links that exist nowhere else. Never rebuild it from the database.
 - **Asked in S453, not answered (don't re-ask):** Custom Movements groups switch on/off properly, Planner groups unchanged? (S452, checked by script only.)
 
 ---

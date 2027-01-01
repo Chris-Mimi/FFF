@@ -40,6 +40,22 @@ Posted: 18.03.2020. Full video: https://youtu.be/_QwsnoGVOGA
 
 ---
 
+## 010420 Online WOD 7 "Core Burner"
+
+Posted: 01.04.2020. Full video: https://youtu.be/JQFV5k2rjc0
+
+| Name in the app | My video | Replaced video |
+|:---|:---|:---|
+| Bootstrap Squat | https://youtu.be/JQFV5k2rjc0 [0:00] | [The Most Effective Science-Based Warm Up & Mobility Routine (Full Body), from 4:54 (Jeff Nippard)](https://youtu.be/E81GN-3A8XM?t=294) |
+| Glute Bridge March | https://youtu.be/JQFV5k2rjc0?t=64 [1:04] | – |
+| Reverse Lunge with Twist | https://youtu.be/JQFV5k2rjc0?t=44 [0:44] | – |
+| Push-up Scapular | https://youtu.be/JQFV5k2rjc0?t=24 [0:24] | [Scapula Push-Ups (Triggerdinger Mobility)](https://www.youtube.com/watch?v=pI8j_EQym_8&t=1s) |
+| Hollow Rock | https://youtu.be/JQFV5k2rjc0?t=85 [1:25] | – |
+| Superman Double Pump | https://youtu.be/JQFV5k2rjc0?t=94 [1:34] | – |
+| Lateral Hop with Knee Raise | https://youtu.be/JQFV5k2rjc0?t=103 [1:43] | – |
+
+---
+
 ## 200420 CFH Online WOD 14
 
 Posted: 20.04.2020. Full video: https://youtu.be/0Gybt81V6ns
