@@ -248,6 +248,7 @@ Posted: 13.11.2023. Full video: https://youtu.be/MXbhPYMCQz0
 | Seated Pike Foam Roller Roll | https://youtu.be/7OUQsUBErCw?t=827 [13:47] Mimi warm-up | – |
 | Stability Ball Hamstring Curl | https://youtu.be/mWE9IAwVX40 | – |
 | Stability Ball Hamstring Curl Single Leg | https://youtu.be/mWE9IAwVX40 | – |
+| Stability Ball Reverse Plank | https://youtu.be/NH6heeALb88 | [The Ultimate Posture Exercise (Conor Harris)](https://www.youtube.com/watch?v=0VQdj9tvxlk) |
 
 ## Cardio & Conditioning
 
@@ -262,3 +263,24 @@ Posted: 13.11.2023. Full video: https://youtu.be/MXbhPYMCQz0
 |:---|:---|:---|
 | DB Floor Press | https://youtu.be/Lfk0y3GGwP0 | [Single Arm Dumbbell Floor Press (Functional Bodybuilding)](https://youtu.be/0S0pPgQXWNk) |
 | Stiff legged bear hops | https://youtu.be/7OUQsUBErCw?t=361 [6:01] Mimi warm-up | – |
+
+---
+
+# Still to do: showcase videos
+
+Videos on the channel that could still hold exercises for the library, chosen by title (01.01.2027). `[x]` = done. The numbers stay the same.
+
+- [ ] 1. 200318 Online WOD 1 pt2 (a) Push-Ups – https://youtu.be/80b-4vf6KCo
+- [ ] 2. 200318 Online WOD 1 pt2 (b) PVC OHS – https://youtu.be/lOMxB8ltQIc
+- [ ] 3. 200318 Online WOD 1 pt2 (c) AbMat Sit-Ups – https://youtu.be/DX_K544rrRU
+- [ ] 4. 200319 Online WOD 2 movement standards – https://youtu.be/kpX2tyAHJgY
+- [ ] 5. 200325 Online WOD 4 – https://youtu.be/YF7XtNHM8E4
+- [ ] 6. 200327 Online WOD 5 movement standards – https://youtu.be/-48KzyAgCVs
+- [ ] 7. 200329 Online WOD 6 – https://youtu.be/zh_d3gZTiNw
+- [ ] 8. 200409 Online WOD Easter Bonus "Plank Stack Challenge" – https://youtu.be/26f8VPfAZ2c
+- [ ] 9. 200415 Online WOD 12 Iso Core Workout – https://youtu.be/luRjqVCWNpo
+- [ ] 10. Battle Rope Tabata Warm up 17 06 20 – https://youtu.be/GZR5biHBroo
+- [ ] 11. 201121 LOCKDOWN 2 Livestream 1 - Exercises – https://youtu.be/pMgG7iDhrcE
+- [ ] 12. 201128 LOCKDOWN 2 Livestream WOD 2 – https://youtu.be/tdy9-pkUMBY
+- [ ] 13. 230920 Barbell Complex (Short) – https://www.youtube.com/shorts/wFnTrTXR7PQ
+- [ ] 14. Tabata Basics - Airsquats & Push-Ups – https://youtu.be/73RAnkkfN4A
