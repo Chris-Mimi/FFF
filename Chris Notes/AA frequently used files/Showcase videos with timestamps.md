@@ -56,6 +56,24 @@ Posted: 01.04.2020. Full video: https://youtu.be/JQFV5k2rjc0
 
 ---
 
+## 200413 CFH Online WOD 11
+
+Posted: 13.04.2020. Full video: https://youtu.be/-qoX8LlR0W4
+
+| Name in the app | My video | Replaced video |
+|:---|:---|:---|
+| Glute Bridge Frog Pulse | https://youtu.be/-qoX8LlR0W4?t=52 [0:52] | [LOCKDOWN 2 - Online WOD 15, from 0:53 (own clip, Part A)](https://youtu.be/8cVM6NaxI_g?t=53) |
+| Glute Bridge with Side to Side Rock | https://youtu.be/-qoX8LlR0W4?t=34 [0:34] | – |
+| Reach Roll & Raise | https://youtu.be/-qoX8LlR0W4 [0:00] | – |
+| Seal Stretch | https://youtu.be/-qoX8LlR0W4?t=77 [1:17] | – |
+| KB Pass Through Lunge | https://youtu.be/-qoX8LlR0W4?t=225 [3:45] | – |
+| Pike Push-Up | https://youtu.be/-qoX8LlR0W4?t=133 [2:13] | – |
+| Single Leg Squat (Pistol) | https://youtu.be/-qoX8LlR0W4?t=164 [2:44] | [Scaling the Pistol (CrossFit)](https://www.youtube.com/watch?v=q11UwY5gd0A) |
+| Squat Jump | https://youtu.be/-qoX8LlR0W4?t=117 [1:57] | – |
+| V-Up | https://youtu.be/-qoX8LlR0W4?t=197 [3:17] | – |
+
+---
+
 ## 200420 CFH Online WOD 14
 
 Posted: 20.04.2020. Full video: https://youtu.be/0Gybt81V6ns
@@ -156,7 +174,7 @@ Posted: 16.01.2021. Full video: https://youtu.be/8cVM6NaxI_g
 | Name in the app | My video | Replaced video |
 |:---|:---|:---|
 | Burpee Squat Pop-up | https://youtu.be/8cVM6NaxI_g?t=63 [1:03] | – |
-| Glute Bridge Frog Pulse | https://youtu.be/8cVM6NaxI_g?t=52 [0:52] | [Frog Pulse (Sarah Honey Lawson)](https://youtu.be/Qescy0IsJz8) |
+| Glute Bridge Frog Pulse (the app opens Online WOD 11) | https://youtu.be/8cVM6NaxI_g?t=52 [0:52] | [Frog Pulse (Sarah Honey Lawson)](https://youtu.be/Qescy0IsJz8) |
 | Plate Reverse Partial Lunge plus Press Out | https://youtu.be/8cVM6NaxI_g?t=142 [2:22] | – |
 | Resistance Band Good Morning | https://youtu.be/8cVM6NaxI_g?t=40 [0:40] | – |
 | Resistance Band PT | https://youtu.be/8cVM6NaxI_g?t=34 [0:34] | – |

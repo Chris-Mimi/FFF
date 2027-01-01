@@ -107,6 +107,68 @@
    "url": "https://youtu.be/JQFV5k2rjc0"
   },
   {
+   "title": "200413 CFH Online WOD 11",
+   "rows": [
+    {
+     "name": "Glute Bridge Frog Pulse",
+     "url": "https://youtu.be/-qoX8LlR0W4?t=52",
+     "time": "0:52",
+     "replaced": {
+      "title": "LOCKDOWN 2 - Online WOD 15, from 0:53 (own clip, Part A)",
+      "url": "https://youtu.be/8cVM6NaxI_g?t=53",
+      "own": true
+     }
+    },
+    {
+     "name": "Glute Bridge with Side to Side Rock",
+     "url": "https://youtu.be/-qoX8LlR0W4?t=34",
+     "time": "0:34"
+    },
+    {
+     "name": "Reach Roll & Raise",
+     "url": "https://youtu.be/-qoX8LlR0W4",
+     "time": "0:00"
+    },
+    {
+     "name": "Seal Stretch",
+     "url": "https://youtu.be/-qoX8LlR0W4?t=77",
+     "time": "1:17"
+    },
+    {
+     "name": "KB Pass Through Lunge",
+     "url": "https://youtu.be/-qoX8LlR0W4?t=225",
+     "time": "3:45"
+    },
+    {
+     "name": "Pike Push-Up",
+     "url": "https://youtu.be/-qoX8LlR0W4?t=133",
+     "time": "2:13"
+    },
+    {
+     "name": "Single Leg Squat (Pistol)",
+     "url": "https://youtu.be/-qoX8LlR0W4?t=164",
+     "time": "2:44",
+     "replaced": {
+      "title": "Scaling the Pistol (CrossFit)",
+      "url": "https://www.youtube.com/watch?v=q11UwY5gd0A",
+      "own": false
+     }
+    },
+    {
+     "name": "Squat Jump",
+     "url": "https://youtu.be/-qoX8LlR0W4?t=117",
+     "time": "1:57"
+    },
+    {
+     "name": "V-Up",
+     "url": "https://youtu.be/-qoX8LlR0W4?t=197",
+     "time": "3:17"
+    }
+   ],
+   "posted": "13.04.2020",
+   "url": "https://youtu.be/-qoX8LlR0W4"
+  },
+  {
    "title": "200420 CFH Online WOD 14",
    "rows": [
     {
@@ -402,7 +464,7 @@
      "time": "1:03"
     },
     {
-     "name": "Glute Bridge Frog Pulse",
+     "name": "Glute Bridge Frog Pulse (the app opens Online WOD 11)",
      "url": "https://youtu.be/8cVM6NaxI_g?t=52",
      "time": "0:52",
      "replaced": {
