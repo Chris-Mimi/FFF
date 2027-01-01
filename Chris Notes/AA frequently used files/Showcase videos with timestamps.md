@@ -9,7 +9,7 @@ How to read the tables:
 
 - **My video** = the link opens the video at that exercise. The start time is behind it in brackets.
 - **Name in the app** = the exercise in the Forge library that uses the video.
-- **Replaced video** = the video from another YouTube channel that was in the app before. Many of those have a full explanation or tutorial, so the link is always kept here. "–" means no earlier link was found (the oldest backup is from 13.08.2026).
+- **External Tutorial clips** = the video from another YouTube channel that was in the app before. Many of those have a full explanation or tutorial, so the link is always kept here. "–" means no earlier link was found (the oldest backup is from 13.08.2026).
 
 ---
 
@@ -19,7 +19,7 @@ How to read the tables:
 
 Posted: 18.03.2020. Full video: https://youtu.be/1xBc1I4oLEc
 
-| Name in the app | My video | Replaced video |
+| Name in the app | My video | External Tutorial clips |
 |:---|:---|:---|
 | Hip Opener | https://youtu.be/1xBc1I4oLEc [0:00] | – |
 | Hugger | https://youtu.be/1xBc1I4oLEc?t=22 [0:22] | [How to Warm Up for Olympic Weightlifting with Greg Everett, from 1:22 (Catalyst Athletics)](https://youtu.be/XF5LLh7kmfk?t=82) |
@@ -34,7 +34,7 @@ Posted: 18.03.2020. Full video: https://youtu.be/1xBc1I4oLEc
 
 Posted: 18.03.2020. Full video: https://youtu.be/_QwsnoGVOGA
 
-| Name in the app | My video | Replaced video |
+| Name in the app | My video | External Tutorial clips |
 |:---|:---|:---|
 | PVC Pipe OHS | https://youtu.be/_QwsnoGVOGA [0:00] | – |
 
@@ -44,7 +44,7 @@ Posted: 18.03.2020. Full video: https://youtu.be/_QwsnoGVOGA
 
 Posted: 01.04.2020. Full video: https://youtu.be/JQFV5k2rjc0
 
-| Name in the app | My video | Replaced video |
+| Name in the app | My video | External Tutorial clips |
 |:---|:---|:---|
 | Bootstrap Squat | https://youtu.be/JQFV5k2rjc0 [0:00] | [The Most Effective Science-Based Warm Up & Mobility Routine (Full Body), from 4:54 (Jeff Nippard)](https://youtu.be/E81GN-3A8XM?t=294) |
 | Glute Bridge March | https://youtu.be/JQFV5k2rjc0?t=64 [1:04] | – |
@@ -60,7 +60,7 @@ Posted: 01.04.2020. Full video: https://youtu.be/JQFV5k2rjc0
 
 Posted: 13.04.2020. Full video: https://youtu.be/-qoX8LlR0W4
 
-| Name in the app | My video | Replaced video |
+| Name in the app | My video | External Tutorial clips |
 |:---|:---|:---|
 | Glute Bridge Frog Pulse | https://youtu.be/-qoX8LlR0W4?t=52 [0:52] | [LOCKDOWN 2 - Online WOD 15, from 0:53 (own clip, Part A)](https://youtu.be/8cVM6NaxI_g?t=53) |
 | Glute Bridge with Side to Side Rock | https://youtu.be/-qoX8LlR0W4?t=34 [0:34] | – |
@@ -78,7 +78,7 @@ Posted: 13.04.2020. Full video: https://youtu.be/-qoX8LlR0W4
 
 Posted: 20.04.2020. Full video: https://youtu.be/0Gybt81V6ns
 
-| Name in the app | My video | Replaced video |
+| Name in the app | My video | External Tutorial clips |
 |:---|:---|:---|
 | WB OHS with Side to Side Lean | https://youtu.be/0Gybt81V6ns?t=131 [2:11] | – |
 | Wallball: MB/WB Clean | https://youtu.be/0Gybt81V6ns?t=213 [3:33] | – |
@@ -94,7 +94,7 @@ Posted: 20.04.2020. Full video: https://youtu.be/0Gybt81V6ns
 
 Posted: 27.04.2020. Full video: https://youtu.be/yYAe9eB_RbM
 
-| Name in the app | My video | Replaced video |
+| Name in the app | My video | External Tutorial clips |
 |:---|:---|:---|
 | A-Frame Walk | https://youtu.be/yYAe9eB_RbM [0:00] | [A Frame Walk (Sled Dog Development)](https://www.youtube.com/shorts/Yo5tXSGMQzo) |
 | A-Frame Walk with Arm & Leg Raise | https://youtu.be/yYAe9eB_RbM?t=46 [0:46] | – |
@@ -109,7 +109,7 @@ Posted: 27.04.2020. Full video: https://youtu.be/yYAe9eB_RbM
 
 Posted: 27.04.2020. Full video: https://youtu.be/d5jrTr6ZQa4
 
-| Name in the app | My video | Replaced video |
+| Name in the app | My video | External Tutorial clips |
 |:---|:---|:---|
 | Push-up Strict | https://youtu.be/d5jrTr6ZQa4 [0:00] | – |
 
@@ -119,7 +119,7 @@ Posted: 27.04.2020. Full video: https://youtu.be/d5jrTr6ZQa4
 
 Posted: 29.04.2020. Full video: https://youtu.be/jelzsv_NzZI
 
-| Name in the app | My video | Replaced video |
+| Name in the app | My video | External Tutorial clips |
 |:---|:---|:---|
 | Burpee Squat Pop-up (the app opens LOCKDOWN 2 - Online WOD 15) | https://youtu.be/jelzsv_NzZI?t=278 [4:38] | – |
 | Glute Bridge Reach Over | https://youtu.be/jelzsv_NzZI?t=75 [1:15] | [261208 Warm up Mimi, from 4:59 (own clip, Part B)](https://youtu.be/7OUQsUBErCw?t=299) |
@@ -138,7 +138,7 @@ Posted: 29.04.2020. Full video: https://youtu.be/jelzsv_NzZI
 
 Posted: 01.05.2020. Full video: https://youtu.be/vJt-D2ko5TU
 
-| Name in the app | My video | Replaced video |
+| Name in the app | My video | External Tutorial clips |
 |:---|:---|:---|
 | Deep Squat Rig Support Stretch | https://youtu.be/vJt-D2ko5TU?t=48 [0:48] | [Squat Deeper With This Exercise (Squat University)](https://www.youtube.com/shorts/FS6btWyzFfI) |
 | KB Weight Shift | https://youtu.be/vJt-D2ko5TU [0:00] | – |
@@ -153,7 +153,7 @@ Posted: 01.05.2020. Full video: https://youtu.be/vJt-D2ko5TU
 
 Posted: 08.05.2020. Full video: https://youtu.be/vzTuEVMbjzA
 
-| Name in the app | My video | Replaced video |
+| Name in the app | My video | External Tutorial clips |
 |:---|:---|:---|
 | Basic Neck Warm-up | https://youtu.be/vzTuEVMbjzA [0:00] | – |
 | Basic Shoulder Warm-up | https://youtu.be/vzTuEVMbjzA?t=96 [1:36] | – |
@@ -171,7 +171,7 @@ Posted: 08.05.2020. Full video: https://youtu.be/vzTuEVMbjzA
 
 Posted: 16.01.2021. Full video: https://youtu.be/8cVM6NaxI_g
 
-| Name in the app | My video | Replaced video |
+| Name in the app | My video | External Tutorial clips |
 |:---|:---|:---|
 | Burpee Squat Pop-up | https://youtu.be/8cVM6NaxI_g?t=63 [1:03] | – |
 | Glute Bridge Frog Pulse (the app opens Online WOD 11) | https://youtu.be/8cVM6NaxI_g?t=52 [0:52] | [Frog Pulse (Sarah Honey Lawson)](https://youtu.be/Qescy0IsJz8) |
@@ -194,7 +194,7 @@ Posted: 16.01.2021. Full video: https://youtu.be/8cVM6NaxI_g
 
 Posted: 13.11.2023. Full video: https://youtu.be/MXbhPYMCQz0
 
-| Name in the app | My video | Replaced video |
+| Name in the app | My video | External Tutorial clips |
 |:---|:---|:---|
 | Parallettes L-Sit Hold | https://youtu.be/MXbhPYMCQz0 [0:00] | – |
 
@@ -206,7 +206,7 @@ Posted: 13.11.2023. Full video: https://youtu.be/MXbhPYMCQz0
 
 ## Pre-Workout
 
-| Name in the app | My video | Replaced video |
+| Name in the app | My video | External Tutorial clips |
 |:---|:---|:---|
 | ATY drill (standing) | https://youtu.be/7OUQsUBErCw?t=370 [6:10] Mimi warm-up | [ATY Drill, Movement Demo (CrossFit Affiliate Programming)](https://www.youtube.com/watch?v=hwIRQUB2ElM) |
 | Glute Bridge Reach Over (the app opens showcase video Online WOD 16) | https://youtu.be/7OUQsUBErCw?t=299 [4:59] Mimi warm-up | – |
@@ -219,7 +219,7 @@ Posted: 13.11.2023. Full video: https://youtu.be/MXbhPYMCQz0
 
 ## Compound Exercises
 
-| Name in the app | My video | Replaced video |
+| Name in the app | My video | External Tutorial clips |
 |:---|:---|:---|
 | DB Deadlift | https://youtu.be/hh4NoB28E2k | – |
 | DB Devil's Press | https://youtu.be/NZ_AatMziBM | [Devils Press - Double Dumbbell (Kernwerk)](https://www.youtube.com/shorts/zjFBjvVhr8k) |
@@ -230,14 +230,14 @@ Posted: 13.11.2023. Full video: https://youtu.be/MXbhPYMCQz0
 
 ## Gymnastics & Bodyweight
 
-| Name in the app | My video | Replaced video |
+| Name in the app | My video | External Tutorial clips |
 |:---|:---|:---|
 | DB Deficit Push-up | https://youtu.be/PvnY9vmPYA0 | – |
 | Decline Push-up Feet on Stability Ball | https://youtu.be/U7syyjjhPUE | – |
 
 ## Core, Abs & Isometric Holds
 
-| Name in the app | My video | Replaced video |
+| Name in the app | My video | External Tutorial clips |
 |:---|:---|:---|
 | Kneeling Leg Raise onto Foam Roller | https://youtu.be/7OUQsUBErCw?t=797 [13:17] Mimi warm-up | – |
 | Pike Butt Raise | https://youtu.be/7OUQsUBErCw?t=606 [10:06] Mimi warm-up | – |
@@ -251,14 +251,14 @@ Posted: 13.11.2023. Full video: https://youtu.be/MXbhPYMCQz0
 
 ## Cardio & Conditioning
 
-| Name in the app | My video | Replaced video |
+| Name in the app | My video | External Tutorial clips |
 |:---|:---|:---|
 | Box Jump | https://youtu.be/Y1ihR6C4zbw | – |
 | Burpee Lateral over KB/DB | https://youtu.be/W33bHlpSyGQ | [Lateral Burpee Over Kettlebell (The GFG Exercise Library)](https://www.youtube.com/watch?v=AQ9APLXYOV4) |
 
 ## Strength & Functional Conditioning
 
-| Name in the app | My video | Replaced video |
+| Name in the app | My video | External Tutorial clips |
 |:---|:---|:---|
 | DB Floor Press | https://youtu.be/Lfk0y3GGwP0 | [Single Arm Dumbbell Floor Press (Functional Bodybuilding)](https://youtu.be/0S0pPgQXWNk) |
 | Stiff legged bear hops | https://youtu.be/7OUQsUBErCw?t=361 [6:01] Mimi warm-up | – |

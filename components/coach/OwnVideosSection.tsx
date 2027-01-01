@@ -123,7 +123,7 @@ export default function OwnVideosSection({ collapsed, onToggle, onOpenVideo }: O
                         <div className={`hidden ${ROW_GRID} py-1 bg-gray-100 font-semibold border-b border-gray-300`}>
                           <span>Name in the app</span>
                           <span>My video</span>
-                          <span>Replaced video</span>
+                          <span>External Tutorial clips</span>
                         </div>
                         {group.rows.map(row => (
                           <div key={`${row.name}-${row.url}`} className={`${ROW_GRID} py-1 border-b border-gray-200`}>
@@ -138,7 +138,7 @@ export default function OwnVideosSection({ collapsed, onToggle, onOpenVideo }: O
                             <div className={row.replaced ? '' : 'hidden sm:block'}>
                               {row.replaced ? (
                                 <>
-                                  <span className='sm:hidden text-gray-600'>Replaced: </span>
+                                  <span className='sm:hidden text-gray-600'>External Tutorial clips: </span>
                                   <button
                                     onClick={() => onOpenVideo(row.replaced!.url, row.replaced!.title)}
                                     className={`text-left hover:underline ${row.replaced.own ? 'text-teal-700' : 'text-purple-700'}`}
