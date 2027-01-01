@@ -1,7 +1,7 @@
 # Active Context
 
-**Version:** 323
-**Updated:** 2027-01-01 (Session 456 — Opus 5.6, Mac. Own showcase videos linked, My Videos on the Refs page.)
+**Version:** 324
+**Updated:** 2027-01-01 (Session 457 — Opus 5.6, Mac. Two more showcase videos linked, numbered to-do list for the rest.)
 
 **Keep this file under ~120 lines:** only what is true and needed NOW. How a feature behaves / landmines → `feature-rules.md`. What a session did → `project-history/`. Hard rules → `claude-rules.md`.
 
@@ -29,7 +29,8 @@
 _Rewritten (not added to) at every close._
 
 First action: `git pull` + branch housekeeping. Then read feature-rules → "Exercise videos (own clips)" before any video work.
-1. **Showcase videos (ongoing):** Chris sends a Canon video with start times, I link them. 12 videos done, all rows linked. **Numbered to-do list (14)** = last section of the showcase list .md; Chris works through it and replies with number + start times. Tick each one off there. Scripts in `scripts/video-clips/` (`titles`, `dates`, `match`, `link-empty`, `replace`, `create-many`). Per video: old link into the list BEFORE overwriting → write → `node scripts/build-video-list-page.mjs` → commit + push, otherwise My Videos in the app stays old.
+1. **Showcase videos (ongoing):** 12 videos done, all rows linked; 14 open. **Numbered to-do list** = last section of `Chris Notes/AA frequently used files/Showcase videos with timestamps.md`. Chris replies with a number + exercise names and start times, no link needed. Tick it off there when done. The other 38 videos on the channel are not suitable (Chris, S457): don't offer them again.
+   Per video: `npm run backup` → `match` → old link into the list BEFORE overwriting → write → `node scripts/build-video-list-page.mjs` → build, commit + push, otherwise My Videos in the app stays old. Scripts: `scripts/video-clips/`.
 2. **Security-cam clips, batch 2** when Chris has clips on the timeline. 46 of 47 left on the tick list.
 - My Videos on the Refs page works (Chris, S457).
 - **Landmine:** the list has 28 replaced links that exist nowhere else. Never rebuild it from the database.
@@ -39,11 +40,11 @@ First action: `git pull` + branch housekeeping. Then read feature-rules → "Exe
 
 ## 📍 Last 5 Sessions
 
+- **S457 (01.01, Mac)** — Online WOD 7 + 11 and the Swiss Ball reverse plank linked (17 exercises, 5 of them new); column renamed "External Tutorial clips" (`b3accad`); to-do list of 14 open showcase videos (`bab68d2`).
 - **S456 (31.12/01.01, Mac)** — 10 own showcase videos linked by start time, 18 new exercises, AKA names in 9 descriptions; list of own + replaced videos, also as My Videos on the Refs page (`6962730`).
 - **S455 (30/31.12, Mac)** — Shorts play in the app (`2fac066`); list of 47 videos to replace; first 10 own clips live, DB Reverse Lunge added; 30.12 scores verified.
 - **S454 (30.12, Mac)** — Reset emails: new `/auth/reset` page works on any device (`254ed7a`), German text, spam hint; still land in Junk. Edit Benchmark scrolls on phones (`71a979a`). 29.12 scores + old checks verified.
 - **S453 (29.12, Mac)** — activeContext trimmed 324 → ~100 lines, `feature-rules.md` created (`1f45283`); advice for the piano project given as a paste-in message. Docs only.
-- **S452 (28/29.12, Mac)** — Workouts → Custom Movements mirrors the Planner groups (`e134968`); all 49 benchmarks checked, ticks fixed on 4; Wellpass W1–W52 = 0 differences.
 
 **Older:** `project-history/`. No file exists for S436 (`5331f61`…`6df3caf`), S442 (phone: whiteboard 50.1–51.1) and S445 (`f0570a7`, `4c7b576`).
 
